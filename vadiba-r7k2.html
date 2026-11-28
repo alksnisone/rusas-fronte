@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rūsas fronte · vadība</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b1611;color:#ece6d8;font:15px/1.45 Arial,Helvetica,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:22px;margin:0 0 4px;color:#f0c24a}h2{font-size:17px;margin:26px 0 10px;color:#e9a23b;border-bottom:1px solid #4a3a26;padding-bottom:6px}
+.box{background:#2a2119;border:1px solid #4a3a26;border-radius:6px;padding:16px}
+label{display:block;font-size:13px;color:#b8ad9a;margin:8px 0 3px}
+input,select,textarea{background:#120e0a;color:#ece6d8;border:1px solid #5a4630;border-radius:4px;padding:7px 9px;font:inherit;width:100%}
+textarea{min-height:70px;resize:vertical}
+button{background:linear-gradient(#a86a2c,#7a4818);color:#fff;border:1px solid #3a2208;border-radius:4px;padding:8px 14px;font:inherit;cursor:pointer}
+button.sec{background:#2e2620}button.del{background:#5a1e14}button:disabled{opacity:.5;cursor:default}
+table{width:100%;border-collapse:collapse}th,td{padding:6px 6px;border-bottom:1px solid #3a2e20;text-align:left;font-size:14px}th{color:#b8ad9a;font-weight:normal}
+td input,td select{padding:5px 6px}.n{width:110px}.l{width:80px}
+.msg{margin-top:10px;min-height:20px;font-size:14px}.ok{color:#9be05a}.err{color:#ff7a5a}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.ne{border:1px solid #4a3a26;border-radius:6px;padding:10px;margin-bottom:10px;background:#231b14}
+.hide{display:none}.muted{color:#9a8e7a;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>Rūsas fronte · vadības panelis</h1>
+ <div class="muted">Izmaiņas saglabājas datubāzē un parādās spēlē dažu minūšu laikā vai pēc lapas atjaunošanas.</div>
+
+ <div id="login" class="box" style="margin-top:18px;max-width:380px">
+  <label for="un">Segvārds</label><input id="un" autocomplete="username">
+  <label for="pw">Parole</label><input id="pw" type="password" autocomplete="current-password">
+  <div style="margin-top:12px"><button id="lgb">Ieiet</button></div>
+  <div id="lgm" class="msg"></div>
+ </div>
+
+ <div id="panel" class="hide">
+  <div class="row" style="margin-top:14px"><span>Ienācis kā <b id="who"></b></span><span class="sp"></span><button class="sec" id="rel">Ielādēt no jauna</button><button class="sec" id="out">Iziet</button></div>
+
+  <h2>Ieroči: cenas un prasības</h2>
+  <div class="box"><table><thead><tr><th>Ierocis</th><th>Cena</th><th>Valūta</th><th>Līmenis</th><th></th></tr></thead><tbody id="wt"></tbody></table>
+  <div class="muted" style="margin-top:8px">Pistole un Automāts ir bez maksas un nav veikalā. Tukšs lauks nozīmē noklusējuma vērtību.</div></div>
+
+  <h2>Jaunumi (update info)</h2>
+  <div class="box"><div id="nl"></div><button class="sec" id="nadd">+ Pievienot jaunumu</button>
+  <div class="muted" style="margin-top:8px">Katru punktu raksti jaunā rindā. Jaunākais ieraksts ir augšā, un tas parādās pirms spēles iebūvētajiem jaunumiem.</div></div>
+
+  <div class="row" style="margin-top:18px"><button id="save">Saglabāt visu</button><span id="sm" class="msg"></span></div>
+ </div>
+</div>
+<script>
+{
+const SBURL='https://korlnpzxoajflfiyazuv.supabase.co',SBKEY='sb_publishable_kPQN_N-QTrBItVvuFP1WXw_52ho_C1R';
+const W=[['Revolveris',1,600,0],['Ložmetējs',3,4000,20],['Bise',4,800,5],['Dubultbise',5,2200,15],['Snaipere',6,1500,10],['Kaujas šautene',7,3000,15],['Raķetene',8,2500,15],['Granātmetējs',9,3500,25],['Plazmas pistole',10,35,25,'n'],['Lāzerpistole',11,1800,5],['Zibens šautene',12,50,30,'n'],['Liesmmetējs',13,5000,20]];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let SB=null,TOK=sessionStorage.getItem('rfadm')||'',CFG={};
+async function lib(){if(window.supabase)return;for(const u of['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js']){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});if(window.supabase)return}catch(e){}}throw new Error('Neizdevās ielādēt datubāzes bibliotēku.')}
+async function rpc(f,a){if(!SB){await lib();SB=window.supabase.createClient(SBURL,SBKEY,{auth:{persistSession:false,autoRefreshToken:false}})}const r=await SB.rpc(f,a);if(r.error)throw r.error;return r.data}
+const msg=(el,t,ok)=>{el.textContent=t;el.className='msg '+(ok?'ok':'err')};
+function errText(e){const m=String(e&&e.message||e);if(/RF_BAD/.test(m))return'Nepareizs segvārds vai parole.';if(/RF_ADMIN/.test(m))return'Šim kontam nav admina tiesību.';if(/rf_admin|rf_config|function/.test(m))return'Datubāzē vēl nav admina funkciju. Palaid admin.sql Supabase SQL redaktorā.';return'Kļūda: '+m}
+async function login(){const m=$('lgm');msg(m,'Pārbaudu…',1);try{const a=await rpc('rf_login',{p_nick:$('un').value,p_pw:$('pw').value});$('pw').value='';const ok=await rpc('rf_admin_check',{p_token:a.token});if(!ok){await rpc('rf_logout',{p_token:a.token}).catch(()=>{});msg(m,'Šim kontam nav admina tiesību.');return}
+ TOK=a.token;sessionStorage.setItem('rfadm',TOK);$('who').textContent=a.nick;await open()}catch(e){msg(m,errText(e))}}
+async function open(){CFG=(await rpc('rf_config_get',{}))||{};$('login').classList.add('hide');$('panel').classList.remove('hide');render()}
+function render(){const w=CFG.w||{};$('wt').innerHTML=W.map(([n,i,p,r,c])=>{const q=w[i]||{},cur=q.cur||c||'c';return`<tr data-i="${i}"><td>${esc(n)}</td><td><input class="n" type="number" min="0" max="10000000" placeholder="${p}" value="${q.p??''}"></td><td><select><option value="c"${cur==='c'?' selected':''}>Monētas</option><option value="n"${cur==='n'?' selected':''}>Banknotes</option></select></td><td><input class="l" type="number" min="0" max="100" placeholder="${r}" value="${q.r??''}"></td><td><button class="sec rs">Noklusējums</button></td></tr>`}).join('');
+ const N=Array.isArray(CFG.news)?CFG.news:[];$('nl').innerHTML=N.map((n,k)=>ne(n,k)).join('')||'<div class="muted" style="margin-bottom:10px">Pagaidām nav neviena paša jaunuma.</div>'}
+function ne(n,k){return`<div class="ne" data-k="${k}"><div class="row"><div style="width:140px"><label>Datums</label><input class="nd" value="${esc(n.d||'')}" placeholder="29.11.2026"></div><div class="sp"><label>Virsraksts</label><input class="nt" value="${esc(n.t||'')}" placeholder="Rūsas fronte 4.15"></div><button class="del nx" style="align-self:flex-end">Dzēst</button></div><label>Punkti</label><textarea class="nlines">${esc((n.l||[]).join('\n'))}</textarea></div>`}
+function collect(){const w={};for(const tr of $('wt').children){const i=tr.dataset.i,[p,l]=tr.querySelectorAll('input'),cur=tr.querySelector('select').value,o={};if(p.value!=='')o.p=Math.max(0,Math.floor(+p.value));if(l.value!=='')o.r=Math.max(0,Math.min(100,Math.floor(+l.value)));const def=W.find(x=>x[1]==i);if(cur!==((def&&def[4])||'c'))o.cur=cur;if(Object.keys(o).length)w[i]=o}
+ const news=[...$('nl').querySelectorAll('.ne')].map(e=>({d:e.querySelector('.nd').value.trim(),t:e.querySelector('.nt').value.trim(),l:e.querySelector('.nlines').value.split('\n').map(s=>s.trim()).filter(Boolean)})).filter(n=>n.t||n.l.length);return{...CFG,w,news}}
+async function save(){const m=$('sm');msg(m,'Saglabāju…',1);try{const d=collect();await rpc('rf_admin_save',{p_token:TOK,p_data:d});CFG=d;msg(m,'Saglabāts. Spēlē parādīsies dažu minūšu laikā.',1)}catch(e){if(/RF_ADMIN/.test(String(e&&e.message))){out();return}msg(m,errText(e))}}
+async function out(){if(TOK)await rpc('rf_logout',{p_token:TOK}).catch(()=>{});TOK='';sessionStorage.removeItem('rfadm');$('panel').classList.add('hide');$('login').classList.remove('hide')}
+$('lgb').onclick=login;$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('save').onclick=save;$('out').onclick=out;$('rel').onclick=()=>open().catch(e=>msg($('sm'),errText(e)));
+$('nadd').onclick=()=>{const d=collect();d.news=[{d:new Date().toLocaleDateString('lv-LV'),t:'',l:[]},...d.news];CFG=d;render()};
+$('nl').addEventListener('click',e=>{if(!e.target.classList.contains('nx'))return;e.target.closest('.ne').remove()});
+$('wt').addEventListener('click',e=>{if(!e.target.classList.contains('rs'))return;const tr=e.target.closest('tr');tr.querySelectorAll('input').forEach(i=>i.value='');const def=W.find(x=>x[1]==tr.dataset.i);tr.querySelector('select').value=(def&&def[4])||'c'});
+if(TOK)rpc('rf_admin_check',{p_token:TOK}).then(ok=>{if(ok)return rpc('rf_session',{p_token:TOK}).then(a=>{$('who').textContent=a&&a.nick||'';return open()});out()}).catch(()=>{});
+}
+</script>
+</body>
+</html>

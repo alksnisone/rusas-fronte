@@ -236,6 +236,9 @@ kbd{font:700 13px 'Barlow Condensed',sans-serif;background:#1c1915;border:1px so
 .whrow{display:flex;align-items:center;gap:14px;margin:12px 0}.whrow .go{flex:1}.whcost{color:#f2f2f2}.whcost b{color:#ff4a3a;font-size:20px}
 .whinfo{border:2px solid #2f8a2a;padding:10px;color:#f0c24a;text-align:center;font:15px/1.5 Arial;min-height:110px;background:#00000040}
 @media(max-width:900px){.bankg,.clang,.whg{grid-template-columns:1fr}}
+td.eye{width:26px;text-align:center}td.eye svg{width:20px;height:20px;vertical-align:-4px;filter:grayscale(1) brightness(2.2)}
+.bar1 .dsc{background:linear-gradient(#7a8cf0,#5865d8);color:#fff;border-radius:3px;padding:0 16px;text-decoration:none;font:700 15px Arial,sans-serif;gap:8px;min-width:150px;justify-content:center;border-right:0}.bar1 .dsc:hover{filter:brightness(1.12)}.bar1 .dsc svg{width:22px;height:22px}
+#onl{background:none!important;color:#cfc6b6!important;font-weight:400!important;padding:0 8px!important}
 </style></head><body>
 <div class="wrap"><div class="screen">
 <canvas id="c" width="1280" height="720" aria-label="Spēles laukums"></canvas>
@@ -257,7 +260,7 @@ kbd{font:700 13px 'Barlow Condensed',sans-serif;background:#1c1915;border:1px so
  </div><canvas id="lgart" width="1000" height="640" aria-label="Rūsas frontes karavīrs rūpnīcas jumtā saulrietā"></canvas></div>
 </div>
 <div class="ov hide" id="menu">
- <div class="bar1"><span class="lg">Rūsas fronte</span><span id="rk"></span><div class="xpw"><span id="xp" style="font-size:14px"></span><div class="bar"><i id="xpb"></i></div></div><span class="coin" id="cn"></span><span class="note" id="nt" title="Banknotes: retāka valūta, nopelni ar līmeņiem un uzvarām"></span><span class="on1" id="onl">Savienojas…</span>
+ <div class="bar1"><span class="lg">Rūsas fronte</span><span id="rk"></span><div class="xpw"><span id="xp" style="font-size:14px"></span><div class="bar"><i id="xpb"></i></div></div><span class="coin" id="cn"></span><span class="note" id="nt" title="Banknotes: retāka valūta, nopelni ar līmeņiem un uzvarām"></span><a class="dsc" id="dsc" href="https://discord.gg/6Jqc9YeAdb" target="_blank" rel="noopener noreferrer" title="Pievienojies mūsu Discord serverim"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><circle cx="8.5" cy="11.5" r="1.6" fill="#5865d8"/><circle cx="15.5" cy="11.5" r="1.6" fill="#5865d8"/></svg><b id="dscn">DISCORD</b></a><span class="on1" id="onl">Savienojas…</span>
   <span class="acc" id="accn"></span><button id="lgout" title="Iziet no konta" style="min-height:26px;height:26px;font-size:13px">Iziet</button><span class="ib"><button id="chb" class="chb" title="Uzdevumi"><span id="chico"></span> Uzdevumi<i id="chn"></i></button><button id="sndb" aria-label="Skaņa">🔊</button><button id="fsb" title="Pilnekrāns" aria-label="Pilnekrāns"><span id="fsico"></span></button><button id="xout" class="xout" title="Iziet uz ieejas ekrānu" aria-label="Iziet uz ieejas ekrānu"><span id="xico"></span></button></span></div>
  <div class="tabs" id="tabs"><button data-t="kauja" class="on">Kauja</button><button data-t="prof">Profils</button><button data-t="set">Iestatījumi</button><button data-t="shop">Veikals</button><button data-t="bank">Banka</button><button data-t="map">Karte</button><button data-t="clan">Klani</button><button data-t="hof">Slavas zāle</button></div>
  <div class="body">
@@ -265,7 +268,7 @@ kbd{font:700 13px 'Barlow Condensed',sans-serif;background:#1c1915;border:1px so
   <div class="sub" id="ksub"><button data-v="on" class="on">Istabas tiešsaistē</button><button data-v="sp">Viens spēlētājs</button></div>
   <div class="grid">
    <div>
-    <div class="box rooms"><table><thead><tr><th>Istaba</th><th>Karte</th><th>Režīms</th><th class="num">Spēlētāji</th><th class="num">Līmenis</th></tr></thead><tbody id="rl"></tbody></table></div>
+    <div class="box rooms"><table><thead><tr><th>Istaba</th><th>Karte</th><th>Režīms</th><th class="num">Spēlētāji</th><th class="num">Līmenis</th><th></th></tr></thead><tbody id="rl"></tbody></table></div>
     <div class="acts"><div class="grow hide" id="difw"><span class="lbl" style="margin:0">Botu prasme</span><div class="seg" id="dif"><button data-v="0">Viegli</button><button data-v="1" class="on">Normāli</button><button data-v="2">Grūti</button></div></div>
      <select id="rflt" aria-label="Filtrēt pēc režīma"><option value="-1">Visi režīmi</option><option value="0">Komandu cīņa</option><option value="1">Visi pret visiem</option><option value="2">Karogs</option><option value="3">Izdzīvošana</option></select><button id="rref">Atjaunot</button><button id="rall">Rādīt visus</button><span class="grow"></span><button id="quick">Ātrā spēle</button><button class="go" id="go">Pievienoties</button></div>
    </div>
@@ -619,7 +622,7 @@ function netSync(dt){if(!NR)return;const peers=NR.peers();
  for(const p of peers){if(p.isMe&&p.sameTab){myPeer=p.peer;continue}if(p.kind!=='viewer')continue;const q=p.presence||{};if(typeof q.x!=='number')continue;
   let s=RS.get(p.peer),fresh=false;
   if(!s){s=mk(0,'',false);s.isR=true;s.peer=p.peer;s.alive=false;RS.set(p.peer,s);S.push(s);fresh=true;s.x=num(q.x,0);s.y=num(q.y,0)}
-  s.name=String(q.n||'Karavīrs').slice(0,14);s.bd=BODIES[q.bd]?q.bd|0:0;s.ws=WSK[q.ws]?q.ws|0:0;s.team=mode===1?num(q.tm,7)|0:(q.tm===1?1:0);s.tx=Math.max(0,Math.min(WW,num(q.x,s.x)));s.ty=Math.max(-400,Math.min(WH,num(q.y,s.y)));
+  s.name=String(q.n||'Karavīrs').slice(0,14);s.xp=num(q.xp,0);s.bd=BODIES[q.bd]?q.bd|0:0;s.ws=WSK[q.ws]?q.ws|0:0;s.team=mode===1?num(q.tm,7)|0:(q.tm===1?1:0);s.tx=Math.max(0,Math.min(WW,num(q.x,s.x)));s.ty=Math.max(-400,Math.min(WH,num(q.y,s.y)));
   s.vx=num(q.vx,0);s.vy=num(q.vy,0);s.aim=num(q.a,0);s.wep=Math.max(0,Math.min(9,num(q.w,0)|0));s.mhp=Math.max(1,num(q.mh,100));s.hp=num(q.hp,s.mhp);s.crd=!!q.cr;s.h=s.crd?30:46;s.k=num(q.k,0)|0;s.d=num(q.d,0)|0;
   const al=!!q.al;if(al&&!s.alive){s.x=s.tx;s.y=s.ty}s.alive=al;s.face=Math.cos(s.aim)<0?-1:1;
   if(num(q.rd,0)>rd){rd=num(q.rd,0)|0;resetRound()}
@@ -639,7 +642,7 @@ function netSync(dt){if(!NR)return;const peers=NR.peers();
  if(mode===0&&won>=0||mode===1&&won){const mine=mode===0?won===P1.team:won===P1;const xp=mine?300:60,cn=mine?80:20;addXP(xp);SV.coins+=cn;if(mine){SV.notes=(SV.notes|0)+1;CH('win',1,{on:1,mo:mode})}CH('game',1);SV.st.g++;if(mine)SV.st.w++;save();
   say(mode===0?`${T[won].n} uzvar raundu`:`${won.name} uzvar raundu`,`Tu saņem ${xp} XP un ${cn} monētas. Jauns raunds.`);rd++;resetRound()}
  netT-=dt;if(netT<=0){netT=.05;
-  NR.presence({n:SV.name,c:SV.clan,bd:SV.body,ws:SV.wsk[P1.wep]|0,tm:P1.team,x:Math.round(P1.x),y:Math.round(P1.y),vx:Math.round(P1.vx),vy:Math.round(P1.vy),a:Math.round(P1.aim*100)/100,w:P1.wep,hp:Math.max(0,Math.ceil(P1.hp)),mh:P1.mhp,al:P1.alive?1:0,cr:P1.crd?1:0,k:P1.k,d:P1.d,rd,sh:myShots,dl:myDeaths,mn:myMines.map(m=>({i:m.i,x:Math.round(m.x),y:Math.round(m.y)}))}).catch(()=>{})}}
+  NR.presence({n:SV.name,xp:SV.xp|0,c:SV.clan,bd:SV.body,ws:SV.wsk[P1.wep]|0,tm:P1.team,x:Math.round(P1.x),y:Math.round(P1.y),vx:Math.round(P1.vx),vy:Math.round(P1.vy),a:Math.round(P1.aim*100)/100,w:P1.wep,hp:Math.max(0,Math.ceil(P1.hp)),mh:P1.mhp,al:P1.alive?1:0,cr:P1.crd?1:0,k:P1.k,d:P1.d,rd,sh:myShots,dl:myDeaths,mn:myMines.map(m=>({i:m.i,x:Math.round(m.x),y:Math.round(m.y)}))}).catch(()=>{})}}
 function resetRound(){P1.k=0;P1.d=0;streak=0;for(const s of RS.values()){s.k=0;s.d=0}score=[0,0];spawn(P1)}
 function gotKill(){P1.k++;CH('k',1,{on:1,m:MAPS.indexOf(MAP),c:WEP[P1.wep].c});SV.wk[P1.wep]=(SV.wk[P1.wep]|0)+1;addXP(100);SV.coins+=20;SV.st.k++;streak++;const st={3:'Trīs pēc kārtas',5:'Nenoturams',8:'Leģenda',12:'Dievišķs'}[streak];if(st)say(st,`${streak} nogalinājumi bez nāves`);SV.st.best=Math.max(SV.st.best,streak);hitm=.25;save()}
 function remoteShot(s,o){s.fl=.06;shell(s);const x=num(o.x,s.x+13),y=num(o.y,s.y+18);
@@ -858,6 +861,9 @@ function drawRect(r,m,ctx){const c=ctx||g;
   const tg=c.createLinearGradient(0,r.y,0,r.y+r.h);tg.addColorStop(0,'#d5dadc');tg.addColorStop(.3,'#8e9598');tg.addColorStop(.35,'#4c5357');tg.addColorStop(1,'#2a2f32');c.fillStyle=tg;c.fillRect(r.x,r.y,r.w,r.h);
   c.strokeStyle='#1d2124';c.lineWidth=1.5;c.beginPath();for(let x=r.x;x<r.x+r.w-10;x+=20){c.moveTo(x,r.y+r.h-1);c.lineTo(x+10,r.y+7);c.lineTo(x+20,r.y+r.h-1)}c.stroke();
   c.fillStyle='#e9eef0';for(let x=r.x+6;x<r.x+r.w;x+=30)c.fillRect(x,r.y+2,2,2);
+  c.fillStyle='#ffffff22';for(let x=r.x+3;x<r.x+r.w-3;x+=7){c.fillRect(x,r.y+1,3,1);c.fillRect(x+3,r.y+3,3,1)}
+  for(const ex of[r.x,r.x+r.w-16]){c.save();c.beginPath();c.rect(ex,r.y+5,16,r.h-5);c.clip();c.fillStyle='#e0b020';c.fillRect(ex,r.y+5,16,r.h-5);c.fillStyle='#151515';for(let k=-20;k<30;k+=8){c.beginPath();c.moveTo(ex+k,r.y+r.h);c.lineTo(ex+k+4,r.y+r.h);c.lineTo(ex+k+4+r.h,r.y);c.lineTo(ex+k+r.h,r.y);c.fill()}c.restore()}
+  {let sd=(r.x*7+r.y*13)|0;const R=()=>(sd=(sd*16807+11)%2147483647)/2147483647;for(let i=0;i<Math.max(1,r.w/120|0);i++){const sx=r.x+20+R()*(r.w-40),sw=8+R()*22;const rg=c.createLinearGradient(0,r.y+r.h,0,r.y+r.h+18+R()*20);rg.addColorStop(0,'#7a3a1490');rg.addColorStop(1,'#7a3a1400');c.fillStyle=rg;c.fillRect(sx,r.y+r.h-2,sw*.4,40);c.fillStyle='#8a4a1a55';c.fillRect(sx-sw/2,r.y+r.h-5,sw,4)}}
   for(let x=r.x+22;x<r.x+r.w-40;x+=90){if(SV.opt.fx){const lg=c.createLinearGradient(0,r.y+r.h,0,r.y+r.h+120);lg.addColorStop(0,'#ffe3a02a');lg.addColorStop(1,'#ffe3a000');c.fillStyle=lg;c.beginPath();c.moveTo(x,r.y+r.h+4);c.lineTo(x+40,r.y+r.h+4);c.lineTo(x+75,r.y+r.h+120);c.lineTo(x-35,r.y+r.h+120);c.fill()}c.fillStyle='#ffd98a30';c.fillRect(x-6,r.y+r.h,52,14);c.fillStyle='#fff1c4';rr(x,r.y+r.h+1,40,6,3);c.fill();c.fillStyle='#7a6a3a';c.fillRect(x+19,r.y+r.h+1,2,6)}
   c.fillStyle='#ffffff40';c.fillRect(r.x,r.y,r.w,1);return}
  if(r.k==='g'){c.fillStyle=m.gnd[0];c.fillRect(r.x,r.y,r.w,r.h);if(ctx){c.fillStyle=m.gnd[1];c.fillRect(r.x,r.y,r.w,4);return}
@@ -995,10 +1001,13 @@ function drawSol(s){const f=s.face,tc=col(s),hy=s.crd?12:0,bd=s.isP?SV.body:(s.b
  {const e=elbow(sh2,hg,4.2);limb(sh2[0],sh2[1],e[0],e[1],hg[0],hg[1],bd===2?5:bd===4?3.2:4,bd===4?'#8a949b':B.sl);g.fillStyle='#0a0a0a';g.beginPath();g.arc(hg[0],hg[1],2.4,0,7);g.fill();g.fillStyle=bd===4?'#59626a':'#1c1c1c';g.beginPath();g.arc(hg[0],hg[1],1.7,0,7);g.fill()}
  {g.fillStyle='#0a0a0a';g.beginPath();g.arc(fg[0],fg[1],2.2,0,7);g.fill();g.fillStyle=bd===4?'#59626a':'#1c1c1c';g.beginPath();g.arc(fg[0],fg[1],1.5,0,7);g.fill()}
  g.restore();const ty=s.y-(s.crd?12:0);
- if(!s.isP&&s.name){g.font='600 13px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillStyle='#000a';g.fillText(s.name,s.x+14,ty-13);g.fillStyle=tc.c;g.fillText(s.name,s.x+13,ty-14);
-  if(s.hp<s.mhp){g.fillStyle='#000a';g.fillRect(s.x-2,ty-9,30,4);g.fillStyle=tc.c;g.fillRect(s.x-2,ty-9,30*Math.max(0,s.hp)/s.mhp,4)}
-  if(s.isR){g.fillStyle='#8fd16a';g.beginPath();g.arc(s.x+13-g.measureText(s.name).width/2-7,ty-18,3,0,7);g.fill()}}
- else if(s.isP){g.fillStyle='#e3c14a';g.beginPath();g.moveTo(s.x+7,ty-16);g.lineTo(s.x+19,ty-16);g.lineTo(s.x+13,ty-8);g.fill()}}
+ if(s.name||s.isP){const nm=s.isP?SV.name:s.name,lv=s.isP?rankInfo(SV.xp).i:s.isR?rankInfo(s.xp).i:(s.lv??(s.lv=([...nm].reduce((a,c)=>a+c.charCodeAt(0),0)*7)%45+1));
+  g.font='700 12px Arial,Helvetica,sans-serif';g.textAlign='center';const tw=g.measureText(nm).width,cx=s.x+13-7,ny=ty-17;
+  g.fillStyle='#000c';g.fillText(nm,cx+1,ny+1);g.fillStyle=s.isP?'#ffffff':(mode===1?'#f2f2f2':tc.c);g.fillText(nm,cx,ny);
+  {const sx=cx+tw/2+8,sy=ny-4,c=lvc(lv);g.save();g.translate(sx,sy);g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?2.6:6;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fillStyle=c;g.fill();g.strokeStyle='#000';g.lineWidth=1;g.stroke();g.restore()}
+  const bw=Math.max(34,tw*.9),bx=s.x+13-bw/2,hp=Math.max(0,s.hp)/s.mhp;g.fillStyle='#000b';g.fillRect(bx-1,ny+3,bw+2,5);g.fillStyle=hp>.5?'#3fd03a':hp>.25?'#e0c03a':'#e03a2a';g.fillRect(bx,ny+4,bw*hp,3);
+  if(s.isR){g.fillStyle='#8fd16a';g.beginPath();g.arc(cx-tw/2-7,ny-4,3,0,7);g.fill()}
+  if(s.isP){const by=ny-26+Math.sin(now*5)*2;g.fillStyle='#000';g.beginPath();g.moveTo(s.x+4,by-1);g.lineTo(s.x+22,by-1);g.lineTo(s.x+13,by+9);g.fill();g.fillStyle='#f0c020';g.beginPath();g.moveTo(s.x+6,by);g.lineTo(s.x+20,by);g.lineTo(s.x+13,by+7);g.fill()}}}
 function txt(t,x,y,sz,c,al){g.font=`700 ${Math.round(sz*.84)}px Arial,Helvetica,sans-serif`;g.textAlign=al||'left';g.fillStyle='#0009';g.fillText(t,x+1,y+2);g.fillStyle=c;g.fillText(t,x,y)}
 const clock=v=>{const m=Math.max(0,Math.ceil(v));return`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
 function pan(x,y,w,h,a){const pg=g.createLinearGradient(0,y,0,y+h);pg.addColorStop(0,'#262420'+(a||'f0'));pg.addColorStop(1,'#0b0a09'+(a||'f0'));g.fillStyle=pg;g.fillRect(x,y,w,h);g.strokeStyle='#000';g.lineWidth=2;g.strokeRect(x+1,y+1,w-2,h-2);g.strokeStyle='#4a4237';g.lineWidth=1;g.strokeRect(x+2.5,y+2.5,w-5,h-5)}
@@ -1033,7 +1042,7 @@ function drawHud(){const HH=SV.opt.hh===1&&state==='play';if(HH)g.globalAlpha=0;
  if(!P1)return;const s=P1,w=WEP[s.wep],bx=6,by=VH-82;
  for(let i=0;i<10;i++){const o=owns('w'+i),x=bx+10+i*25;txt(String(i+1),x,by-10,15,i===s.wep?'#ffb347':o?'#e9a23b':'#5a544a','center');
   if(i===s.wep){g.fillStyle='#e9822b';g.beginPath();g.moveTo(x-8,by-40);g.lineTo(x+8,by-40);g.lineTo(x,by-30);g.fill()}}
- pan(bx,by,150,76);g.save();g.translate(bx+42,by+30);g.scale(2.3,2.3);g.filter='brightness(1.6)';gun(w,SV.wsk[s.wep]);g.filter='none';g.restore();inset(bx+18,by+52,114,20);txt(w.n,bx+75,by+68,15,'#e9a23b','center');
+ pan(bx,by,150,76);g.save();g.translate(bx+42,by+30);g.scale(2.3,2.3);g.filter='brightness(1.6)';gun(w,SV.wsk[s.wep]);g.filter='none';g.restore();inset(bx+18,by+52,114,20);txt(`${w.n} · ${Math.round(w.dmg*w.pel*.9)}–${Math.round(w.dmg*w.pel*1.1)}`,bx+75,by+68,14,'#e9a23b','center');
  const bar=(x,y,p,c1,c2,label,ic)=>{pan(x,y,262,36);ic(x+16,y+18);const bg=g.createLinearGradient(0,y+7,0,y+29);bg.addColorStop(0,c1);bg.addColorStop(1,c2);g.fillStyle='#050505';g.fillRect(x+30,y+7,130,22);g.fillStyle=bg;g.fillRect(x+31,y+8,128*Math.max(0,Math.min(1,p)),20);
   g.fillStyle='#ffffff30';g.fillRect(x+31,y+8,128*Math.max(0,Math.min(1,p)),3);inset(x+168,y+7,86,22);txt(label,x+211,y+24,16,'#e9a23b','center')};
  bar(bx+154,by,s.rel>0?1-s.rel/w.rel:s.ammo[s.wep]/w.mag,s.rel>0?'#ffe08a':'#ffab3d',s.rel>0?'#c98a1a':'#d0620c',s.rel>0?'Pārlādē':`${s.ammo[s.wep]} / ${w.mag}`,(x,y)=>icDraw('ammo',x-11,y-11,22));
@@ -1059,13 +1068,15 @@ function drawBoard(){g.fillStyle='#0b1110e8';rr(VW/2-420,90,840,520,12);g.fill()
 function draw(){g.setTransform(1,0,0,1,0,0);drawBg();g.save();
  g.translate(-Math.round(cam.x)+(Math.random()-.5)*shake,-Math.round(cam.y)+(Math.random()-.5)*shake);drawMap();
  for(const s of S)if(s.alive)drawSol(s);
- g.lineCap='round';for(const b of B){if(b.ex){g.fillStyle=b.gr?'#9fbf4a':'#ffb347';g.beginPath();g.arc(b.x,b.y,5,0,7);g.fill();continue}g.strokeStyle='#ffe2a0';g.lineWidth=2;g.beginPath();g.moveTo(b.px,b.py);g.lineTo(b.x,b.y);g.stroke()}
+ g.lineCap='round';for(const b of B){if(b.ex){g.fillStyle=b.gr?'#9fbf4a':'#ffb347';g.beginPath();g.arc(b.x,b.y,5,0,7);g.fill();if(!b.gr&&SV.opt.fx){g.globalCompositeOperation='lighter';const rg=g.createRadialGradient(b.x,b.y,0,b.x,b.y,18);rg.addColorStop(0,'#ffb04780');rg.addColorStop(1,'#ff600000');g.fillStyle=rg;g.fillRect(b.x-18,b.y-18,36,36);g.globalCompositeOperation='source-over'}continue}
+ if(SV.opt.fx){g.globalCompositeOperation='lighter';g.strokeStyle='#ff9a3040';g.lineWidth=6;g.beginPath();g.moveTo(b.px,b.py);g.lineTo(b.x,b.y);g.stroke();g.globalCompositeOperation='source-over'}g.strokeStyle='#ffe2a0';g.lineWidth=2;g.beginPath();g.moveTo(b.px,b.py);g.lineTo(b.x,b.y);g.stroke();g.strokeStyle='#fffaf0';g.lineWidth=.8;g.beginPath();g.moveTo((b.px+b.x)/2,(b.py+b.y)/2);g.lineTo(b.x,b.y);g.stroke()}
  for(const q of G){g.fillStyle='#4e5c30';g.beginPath();g.arc(q.x,q.y,6,0,7);g.fill();if(Math.floor(q.t*8)%2){g.fillStyle='#ff4d2e';g.fillRect(q.x-1,q.y-9,3,3)}}
  for(const p of P){const al=Math.max(0,p.l/p.ml);if(p.fb){g.globalAlpha=1;g.globalCompositeOperation='lighter';const k=1-al,rg=g.createRadialGradient(p.x,p.y,0,p.x,p.y,p.s*(.5+k*.6));rg.addColorStop(0,`rgba(255,240,200,${al})`);rg.addColorStop(.35,`rgba(255,150,50,${al*.8})`);rg.addColorStop(1,'rgba(255,80,0,0)');g.fillStyle=rg;g.beginPath();g.arc(p.x,p.y,p.s*(.5+k*.6),0,7);g.fill();g.globalCompositeOperation='source-over';continue}
  if(p.sm){g.globalAlpha=al*.45;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.s/2,0,7);g.fill();continue}
  if(p.shl){g.globalAlpha=Math.min(1,al*2);g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-2,-1,4,2);g.restore();continue}
  g.globalAlpha=al;g.fillStyle=p.c;g.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}g.globalAlpha=1;
- g.restore();if(!VIG){VIG=document.createElement('canvas');VIG.width=VW;VIG.height=VH;const v=VIG.getContext('2d'),rg=v.createRadialGradient(VW/2,VH*.45,VH*.35,VW/2,VH*.45,VW*.75);rg.addColorStop(0,'#0000');rg.addColorStop(1,'#000000a0');v.fillStyle=rg;v.fillRect(0,0,VW,VH)}g.drawImage(VIG,0,0);drawHud()}
+ g.restore();if(SV.opt.fx){g.fillStyle='#ffe8c0';for(let i=0;i<46;i++){const ph=i*97.3,sx=((ph*13.7+now*(6+i%5*3)-cam.x*(.15+i%3*.1))%(VW+40)+VW+40)%(VW+40)-20,sy=((ph*7.1+Math.sin(now*.6+i)*30-cam.y*(.1+i%4*.05))%VH+VH)%VH;g.globalAlpha=.08+.1*(.5+.5*Math.sin(now*1.3+i));const z=1+i%3;g.fillRect(sx,sy,z,z)}g.globalAlpha=1}
+ if(!VIG){VIG=document.createElement('canvas');VIG.width=VW;VIG.height=VH;const v=VIG.getContext('2d'),rg=v.createRadialGradient(VW/2,VH*.45,VH*.35,VW/2,VH*.45,VW*.75);rg.addColorStop(0,'#0000');rg.addColorStop(1,'#000000a0');v.fillStyle=rg;v.fillRect(0,0,VW,VH)}g.drawImage(VIG,0,0);drawHud()}
 let VIG=null;
 // vestibils
 const esc=v=>String(v).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -1077,8 +1088,8 @@ const ptsTotal=()=>rankInfo(SV.xp).i,ptsFree=()=>ptsTotal()-SKL.reduce((a,[k])=>
 function renderTop(){const r=rankInfo(SV.xp);$('rk').innerHTML=`${ICO.star(lvc(r.i))} <b class="rkn">${r.i}</b>`;$('rk').title=`${r.i}. līmenis · ${r.n}`;$('xp').innerHTML=ICO.xp()+' '+(r.nx?`${SV.xp} / ${r.nx[0]}`:`${SV.xp} · maks.`);$('xpb').style.width=Math.round(r.p*100)+'%';$('cn').innerHTML=ICO.coin()+`<b class="vb">${SV.coins|0}</b><button class="plus" data-goshop="1" title="Uz veikalu" aria-label="Uz veikalu">+</button>`;$('nt').innerHTML=ICO.note()+`<b class="vb">${SV.notes|0}</b><button class="plus" data-goshop="1" title="Uz veikalu" aria-label="Uz veikalu">+</button>`;$('sndb').innerHTML=ICO.snd(SV.opt.snd);$('sndb').title=SV.opt.snd?'Skaņa ieslēgta':'Skaņa izslēgta'}
 function roomCount(i){return lobbyPeers.filter(p=>p.presence&&p.presence.where==='r'+i).length}
 function renderRooms(){const on=flt==='on';$('difw').classList.toggle('hide',on);$('go').textContent=on?'Pievienoties':'Sākt kauju';
- const rf=+($('rflt').value||-1);$('rl').innerHTML=on?ONL.map((r,i)=>rf>=0&&r[2]!==rf?'':`<tr data-i="${i}" tabindex="0" class="${i===room?'sel':''}"><td>${esc(r[0])}</td><td>${MAPS[r[1]].n}</td><td><span class="tag">${MODES[r[2]].s}</span> ${MODES[r[2]].n}</td><td class="num">${RM?roomCount(i)+' / 8':'0 / 8'}</td><td class="num lvr">${ICO.star(lvc(ONLV[i][0]))}${ONLV[i][0]}–${ICO.star(lvc(ONLV[i][1]))}${ONLV[i][1]}</td></tr>`).join('')
-  :ROOMS.map((r,i)=>rf>=0&&r[2]!==rf?'':`<tr data-i="${i}" tabindex="0" class="${i===room?'sel':''}"><td>${esc(r[0])}</td><td>${MAPS[r[1]].n}</td><td><span class="tag">${MODES[r[2]].s}</span> ${MODES[r[2]].n}</td><td class="num">${r[2]===1?r[3]+' boti':r[2]===3?r[3]+' + viļņi':r[3]+' pret '+r[3]}</td><td class="num lvr">${ICO.star(lvc(0))}0–${ICO.star(lvc(70))}70</td></tr>`).join('');
+ const rf=+($('rflt').value||-1);$('rl').innerHTML=on?ONL.map((r,i)=>rf>=0&&r[2]!==rf?'':`<tr data-i="${i}" tabindex="0" class="${i===room?'sel':''}"><td>${esc(r[0])}</td><td>${MAPS[r[1]].n}</td><td><span class="tag">${MODES[r[2]].s}</span> ${MODES[r[2]].n}</td><td class="num">${RM?roomCount(i)+' / 8':'0 / 8'}</td><td class="num lvr">${ICO.star(lvc(ONLV[i][0]))}${ONLV[i][0]}–${ICO.star(lvc(ONLV[i][1]))}${ONLV[i][1]}</td><td class="eye" title="Kas ir istabā">${ICO.acc()}</td></tr>`).join('')
+  :ROOMS.map((r,i)=>rf>=0&&r[2]!==rf?'':`<tr data-i="${i}" tabindex="0" class="${i===room?'sel':''}"><td>${esc(r[0])}</td><td>${MAPS[r[1]].n}</td><td><span class="tag">${MODES[r[2]].s}</span> ${MODES[r[2]].n}</td><td class="num">${r[2]===1?r[3]+' boti':r[2]===3?r[3]+' + viļņi':r[3]+' pret '+r[3]}</td><td class="num lvr">${ICO.star(lvc(0))}0–${ICO.star(lvc(70))}70</td><td class="eye" title="Priekšskatījums">${ICO.acc()}</td></tr>`).join('');
  const sel=on?ONL[room]:ROOMS[room];if(sel)preview($('pv'),sel[1]);
  const rp=on?lobbyPeers.filter(p=>p.kind==='viewer'&&p.presence&&p.presence.where==='r'+room):[];
  $('rpl').innerHTML=on?(rp.length?rp.map(p=>{const q=p.presence;return`<div><span>${typeof q.c==='string'&&q.c?`<b class="ct">[${esc(q.c.slice(0,4))}]</b>`:''}${esc(String(q.n||'Karavīrs').slice(0,14))}</span>${lvTag(q.xp)}</div>`}).join(''):'<small>Istaba ir tukša. Pievienojies pirmais.</small>'):`<small>${sel?(sel[2]===1?sel[3]+' boti':sel[2]===3?'Tava komanda pret viļņiem':sel[3]+' pret '+sel[3]+' ar botiem'):''}</small>`}
@@ -1281,7 +1292,7 @@ $('ci').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});$('cs').o
  const tick=()=>{const d=new Date();$('clock').textContent=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()} ${hhmm()}`};tick();setInterval(tick,15000);
  const find=()=>{const v=$('cfind').value.trim().toLowerCase();if(!v)return;const p=lobbyPeers.find(q=>!(q.isMe&&q.sameTab)&&q.presence&&String(q.presence.n||'').toLowerCase()===v)||lobbyPeers.find(q=>!(q.isMe&&q.sameTab)&&q.presence&&String(q.presence.n||'').toLowerCase().includes(v));
   if(p){openPP(p.peer);$('cfind').value=''}else sysChat(RM?`Spēlētājs „${$('cfind').value.trim().slice(0,14)}” šobrīd nav tiešsaistē.`:'Meklēšana strādā tiešsaistē.')};
- document.querySelector('.bar1').addEventListener('click',e=>{if(e.target.closest('[data-goshop]'))document.querySelector('[data-t=shop]').click()});$('usrout').onclick=()=>$('lgout').onclick();$('cfb').onclick=find;$('cfind').addEventListener('keydown',e=>{if(e.key==='Enter')find()});
+ document.querySelector('.bar1').addEventListener('click',e=>{if(e.target.closest('[data-goshop]'))document.querySelector('[data-t=shop]').click()});$('usrout').onclick=()=>$('lgout').onclick();{const dz=async()=>{try{const r=await fetch('https://discord.com/api/v9/invites/6Jqc9YeAdb?with_counts=true');if(!r.ok)return;const d=await r.json();const n=d&&typeof d.approximate_presence_count==='number'?d.approximate_presence_count:null;if(n!==null){$('dscn').textContent=n+' ONLINE';$('dsc').title=`Discord: ${n} tiešsaistē`+(typeof d.approximate_member_count==='number'?`, ${d.approximate_member_count} biedri`:'')}}catch(e){}};dz();setInterval(dz,300000)}$('cfb').onclick=find;$('cfind').addEventListener('keydown',e=>{if(e.key==='Enter')find()});
  $('rflt').onchange=()=>renderRooms();$('rref').onclick=()=>{renderNet();sysChat('Istabu saraksts atjaunots.')};$('rall').onclick=()=>{$('rflt').value='-1';renderRooms()}}
 $('skins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SV.skin=+b.dataset.s;save();renderProf()});
 $('skl').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||ptsFree()<=0||sk(b.dataset.k)>=10)return;SV.sk[b.dataset.k]++;save();renderProf()});

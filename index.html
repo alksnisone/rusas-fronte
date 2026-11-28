@@ -168,7 +168,7 @@ select{font:600 15px Barlow,sans-serif;min-height:36px;background:linear-gradien
 .card::before,.item::before{content:'';position:absolute;inset:3px;pointer-events:none;background:radial-gradient(circle,#7a6a52 1.2px,#0000 1.6px) 0 0/6px 6px no-repeat,radial-gradient(circle,#7a6a52 1.2px,#0000 1.6px) 100% 0/6px 6px no-repeat,radial-gradient(circle,#7a6a52 1.2px,#0000 1.6px) 0 100%/6px 6px no-repeat,radial-gradient(circle,#7a6a52 1.2px,#0000 1.6px) 100% 100%/6px 6px no-repeat}
 .card,.item{position:relative}
 .tabs button.on,.sub button.on{box-shadow:inset 0 -2px 0 #ffcf7a,0 0 14px #e0642c55}
-.sgun{width:100%;aspect-ratio:3/1;background:radial-gradient(#3a2e22,#141210);margin-bottom:4px}
+.sgun{width:100%;aspect-ratio:3/1;background:none;margin-bottom:4px}
 .xout{background:linear-gradient(#e0402e,#a01a10 55%,#6a0c06)!important;color:#fff!important;font-weight:700!important;margin-left:4px}
 .lgdb{font:600 13px Barlow,sans-serif;color:#a59d8e;margin:4px 0 0}.lgdb.on{color:#9be05a}.lgdb.off{color:#e0a060}
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:0 0 auto;filter:drop-shadow(0 1px 1px #000)}
@@ -269,7 +269,8 @@ body{background:#0b0806}.screen{transition:transform .18s ease;transform-origin:
 
 .shg{display:grid;grid-template-columns:240px minmax(0,1fr);gap:8px;height:100%}.shcat{display:flex;flex-direction:column;gap:3px}
 .shcat button{display:flex;align-items:center;justify-content:space-between;min-height:34px;padding:0 6px 0 10px;background:linear-gradient(#a86a2c,#7a4818);color:#f2e6c8;font:400 15px Arial!important;border:1px solid #3a2208}.shcat button.on{background:linear-gradient(#e89a48,#b8702a);color:#fff}
-.shcat canvas{width:84px;height:28px;filter:brightness(0) contrast(1)}
+.shcat canvas{width:96px;height:32px;filter:brightness(0) contrast(1)}
+.shcat{position:sticky;top:0;align-self:start}.shcat button{min-height:40px;font-size:16px!important}.wcard.cur{background:linear-gradient(90deg,#e89a4826,#0000 70%);box-shadow:inset 3px 0 0 #e89a48}
 .shtop{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.shtop button{min-height:30px;background:linear-gradient(#262626,#050505);color:#f2f2f2;font:400 14px Arial!important}.shtop button.on{background:linear-gradient(#a8743f,#6c4220)}
 .shop.shw{display:flex;flex-direction:column;gap:0;max-height:none}
 .wcard{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 150px;gap:14px;padding:10px 6px;border-bottom:1px solid #ffffff14}
@@ -484,10 +485,13 @@ const MAPS=[
   ctr:[[1500,860,200,60],[1450,620,300,18,1],[1520,460,160,18,1]],pk:[[200,700,'hp'],[730,680,'am'],[800,520,'hp']],pkc:[[1600,460,'am']]},
  {n:'Jumti',d:'Pilsētas jumti saulrietā, skursteņi un ventilācijas kastes.',sky:['#1b1d3a','#4a3a63','#c86f6f'],glow:'#ffb38a',far:'#2a2546',mid:'#1f1b36',win:'#ffd27a',gnd:['#2b2a33','#57546a'],box:'b',
   half:[[200,800,260,120],[600,740,200,180],[950,800,220,120],[1250,700,160,220],[470,660,120,18,1],[820,600,140,18,1],[1080,560,160,18,1],[300,620,140,18,1]],
-  ctr:[[1500,760,200,160],[1450,580,300,18,1],[1530,430,140,18,1]],pk:[[330,800,'am'],[700,740,'hp'],[1160,560,'am']],pkc:[[1600,430,'hp']]}];
-const ONLV=[[0,70],[0,20],[0,70],[10,70],[0,70],[0,20],[20,70],[0,70],[0,70],[30,70]];
-const ONL=[['Rūsas cehs',0,0],['Ostas haoss',1,1],['Dziļā šahta',2,0],['Vagonu duelis',3,1],['Jumtu komandas',4,0],['Fabrikas arēna',0,1],['Doku komandas',1,0],['Šahtas arēna',2,1],['Depo komandas',3,0],['Jumtu haoss',4,1]];
-const ROOMS=[['Rūsas cehs',0,0,5],['Krānu ēna',1,0,5],['Dziļā šahta',2,0,4],['Vagonu labirints',3,0,5],['Jumtu komandas',4,0,5],['Karstā zona',0,1,7],['Ostas haoss',1,1,7],['Tumšais tunelis',2,1,6],['Jumtu duelis',4,1,6],
+  ctr:[[1500,760,200,160],[1450,580,300,18,1],[1530,430,140,18,1]],pk:[[330,800,'am'],[700,740,'hp'],[1160,560,'am']],pkc:[[1600,430,'hp']]},
+ {n:'Saules nometne',camp:1,d:'Tropu bāze saulē: palmas, tanka vraks, konteineri, sastatnes un sieta žogi.',sky:['#6f9488','#c9c46e','#efd98a'],glow:'#fff4c0',far:null,mid:'#000',win:null,gnd:['#4a3a28','#7a6040'],box:'m',
+  half:[[120,760,240,18,1],[160,600,180,18,1],[430,840,150,80],[640,700,260,18,1],[700,860,70,60],[980,780,240,18,1],[900,540,240,18,1],[1180,880,80,40],[560,500,140,18,1]],
+  ctr:[[1440,720,320,18,1],[1500,560,200,18,1],[1540,400,120,18,1],[1520,840,160,80]],pk:[[220,760,'hp'],[760,700,'am'],[1000,540,'am']],pkc:[[1600,400,'hp']]}];
+const ONLV=[[0,70],[0,20],[0,70],[10,70],[0,70],[0,20],[20,70],[0,70],[0,70],[30,70],[0,70],[0,70]];
+const ONL=[['Rūsas cehs',0,0],['Ostas haoss',1,1],['Dziļā šahta',2,0],['Vagonu duelis',3,1],['Jumtu komandas',4,0],['Fabrikas arēna',0,1],['Doku komandas',1,0],['Šahtas arēna',2,1],['Depo komandas',3,0],['Jumtu haoss',4,1],['Saulainā nometne',5,0],['Nometnes haoss',5,1]];
+const ROOMS=[['Saulainā nometne',5,0,5],['Nometnes haoss',5,1,7],['Rūsas cehs',0,0,5],['Krānu ēna',1,0,5],['Dziļā šahta',2,0,4],['Vagonu labirints',3,0,5],['Jumtu komandas',4,0,5],['Karstā zona',0,1,7],['Ostas haoss',1,1,7],['Tumšais tunelis',2,1,6],['Jumtu duelis',4,1,6],
  ['Karogs fabrikā',0,2,5],['Doku karogi',1,2,5],['Šahtas karogs',2,2,4],['Depo karogi',3,2,5],['Fabrikas aizstāvji',0,3,3],['Doku izdzīvošana',1,3,3],['Pēdējā šahta',2,3,3],['Depo izdzīvošana',3,3,3]];
 const BODIES=[{n:'Kājnieks',p:0,r:0,d:'Standarta ķivere, bruņuveste un brilles.'},{n:'Skauts',p:800,r:0,d:'Viegls tērps, cepure un sejas lakats.'},{n:'Smagais',p:2500,r:10,d:'Bieza bruņa, plecu plātnes un slēgta ķivere.'},{n:'Ēna',p:40,cur:'n',r:15,d:'Melns tērps ar kapuci un spīdošām acīm.'},{n:'Kiborgs',p:80,cur:'n',r:20,d:'Metāla korpuss ar vienu spīdošu aci.'}];
 const SKINS=[{n:'Komandas',c:null,p:0},{n:'Tuksnesis',c:'#c2a46a',p:600},{n:'Nakts',c:'#26262c',p:600},{n:'Purvs',c:'#5d6b3a',p:900},{n:'Zelts',c:'#e6c24a',p:30,cur:'n'}];
@@ -509,7 +513,7 @@ const SKL=[['acc','Precizitāte','Mazāka izkliede, −5% par punktu'],['str','S
 const ACTS=[['left','Pa kreisi','KeyA'],['right','Pa labi','KeyD'],['jump','Lēkt','KeyW'],['down','Pietupties (ar lēcienu nolēkt)','KeyS'],['reload','Pārlādēt','KeyR'],['gren','Granāta','KeyG'],['mine','Mīna','KeyF'],['board','Rezultāti','Tab'],['pause','Izvēlne','KeyP'],['mute','Skaņa','KeyM']];
 const LB=[['Tērauda Vilks',52000],['Rūsganais',41800],['Nakts Pūce',33500],['Ledus Lācis',26200],['Kapteinis Kaija',19800],['Dzelzs Ezis',14600],['Šahtas Sesks',10400],['Doku Vanags',7300],['Klusais Stārķis',4900],['Purva Lūsis',3100],['Sarkanā Zīle',1800],['Jaunais Bebrs',700]];
 // saglabāšana
-const DEF=()=>({xp:0,coins:0,name:'Karotājs',own:{},skin:0,body:0,wsk:{},clan:'',notes:3,ch:{},wk:{},st:{g:0,w:0,k:0,d:0,best:0,wave:0,caps:0},hof:[],sk:{},keys:{},daily:{},promo:{},spins:0,spxp:{},opt:{snd:1,fx:1,ch:0,cc:0,vol:80,shk:1,hh:0}});
+const DEF=()=>({xp:0,coins:0,name:'Karotājs',own:{},skin:0,body:0,wsk:{},clan:'',notes:3,ch:{},wk:{},st:{g:0,w:0,k:0,d:0,best:0,wave:0,caps:0},hof:[],sk:{},keys:{},daily:{},promo:{},spins:0,spxp:{},opt:{snd:1,fx:1,ch:0,cc:1,vol:80,shk:1,hh:0}});
 let SV=DEF(),ACC=null;
 function applySave(o){const nv=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;const keys=SV.keys;for(const k in SV)delete SV[k];Object.assign(SV,DEF());
  try{if(o&&typeof o==='object')Object.assign(SV,o,{st:Object.assign(SV.st,o.st||{}),opt:Object.assign(SV.opt,o.opt||{})})}catch(e){}
@@ -589,7 +593,7 @@ function useAcc(n){ACC=n?n.toLowerCase():null;let o=null;try{o=JSON.parse(localS
 function addXP(n,noCh){const b=rankInfo(SV.xp).i;SV.xp+=n;if(!noCh)CH('xp',n);const a=rankInfo(SV.xp).i;if(a>b){const nt=(a-b)*5;SV.notes=(SV.notes|0)+nt;if(typeof say==='function'&&state==='play')say(`Līmenis ${a}`,`+${nt} banknotes`)}}
 // uzdevumi
 const CHT=[{t:'k',f:n=>`Nogalini ${n} pretiniekus jebkurā kaujā`,b:25},{t:'k',on:1,f:n=>`Nogalini ${n} pretiniekus tiešsaistes istabās`,b:10},
- {t:'k',am:1,f:(n,a)=>`Nogalini ${n} pretiniekus kartē „${MAPS[a].n}”`,b:12,na:5},{t:'k',ac:1,f:(n,a)=>`Nogalini ${n} pretiniekus ar ieroci: ${CATS[a].toLowerCase()}`,b:12,na:5},
+ {t:'k',am:1,f:(n,a)=>`Nogalini ${n} pretiniekus kartē „${MAPS[a].n}”`,b:12,na:6},{t:'k',ac:1,f:(n,a)=>`Nogalini ${n} pretiniekus ar ieroci: ${CATS[a].toLowerCase()}`,b:12,na:5},
  {t:'win',f:n=>`Uzvari ${n} kaujas`,b:3},{t:'win',amo:1,f:(n,a)=>`Uzvari ${n} kaujas režīmā „${MODES[a].n}”`,b:2,na:4},{t:'xp',f:n=>`Nopelni ${n} XP`,b:1500},
  {t:'gren',f:n=>`Met ${n} granātas`,b:15},{t:'flag',f:n=>`Sagrāb ${n} pretinieku karogus`,b:3},{t:'game',f:n=>`Izspēlē ${n} kaujas līdz beigām`,b:4},{t:'wave',f:n=>`Izturi ${n} izdzīvošanas viļņus`,b:8}];
 const PER=[{n:'Dienas',k:'d',m:1,rw:[300,2,600],skip:1},{n:'Nedēļas',k:'w',m:6,rw:[2000,8,4000],skip:3},{n:'Mēneša',k:'m',m:25,rw:[6000,25,15000],skip:6},{n:'Kopienas',k:'c',m:40,rw:[3000,20,6000],skip:0}];
@@ -874,7 +878,7 @@ function drawHall(){const p=.5,ox=-cam.x*p,oy=-cam.y*p,top=150+oy,bot=VH+10;
  for(let x=Math.floor(-ox/90)*90;x+ox<VW;x+=90){g.fillStyle='#e9ddb0';g.fillRect(x+ox+20,top-30,50,6)}
  g.strokeStyle='#3b4044';g.lineWidth=14;g.beginPath();for(let x=Math.floor(-cam.x*.7/600)*600;x-cam.x*.7<VW+300;x+=600){const X=x-cam.x*.7,Y=top-40;g.moveTo(X,Y);g.lineTo(X+220,-30);g.moveTo(X+440,Y);g.lineTo(X+220,-30)}g.stroke();
  g.fillStyle='#0000004a';g.fillRect(0,top,VW,bot-top)}
-function drawBg(){const m=MAP,s2=g.createLinearGradient(0,0,0,VH);s2.addColorStop(0,m.sky[0]);s2.addColorStop(.55,m.sky[1]);s2.addColorStop(1,m.sky[2]);g.fillStyle=s2;g.fillRect(0,0,VW,VH);
+function drawBg(){if(MAP.camp){drawCampBg();return}const m=MAP,s2=g.createLinearGradient(0,0,0,VH);s2.addColorStop(0,m.sky[0]);s2.addColorStop(.55,m.sky[1]);s2.addColorStop(1,m.sky[2]);g.fillStyle=s2;g.fillRect(0,0,VW,VH);
  const gx=m.ceil?VW/2:900-cam.x*.03,gy=m.ceil?VH*.9:(m.box==='k'?180:520)-cam.y*.08,sg=g.createRadialGradient(gx,gy,10,gx,gy,m.ceil?520:260);
  sg.addColorStop(0,m.glow+(m.ceil?'40':'ff'));sg.addColorStop(.2,m.glow+(m.ceil?'22':'88'));sg.addColorStop(1,m.glow+'00');g.fillStyle=sg;g.fillRect(0,0,VW,VH);
  if(m.box==='k'){g.fillStyle='#e8f0ff';g.beginPath();g.arc(gx,gy,26,0,7);g.fill()}
@@ -899,8 +903,110 @@ function drawDeco(m){const p=.62,ox=-cam.x*p,base=900-cam.y*p;
    g.fillStyle='#4a3a30';g.fillRect(X+60,base-80,260,62);g.fillStyle='#00000040';for(let k=70;k<310;k+=30)g.fillRect(X+k,base-72,18,22);g.fillStyle='#2a2420';g.fillRect(X+60,base-20,260,6);g.fillStyle='#1a1a1a';for(const k of[90,120,260,290]){g.beginPath();g.arc(X+k,base-12,9,0,7);g.fill()}}}
  else if(m.box==='b'){for(let x=Math.floor(-ox/380)*380;x+ox<VW+200;x+=380){const X=x+ox;g.fillStyle='#211d38';g.fillRect(X+40,base-360,6,140);g.fillRect(X+20,base-230,46,6);g.beginPath();g.ellipse(X+43,base-250,28,22,0,0,7);g.fill();g.fillRect(X+22,base-230,4,40);g.fillRect(X+60,base-230,4,40);
    g.fillStyle=Math.floor(now*1.2+x)%2?'#ff4a3a':'#5a1a1a';g.fillRect(X+41,base-366,4,4);g.fillStyle='#211d38';g.fillRect(X+230,base-420,3,200);g.fillRect(X+222,base-380,19,2);g.fillRect(X+226,base-350,11,2)}}}
+// saulainā nometne (karte 6): kešoti slāņi un tekstūras
+const CAMP={};
+function cvs(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return[c,c.getContext('2d')]}
+function srnd(s){let sd=(s|0)%2147483646+1;return()=>(sd=(sd*16807)%2147483647)/2147483647}
+function palm(x,X,Y,h,lean,sc,dark){const R=srnd(X*3+h);x.save();x.translate(X,Y);
+ const tx=lean*h*.6,ty=-h;x.lineCap='round';
+ for(let k=0;k<1;k+=.04){const a=k,b=k+.05,px=tx*a*a,py=ty*a,qx=tx*b*b,qy=ty*b,w=(12-8*a)*sc;x.strokeStyle=dark?'#2c2a1e':(Math.floor(k*25)%2?'#6b5536':'#584429');x.lineWidth=w;x.beginPath();x.moveTo(px,py);x.lineTo(qx,qy);x.stroke();
+  if(!dark){x.strokeStyle='#00000040';x.lineWidth=1.2;x.beginPath();x.moveTo(px-w/2,py);x.lineTo(px+w/2,py-2);x.stroke()}}
+ x.translate(tx,ty);
+ for(let f=0;f<9;f++){const an=-Math.PI/2+(f/8-.5)*3.6+(R()-.5)*.3,L=(70+R()*40)*sc,cx=Math.cos(an)*L*.55,cy=Math.sin(an)*L*.55-12*sc,ex=Math.cos(an)*L,ey=Math.sin(an)*L+L*.35;
+  const col=dark?'#2f3324':['#3f6b2a','#4f7d31','#365c24','#5d8a3a'][f%4];x.strokeStyle=col;x.lineWidth=3*sc;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(cx,cy,ex,ey);x.stroke();
+  x.fillStyle=col;for(let t=.15;t<1;t+=.07){const u=1-t,px=u*u*0+2*u*t*cx+t*t*ex,py=2*u*t*cy+t*t*ey,dx=2*u*(cx)+2*t*(ex-cx),dy=2*u*(cy)+2*t*(ey-cy),dl=Math.hypot(dx,dy)||1,nx=-dy/dl,ny=dx/dl,lf=(16*(1-t*.6))*sc;
+   for(const sd of[-1,1]){x.beginPath();x.moveTo(px,py);x.lineTo(px+nx*lf*sd+dx/dl*lf*.5+0,py+ny*lf*sd+dy/dl*lf*.5+lf*.6);x.lineTo(px+dx/dl*6*sc,py+dy/dl*6*sc);x.fill()}}}
+ if(!dark){x.fillStyle='#5a4220';for(let k=0;k<4;k++){x.beginPath();x.arc((R()-.5)*10*sc,6*sc+R()*4,4*sc,0,7);x.fill()}}
+ x.restore()}
+function fence(x,X0,X1,Y,h,dark){x.fillStyle=dark?'#3a3a30':'#4a4a40';for(let X=X0;X<=X1;X+=110){x.fillRect(X,Y-h-6,5,h+6)}x.fillRect(X0,Y-h-6,X1-X0+5,3);
+ x.save();x.beginPath();x.rect(X0,Y-h,X1-X0,h);x.clip();x.strokeStyle=dark?'#2e3a2a80':'#3e4a3699';x.lineWidth=1;x.beginPath();for(let k=X0-h;k<X1+h;k+=9){x.moveTo(k,Y-h);x.lineTo(k+h,Y);x.moveTo(k+h,Y-h);x.lineTo(k,Y)}x.stroke();
+ if(!dark){const R=srnd(X0+h);for(let k=0;k<(X1-X0)/60;k++){x.fillStyle=['#4d6a2a66','#6a7d3a55','#3a522277'][k%3];x.beginPath();x.ellipse(X0+R()*(X1-X0),Y-R()*h*.5,20+R()*30,8+R()*14,0,0,7);x.fill()}}
+ x.restore();x.strokeStyle='#55524a';x.lineWidth=1;x.beginPath();for(let X=X0;X<X1;X+=14){x.moveTo(X,Y-h-10);x.lineTo(X+7,Y-h-4);x.lineTo(X+14,Y-h-10)}x.stroke()}
+function barrel(x,X,Y,c,lie){x.save();x.translate(X,Y);if(lie){x.rotate(-1.35)}const g2=x.createLinearGradient(-15,0,15,0);g2.addColorStop(0,'#2a140a');g2.addColorStop(.35,c);g2.addColorStop(.6,'#c7774a');g2.addColorStop(1,'#2a140a');
+ x.fillStyle=g2;x.fillRect(-15,-44,30,44);x.fillStyle='#00000055';x.fillRect(-15,-31,30,3);x.fillRect(-15,-15,30,3);x.fillStyle='#ffffff22';x.fillRect(-15,-44,30,2);x.fillStyle='#4a2410';x.beginPath();x.ellipse(0,-44,15,4,0,0,7);x.fill();
+ x.fillStyle='#6a2a10aa';x.fillRect(-6,-28,10,22);x.restore()}
+function tank(x,X,Y){x.save();x.translate(X,Y);const C='#4e5a3a',D='#2e3624',L='#77845a';
+ x.fillStyle='#1d1f1a';x.beginPath();x.roundRect?x.roundRect(-10,-42,300,42,20):x.rect(-10,-42,300,42);x.fill();x.fillStyle='#3a3b34';for(let k=10;k<290;k+=34){x.beginPath();x.arc(k+8,-20,15,0,7);x.fill()}x.fillStyle='#111';for(let k=10;k<290;k+=34){x.beginPath();x.arc(k+8,-20,5,0,7);x.fill()}
+ x.fillStyle='#2a2b25';for(let k=-6;k<290;k+=9)x.fillRect(k,-44,5,4);
+ const hg=x.createLinearGradient(0,-90,0,-40);hg.addColorStop(0,L);hg.addColorStop(1,D);x.fillStyle=hg;x.beginPath();x.moveTo(-20,-44);x.lineTo(5,-82);x.lineTo(270,-82);x.lineTo(300,-44);x.fill();
+ x.fillStyle=C;x.beginPath();x.moveTo(70,-82);x.lineTo(90,-122);x.lineTo(200,-122);x.lineTo(222,-82);x.fill();x.fillStyle='#ffffff20';x.fillRect(92,-121,106,4);
+ x.save();x.translate(90,-104);x.rotate(.22);x.fillStyle=D;x.fillRect(-170,-6,170,11);x.fillStyle='#22281c';x.fillRect(-180,-8,16,15);x.restore();
+ const R=srnd(X);for(let k=0;k<26;k++){x.fillStyle=['#2f3a22aa','#6b7a48aa','#5a3a1c88'][k%3];x.beginPath();x.ellipse(10+R()*260,-50-R()*70,8+R()*20,4+R()*8,R(),0,7);x.fill()}
+ x.fillStyle='#e8e4d0aa';x.save();x.translate(150,-64);x.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,rr2=k%2?6:15;x.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}x.fill();x.restore();
+ x.fillStyle='#4a2a14aa';for(let k=0;k<8;k++)x.fillRect(20+R()*250,-80+R()*30,3+R()*6,10+R()*20);x.restore()}
+function pole(x,X,Y,h,dark){x.fillStyle=dark?'#3e3a32':'#5a5448';x.fillRect(X-9,Y-h,18,h);x.fillStyle='#ffffff18';x.fillRect(X-9,Y-h,5,h);x.fillStyle='#00000030';x.fillRect(X+4,Y-h,5,h);
+ for(const[yy,w]of[[h-30,120],[h-90,110]]){x.fillStyle=dark?'#34302a':'#4a443a';x.fillRect(X-w/2,Y-yy,w,9);x.fillStyle='#222';for(const k of[-w/2+8,-w/6,w/6,w/2-8]){x.beginPath();x.arc(X+k,Y-yy-4,5,0,7);x.fill()}}}
+function wires(x,X0,X1,Y,dark){x.strokeStyle=dark?'#1c1c1ccc':'#151515';x.lineWidth=dark?1.5:2.5;for(const[dy,dx]of[[34,-52],[34,-20],[34,20],[34,52],[94,-47],[94,47]]){x.beginPath();x.moveTo(X0+dx,Y+dy);x.quadraticCurveTo((X0+X1)/2+dx,Y+dy+90,X1+dx,Y+dy);x.stroke()}}
+function wtower(x,X,Y){x.strokeStyle='#4a3a30';x.lineWidth=6;x.beginPath();for(const k of[0,90]){x.moveTo(X+k,Y);x.lineTo(X+k+(k?-14:14),Y-260)}x.moveTo(X+10,Y-60);x.lineTo(X+80,Y-160);x.moveTo(X+80,Y-60);x.lineTo(X+10,Y-160);x.stroke();
+ const tg=x.createLinearGradient(X-10,0,X+110,0);tg.addColorStop(0,'#5a1e10');tg.addColorStop(.4,'#b0452a');tg.addColorStop(1,'#4a180c');x.fillStyle=tg;x.fillRect(X-10,Y-420,120,165);x.fillStyle='#00000040';for(let k=X-6;k<X+110;k+=8)x.fillRect(k,Y-420,3,165);
+ x.fillStyle='#7a3a22';x.beginPath();x.moveTo(X-16,Y-420);x.lineTo(X+50,Y-448);x.lineTo(X+116,Y-420);x.fill();x.fillStyle='#2a2a2a';x.fillRect(X-20,Y-258,130,5);x.strokeStyle='#2a2a2a';x.lineWidth=2;x.beginPath();for(let k=X-20;k<X+112;k+=12){x.moveTo(k,Y-258);x.lineTo(k,Y-280)}x.moveTo(X-20,Y-280);x.lineTo(X+110,Y-280);x.stroke()}
+function campLayers(){if(CAMP.L)return CAMP.L;const L={};try{
+ // tālais: miglaini pakalni un džungļi
+ {const p=.15,W=VW+(WW-VW)*p+40,H=700;const[c,x]=cvs(W,H);const R=srnd(5);
+  for(const[col,amp,base,f]of[['#9aa77a88',90,H-260,.004],['#7f8f5a99',60,H-200,.007]]){x.fillStyle=col;x.beginPath();x.moveTo(0,H);for(let X=0;X<=W;X+=20)x.lineTo(X,base-Math.sin(X*f+base)*amp-Math.sin(X*f*3.7)*amp*.3);x.lineTo(W,H);x.fill()}
+  for(let X=30;X<W;X+=80+R()*140)palm(x,X,H-170+R()*30,120+R()*80,(R()-.5)*.8,.55,1);
+  x.fillStyle='#6f7a5299';x.fillRect(0,H-180,W,180);L.far=[c,p,H-150]}
+ // vidējais: stabi ar vadiem, ūdenstornis, palmas
+ {const p=.4,W=VW+(WW-VW)*p+60,H=900;const[c,x]=cvs(W,H);const R=srnd(9),G=H-120;
+  for(let X=60;X<W;X+=230+R()*200)palm(x,X,G+10,220+R()*120,(R()-.5)*1.1,.8,1);
+  fence(x,0,W,G,70,1);wtower(x,W*.62,G);
+  const P=[];for(let X=120;X<W;X+=640)P.push(X);for(let i=0;i<P.length;i++){pole(x,P[i],G,520,1);if(i<P.length-1)wires(x,P[i],P[i+1],G-520,1)}
+  x.fillStyle='#e8d9a040';x.fillRect(0,0,W,H);L.mid=[c,p,G]}
+ // tuvais: tanka vraks, mucas, žogi, krūmi, palmas
+ {const p=.7,W=VW+(WW-VW)*p+80,H=900;const[c,x]=cvs(W,H);const R=srnd(21),G=H-60;
+  for(let X=0;X<W;X+=820){fence(x,X+380,X+760,G,90,0)}
+  const P=[];for(let X=520;X<W;X+=1100)P.push(X);for(let i=0;i<P.length;i++){pole(x,P[i],G,600,0);if(i<P.length-1)wires(x,P[i],P[i+1],G-600,0)}
+  for(let X=150;X<W;X+=700+R()*300)palm(x,X,G,300+R()*90,(R()-.3)*1.2,1.1,0);
+  tank(x,W*.2,G);tank(x,W*.72,G);
+  for(let X=40;X<W;X+=260+R()*260){barrel(x,X,G,['#8a3a1a','#6e4a2a','#7a2e14'][(X|0)%3],R()<.3);if(R()<.5)barrel(x,X+34,G,'#5a4a3a',0)}
+  for(let X=0;X<W;X+=30){x.fillStyle=['#3d5a22','#4f6e2a','#5d7a30'][(X/30|0)%3];x.beginPath();x.ellipse(X+R()*20,G-4,18+R()*16,10+R()*10,0,Math.PI,0);x.fill()}
+  x.fillStyle='#6b5a3a';x.fillRect(0,G,W,60);L.near=[c,p,G]}
+ }catch(e){}return CAMP.L=L}
+function drawCampBg(){const sx=VW*.58-cam.x*.03,sy=200-cam.y*.06;
+ const s=g.createLinearGradient(0,0,0,VH);s.addColorStop(0,'#6f9488');s.addColorStop(.35,'#c9c46e');s.addColorStop(.7,'#efd98a');s.addColorStop(1,'#d8b870');g.fillStyle=s;g.fillRect(0,0,VW,VH);
+ let rg=g.createRadialGradient(sx,sy,0,sx,sy,620);rg.addColorStop(0,'#ffffff');rg.addColorStop(.06,'#fffbe0');rg.addColorStop(.22,'#fff2a0b0');rg.addColorStop(.5,'#ffe07040');rg.addColorStop(1,'#ffe07000');g.fillStyle=rg;g.fillRect(0,0,VW,VH);
+ g.save();g.globalCompositeOperation='lighter';for(let k=0;k<9;k++){const a=k/9*Math.PI*2+now*.01;g.fillStyle='#fff6c014';g.beginPath();g.moveTo(sx,sy);g.lineTo(sx+Math.cos(a)*1400,sy+Math.sin(a)*1400);g.lineTo(sx+Math.cos(a+.12)*1400,sy+Math.sin(a+.12)*1400);g.fill()}g.restore();
+ for(let k=0;k<7;k++){const cx=((k*331-cam.x*.06+now*4)%(VW+600)+VW+600)%(VW+600)-300,cy=60+k%3*55-cam.y*.04,cg=g.createRadialGradient(cx,cy,0,cx,cy,220);cg.addColorStop(0,'#f2e6b855');cg.addColorStop(1,'#f2e6b800');g.fillStyle=cg;g.fillRect(cx-220,cy-220,440,440)}
+ const L=campLayers();for(const k of['far','mid','near']){const l=L[k];if(!l)continue;const[c,p,G]=l,base=920-300*(1-p)-cam.y*p;g.drawImage(c,-cam.x*p,base-G);if(k==='mid'){g.fillStyle='#f0dc9a22';g.fillRect(0,0,VW,VH)}}}
+// nometnes objektu tekstūras (kešotas katram taisnstūrim)
+function campRect(r){if(r._c)return r._c;const pad=r.o?0:0,ext=r.o?920-r.y:0;const[c,x]=cvs(r.w+24,r.h+ext+12);x.translate(12,0);const R=srnd(r.x*7+r.y*3),w=r.w,h=r.h;
+ if(r.o){// sastatnes ar režģa grīdu
+  const cl=ext;x.strokeStyle='#4b4740';x.lineWidth=7;x.beginPath();const posts=[4,w-4];if(w>220)posts.splice(1,0,w/2);for(const p of posts){x.moveTo(p,h);x.lineTo(p,cl)}x.stroke();
+  x.strokeStyle='#8a8478';x.lineWidth=2;x.beginPath();for(const p of posts){x.moveTo(p-2,h);x.lineTo(p-2,cl)}x.stroke();
+  x.strokeStyle='#3e3b35';x.lineWidth=4;x.beginPath();for(let i=0;i<posts.length-1;i++){const a=posts[i],b=posts[i+1];for(let y=h+20;y+110<=cl;y+=130){x.moveTo(a,y);x.lineTo(b,y+110);x.moveTo(a,y);x.lineTo(b,y)}}x.stroke();
+  if(R()<.4){const a=posts[0],b=posts[1],y0=h+4,y1=Math.min(cl,h+110);x.fillStyle='#33402acc';x.fillRect(a,y0,b-a,y1-y0);for(let k=0;k<(b-a)*(y1-y0)/900;k++){x.fillStyle=['#4a5e32','#2a3520','#5e6e3c','#6b5a34'][k%4];x.beginPath();x.ellipse(a+R()*(b-a),y0+R()*(y1-y0),8+R()*14,5+R()*8,R()*3,0,7);x.fill()}
+   x.strokeStyle='#1a2014';x.lineWidth=1;x.beginPath();for(let k=a;k<b;k+=10){x.moveTo(k,y0);x.lineTo(k,y1)}for(let k=y0;k<y1;k+=10){x.moveTo(a,k);x.lineTo(b,k)}x.stroke()}
+  const tg=x.createLinearGradient(0,0,0,h);tg.addColorStop(0,'#b8b2a4');tg.addColorStop(.25,'#6e695e');tg.addColorStop(1,'#34312b');x.fillStyle=tg;x.fillRect(-4,0,w+8,h);
+  x.fillStyle='#1d1b17';for(let k=2;k<w;k+=7)x.fillRect(k,4,3,h-8);x.fillStyle='#4a5a32aa';for(let k=0;k<w/40;k++)x.fillRect(R()*w,0,10+R()*30,3);
+  x.fillStyle='#7a3a1488';for(let k=0;k<w/60;k++)x.fillRect(R()*w,h-4,4,6+R()*14);x.fillStyle='#ffffff40';x.fillRect(-4,0,w+8,1.5);x.strokeStyle='#121110';x.lineWidth=1;x.strokeRect(-3.5,.5,w+7,h-1)}
+ else if(h<=50){// smilšu maisi
+  x.fillStyle='#00000040';x.fillRect(2,h-4,w,6);for(let row=0;row*16<h;row++)for(let k=-(row%2)*14;k<w;k+=28){const yy=h-16-row*16;const bg2=x.createLinearGradient(0,yy,0,yy+16);bg2.addColorStop(0,'#bfae80');bg2.addColorStop(1,'#7a6a46');x.fillStyle=bg2;x.beginPath();x.ellipse(k+14,yy+9,15,9,0,0,7);x.fill();x.strokeStyle='#4e4430';x.lineWidth=1;x.stroke()}}
+ else if(w>=h*1.3){// konteiners
+  const base=['#5e6650','#6a5a4a','#4e5a5e'][(r.x|0)%3];x.fillStyle=base;x.fillRect(0,0,w,h);for(let k=6;k<w-4;k+=10){x.fillStyle='#ffffff14';x.fillRect(k,6,3,h-12);x.fillStyle='#00000040';x.fillRect(k+4,6,3,h-12)}
+  x.fillStyle='#2a2c26';x.fillRect(0,0,w,6);x.fillRect(0,h-6,w,6);x.fillRect(0,0,6,h);x.fillRect(w-6,0,6,h);x.fillRect(w/2-2,6,4,h-12);
+  x.fillStyle='#1a1a18';for(const k of[w/2-14,w/2+10])x.fillRect(k,h*.3,4,h*.45);
+  for(let k=0;k<w/18;k++){const rx=R()*w,rg2=x.createLinearGradient(0,0,0,h);rg2.addColorStop(0,'#7a3a1600');rg2.addColorStop(.5,'#8a4a1a88');rg2.addColorStop(1,'#5a2a1000');x.fillStyle=rg2;x.fillRect(rx,R()*h*.3,3+R()*6,h*.7)}
+  x.fillStyle='#ffffff30';x.fillRect(0,0,w,2);x.fillStyle='#d8cfa0';x.font='700 12px monospace';x.fillText('RF-'+((r.x*7)%900+100|0),10,20)}
+ else{// betona bloks
+  x.fillStyle='#8a8476';x.fillRect(0,0,w,h);for(let k=0;k<w*h/40;k++){x.fillStyle=R()<.5?'#00000014':'#ffffff12';x.fillRect(R()*w,R()*h,2,2)}
+  x.fillStyle='#00000025';for(let y=18;y<h;y+=22)x.fillRect(0,y,w,1.5);x.fillStyle='#6a3a1866';for(let k=0;k<3;k++)x.fillRect(R()*w,0,3+R()*4,h*(.3+R()*.6));
+  x.strokeStyle='#3a3630';x.lineWidth=1.2;x.beginPath();let cx=R()*w,cy=0;x.moveTo(cx,cy);while(cy<h*.7){cx+=(R()-.5)*14;cy+=8+R()*8;x.lineTo(cx,cy)}x.stroke();
+  x.strokeStyle='#5a3a24';x.lineWidth=2;x.beginPath();for(let k=0;k<3;k++){const bx=8+R()*(w-16);x.moveTo(bx,0);x.lineTo(bx+(R()-.5)*10,-10-R()*12)}x.stroke();
+  x.fillStyle='#ffffff28';x.fillRect(0,0,w,2);x.fillStyle='#4a5a2a88';x.fillRect(0,0,w,3);x.strokeStyle='#2a2722';x.strokeRect(.5,.5,w-1,h-1)}
+ return r._c=c}
+function campGround(r,x0,x1){const c=g;if(!CAMP.G){const[t,x]=cvs(512,420);const R=srnd(77);
+  const sg=x.createLinearGradient(0,0,0,420);sg.addColorStop(0,'#7a6040');sg.addColorStop(.08,'#5e4a30');sg.addColorStop(.4,'#4a3a28');sg.addColorStop(1,'#241c14');x.fillStyle=sg;x.fillRect(0,0,512,420);
+  for(let y=40;y<420;y+=34+R()*30){x.fillStyle='#00000030';x.beginPath();x.moveTo(0,y);for(let X=0;X<=512;X+=32)x.lineTo(X,y+Math.sin(X*.03+y)*6);x.lineTo(512,y+5);x.lineTo(0,y+5);x.fill();x.fillStyle='#ffffff10';x.fillRect(0,y+6,512,2)}
+  for(let k=0;k<260;k++){const y=R()*420;x.fillStyle=['#8a7458','#3a2c1c','#a08a68','#5a4a36'][k%4];x.beginPath();x.ellipse(R()*512,y,1+R()*(y<30?3:6),1+R()*3,0,0,7);x.fill()}
+  for(let k=0;k<6;k++){const X=R()*512,rg=x.createLinearGradient(0,0,0,300);rg.addColorStop(0,'#3a2a1a66');rg.addColorStop(1,'#3a2a1a00');x.fillStyle=rg;x.fillRect(X,10,4+R()*10,300)}
+  CAMP.G=t}
+ for(let X=Math.floor(x0/512)*512;X<x1;X+=512)c.drawImage(CAMP.G,X,r.y);
+ for(let X=Math.floor(x0/1400)*1400+700;X<x1+100;X+=1400){const cy=r.y+150;c.fillStyle='#6e6a60';c.beginPath();c.arc(X,cy,62,0,7);c.fill();c.fillStyle='#8e897c';c.beginPath();c.arc(X,cy,56,0,7);c.fill();const hg=c.createRadialGradient(X,cy,0,X,cy,48);hg.addColorStop(0,'#000');hg.addColorStop(.8,'#0b0906');hg.addColorStop(1,'#2a241c');c.fillStyle=hg;c.beginPath();c.arc(X,cy,48,0,7);c.fill();c.fillStyle='#3a5a4a66';c.fillRect(X-30,cy+40,60,90)}
+ c.fillStyle='#9a8460';c.fillRect(x0,r.y,x1-x0,4);
+ for(let X=Math.floor(x0/23)*23;X<x1;X+=23){const k=(X*13)%7;c.fillStyle=k<3?'#5b7a2e':'#7a6a46';c.beginPath();c.moveTo(X,r.y+2);c.lineTo(X+4+k,r.y-6-k);c.lineTo(X+9,r.y+2);c.fill()}}
 const KC=['#8c3b2a','#2f6a6e','#a8862e','#41566e'],VC=['#6b2f25','#2f4a5e','#4d5a2c'];
 function drawRect(r,m,ctx){const c=ctx||g;
+ if(m.camp&&!ctx){if(r.k==='g'){campGround(r,Math.max(r.x,cam.x-60),Math.min(r.x+r.w,cam.x+VW+60));return}const cc=campRect(r);c.drawImage(cc,r.x-12,r.y);return}
  if(r.o){if(ctx){c.fillStyle='#8a9093';c.fillRect(r.x,r.y,r.w,r.h);c.fillStyle='#ffe3a0';c.fillRect(r.x,r.y+r.h-3,r.w,3);return}
   c.fillStyle='#00000055';c.fillRect(r.x+14,r.y+r.h,9,920-r.y-r.h);c.fillRect(r.x+r.w-23,r.y+r.h,9,920-r.y-r.h);
   c.fillStyle='#2b3033';c.fillRect(r.x+12,r.y+r.h,9,920-r.y-r.h);c.fillRect(r.x+r.w-21,r.y+r.h,9,920-r.y-r.h);c.fillStyle='#555d61';c.fillRect(r.x+12,r.y+r.h,2,920-r.y-r.h);c.fillRect(r.x+r.w-21,r.y+r.h,2,920-r.y-r.h);
@@ -983,10 +1089,13 @@ function gun(w,sk){const i=WEP.indexOf(w),pl=(WSK[sk|0]||WSK[0]).pal;
   R(M1,14,-4.4,10,4.6);F(HL,14.2,-4.3,9.6,.6);R(M0,23,-4.8,2.4,5.4);R(M0,6,-7.4,4,2.2);break;
  default: R(M1,4,-3,w.len,6)}
  g.restore()}
-function limb(x0,y0,x1,y1,x2,y2,w,c,o){g.lineCap='round';g.lineJoin='round';g.strokeStyle=o||'#0a0a0a';g.lineWidth=w+1.6;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function limb(x0,y0,x1,y1,x2,y2,w,c,o){g.lineCap='round';g.lineJoin='round';g.strokeStyle=o||'#0a0a0a';g.lineWidth=w+1.6;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.lineTo(x2,y2);g.stroke();if(CAMO){g.save();g.globalAlpha*=.75;g.strokeStyle=CAMO;g.lineWidth=w-.8;g.stroke();g.strokeStyle='rgba(255,240,200,.12)';g.lineWidth=w*.35;g.beginPath();g.moveTo(x0-w*.25,y0);g.lineTo(x1-w*.25,y1);g.lineTo(x2-w*.25,y2);g.stroke();g.restore()}}
+let CAMO=null;const CPAT={};function camoPat(bd){if(bd in CPAT)return CPAT[bd];const P=[['#232a1a','#5a5a32','#6e5430','#3c4a26'],['#7d6e48','#5a4e32','#a8946a','#6b5a3a'],['#3a3e42','#141618','#5e6468','#2a2d30']][bd];if(!P)return CPAT[bd]=null;
+ try{const[c,x]=cvs(24,24);const R=srnd(bd*31+5);x.fillStyle=P[3];x.fillRect(0,0,24,24);for(let k=0;k<14;k++){x.fillStyle=P[k%3];const cx=R()*24,cy=R()*24,r=1.5+R()*3,an=R()*3;for(const ox of[-24,0,24])for(const oy of[-24,0,24]){x.beginPath();x.ellipse(cx+ox,cy+oy,r*1.6,r,an,0,7);x.fill()}}
+ const p=g.createPattern(c,'repeat');if(p&&p.setTransform&&typeof DOMMatrix!=='undefined')p.setTransform(new DOMMatrix().scale(.5));return CPAT[bd]=p||null}catch(e){return CPAT[bd]=null}}
 function shade(x0,x1,c0,c1){const q=g.createLinearGradient(x0,0,x1,0);q.addColorStop(0,c0);q.addColorStop(1,c1);return q}
 const BP=[{pa:'#3f4632',pb:'#2e3424',sl:'#4a5238',sk:'#d2a27a',bt:'#17140f'},{pa:'#6b6045',pb:'#514732',sl:'#7a6d4e',sk:'#c99a70',bt:'#2a1e12'},{pa:'#2a2d2f',pb:'#1c1e20',sl:'#34383b',sk:'#c99a70',bt:'#0e0e0e'},{pa:'#17181c',pb:'#0e0f12',sl:'#1d1e23',sk:'#b88a62',bt:'#0a0a0c'},{pa:'#7d878e',pb:'#59626a',sl:'#8a949b',sk:'#9aa3a8',bt:'#3a4146'}];
-function drawSol(s){const f=s.face,tc=col(s),hy=s.crd?12:0,bd=s.isP?SV.body:(s.bd|0),B=BP[bd]||BP[0],w=WEP[s.wep]||WEP[0];
+function drawSol(s){const f=s.face,tc=col(s),hy=s.crd?12:0,bd=s.isP?SV.body:(s.bd|0),B=BP[bd]||BP[0],w=WEP[s.wep]||WEP[0];CAMO=SV.opt.fx&&bd<3?camoPat(bd):null;
  if(s.gnd){g.fillStyle='#00000059';g.beginPath();g.ellipse(s.x+13,s.y+46,15,3.5,0,0,7);g.fill()}
  g.save();g.translate(s.x+13,s.y-hy+46);g.scale(1.15,1.15);g.translate(0,-46);if(s.prot>0&&Math.floor(now*12)%2)g.globalAlpha=.45;
  const eye=s.team===1&&mode!==1?'#8fe3ff':tc.c,hc=s.isP&&SKINS[SV.skin]&&SKINS[SV.skin].c||tc.d,lw=bd===2?6:bd===4?3.6:4.8,sw=s.crd?Math.sin(s.walk)*2.5:s.gnd?Math.sin(s.walk)*8:4;
@@ -1006,7 +1115,7 @@ function drawSol(s){const f=s.face,tc=col(s),hy=s.crd?12:0,bd=s.isP?SV.body:(s.b
  // torso
  const tw=bd===2?9.5:bd===4?6.5:7.8;
  g.fillStyle='#0a0a0a';g.beginPath();g.moveTo(-tw-1,11);g.lineTo(tw+1,11);g.lineTo(tw-1.5,30.5);g.lineTo(-tw+1.5,30.5);g.closePath();g.fill();
- g.fillStyle=shade(-tw,tw,f>0?B.pb:B.sl,f>0?B.sl:B.pb);g.beginPath();g.moveTo(-tw,12);g.lineTo(tw,12);g.lineTo(tw-2.2,29.5);g.lineTo(-tw+2.2,29.5);g.closePath();g.fill();
+ g.fillStyle=shade(-tw,tw,f>0?B.pb:B.sl,f>0?B.sl:B.pb);g.beginPath();g.moveTo(-tw,12);g.lineTo(tw,12);g.lineTo(tw-2.2,29.5);g.lineTo(-tw+2.2,29.5);g.closePath();g.fill();if(CAMO){g.save();g.globalAlpha*=.75;g.fillStyle=CAMO;g.fill();g.restore()}
  if(bd===0||bd===2){const vx=tw-.6;g.fillStyle=shade(-vx,vx,f>0?tc.d:tc.c,f>0?tc.c:tc.d);rr(-vx,13.5,vx*2,bd===2?15.5:13.5,2.5);g.fill();
   g.fillStyle='#00000055';g.fillRect(-vx,19.5,vx*2,1);g.fillRect(-.5,13.5,1,13.5);g.fillStyle='#ffffff2e';g.fillRect(-vx+1,14,vx*2-2,1);
   for(const px of[-vx+1.2,vx-5.2]){g.fillStyle=tc.d;rr(px,21,4,5,1);g.fill();g.fillStyle='#00000060';g.fillRect(px,21,4,1)}
@@ -1040,7 +1149,7 @@ function drawSol(s){const f=s.face,tc=col(s),hy=s.crd?12:0,bd=s.isP?SV.body:(s.b
  // shoulder pad
  if(bd===0||bd===2){const big=bd===2?1.4:1;g.fillStyle='#0a0a0a';g.beginPath();g.ellipse(sh2[0],sh2[1]+.6,4.6*big,3.8*big,0,0,7);g.fill();g.fillStyle=shade(sh2[0]-4,sh2[0]+4,tc.c,tc.d);g.beginPath();g.ellipse(sh2[0],sh2[1]+.6,4*big,3.2*big,0,0,7);g.fill();g.fillStyle='#ffffff35';g.beginPath();g.ellipse(sh2[0],sh2[1]-.8,2.6*big,1,0,0,7);g.fill()}
  // gun
- g.save();g.translate(0,17);g.rotate(s.aim);if(f<0)g.scale(1,-1);gun(w,s.isP?SV.wsk[s.wep]:s.ws);
+ g.save();g.translate(0,17);g.rotate(s.aim);if(f<0)g.scale(1,-1);gunS(w,s.isP?SV.wsk[s.wep]:s.ws);
  if(s.fl>0){g.globalCompositeOperation='lighter';const L=w.len+(w.ex?6:8),mg=g.createRadialGradient(L,-1.5,1,L,-1.5,22);mg.addColorStop(0,'#fff6c8');mg.addColorStop(.3,'#ffb34780');mg.addColorStop(1,'#ff6a0000');g.fillStyle=mg;g.fillRect(L-22,-24,44,44);g.globalCompositeOperation='source-over'}
  g.restore();
  // near arm to grip (over gun)
@@ -1079,8 +1188,8 @@ function drawHud(){const HH=SV.opt.hh===1&&state==='play';if(HH)g.globalAlpha=0;
   icDraw('coin',249,10,26);
   inset(280,11,100,24);txt(String(SV.coins),330,29,16,'#ece6d8','center');icDraw('note',385,10,26);inset(414,11,60,24);txt(String(SV.notes|0),444,29,16,'#9be05a','center');
   {const d=new Date(),dt=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()} ${hhmm()}`;txt(net?`${ONL[onlRoom][0]} : ${MAP.n} | tiešsaistē ${1+RS.size} | ${dt}`:`${MAP.n} : viens spēlētājs | ${r.n} | ${dt}`,14,70,18,'#9be05a')}}
- feed.forEach((f,i)=>{const y=34+i*26;g.globalAlpha=Math.min(1,f.t*2);g.font='700 17px "Barlow Condensed",sans-serif';const wb=g.measureText(f.b).width,ww=g.measureText(` ${f.w} `).width;
-  txt(f.b,VW-20,y,17,f.bc,'right');txt(` ${f.w} `,VW-20-wb,y,17,'#ece6d8','right');txt(f.a,VW-20-wb-ww,y,17,f.ac,'right');g.globalAlpha=1});
+ feed.forEach((f,i)=>{const y=(P1?96:34)+i*22;g.globalAlpha=Math.min(1,f.t*2);g.font='700 17px "Barlow Condensed",sans-serif';let X=14;const put=(t,c)=>{if(!t)return;txt(t,X,y,17,c);X+=g.measureText(t).width};
+  if(f.b){put(f.a||'?','#ff8a1e');put(' nogalināja ','#f3c27a');put(f.b,'#ff8a1e');put(f.w?`  (${f.w})`:'','#d9b98a')}else{put(f.a,'#ff8a1e');put(' '+f.w,'#f3c27a')}g.globalAlpha=1});
  if(banner){g.globalAlpha=Math.min(1,banner.l*2);txt(banner.t,VW/2,170,44,'#ece6d8','center');txt(banner.sub,VW/2,200,20,'#9fada8','center');g.globalAlpha=1}
  if(net&&RS.size===0&&!banner)txt('Gaidām citus spēlētājus. Padalies ar saiti, lai draugi var pievienoties.',VW/2,110,18,'#9fada8','center');
  if(mode===2)for(const f of FL){const sx=f.x-cam.x,sy=f.y-60-cam.y;if(sx>0&&sx<VW&&sy>0&&sy<VH)continue;const cx=Math.max(24,Math.min(VW-24,sx)),cy=Math.max(90,Math.min(VH-110,sy));
@@ -1088,7 +1197,7 @@ function drawHud(){const HH=SV.opt.hh===1&&state==='play';if(HH)g.globalAlpha=0;
  if(!P1)return;const s=P1,w=WEP[s.wep],bx=6,by=VH-82;
  for(let i=0;i<10;i++){const o=owns('w'+i),x=bx+10+i*25;txt(String(i+1),x,by-10,15,i===s.wep?'#ffb347':o?'#e9a23b':'#5a544a','center');
   if(i===s.wep){g.fillStyle='#e9822b';g.beginPath();g.moveTo(x-8,by-40);g.lineTo(x+8,by-40);g.lineTo(x,by-30);g.fill()}}
- pan(bx,by,150,76);g.save();g.translate(bx+42,by+30);g.scale(2.3,2.3);g.filter='brightness(1.6)';gun(w,SV.wsk[s.wep]);g.filter='none';g.restore();inset(bx+18,by+52,114,20);txt(`${w.n} · ${Math.round(w.dmg*w.pel*.9)}–${Math.round(w.dmg*w.pel*1.1)}`,bx+75,by+68,14,'#e9a23b','center');
+ pan(bx,by,150,76);g.save();g.translate(bx+42,by+30);g.scale(2.3,2.3);g.filter='brightness(1.25)';gunS(w,SV.wsk[s.wep]);g.filter='none';g.restore();inset(bx+18,by+52,114,20);txt(`${w.n} · ${Math.round(w.dmg*w.pel*.9)}–${Math.round(w.dmg*w.pel*1.1)}`,bx+75,by+68,14,'#e9a23b','center');
  const bar=(x,y,p,c1,c2,label,ic)=>{pan(x,y,262,36);ic(x+16,y+18);const bg=g.createLinearGradient(0,y+7,0,y+29);bg.addColorStop(0,c1);bg.addColorStop(1,c2);g.fillStyle='#050505';g.fillRect(x+30,y+7,130,22);g.fillStyle=bg;g.fillRect(x+31,y+8,128*Math.max(0,Math.min(1,p)),20);
   g.fillStyle='#ffffff30';g.fillRect(x+31,y+8,128*Math.max(0,Math.min(1,p)),3);inset(x+168,y+7,86,22);txt(label,x+211,y+24,16,'#e9a23b','center')};
  bar(bx+154,by,s.rel>0?1-s.rel/w.rel:s.ammo[s.wep]/w.mag,s.rel>0?'#ffe08a':'#ffab3d',s.rel>0?'#c98a1a':'#d0620c',s.rel>0?'Pārlādē':`${s.ammo[s.wep]} / ${w.mag}`,(x,y)=>icDraw('ammo',x-11,y-11,22));
@@ -1099,8 +1208,8 @@ function drawHud(){const HH=SV.opt.hh===1&&state==='play';if(HH)g.globalAlpha=0;
  if(mode===2&&FL[1]&&FL[1].c===s)txt('Tu nes karogu, skrien uz savu bāzi',VW/2,VH-130,20,T[1].c,'center');
  if(s.crd)txt('Tupus',bx+420,by-10,14,'#9fada8');
  if(!s.alive){txt('Tevi nogalināja',VW/2,VH/2-20,36,'#ece6d8','center');txt(mode===3&&!net?'Atgriezīsies nākamajā vilnī, ja komanda izturēs':`Atgriezīsies pēc ${Math.max(0,s.resp).toFixed(1)} s`,VW/2,VH/2+14,22,'#9fada8','center')}
- g.globalAlpha=1;drawIcons();const c=mouse,cc=['#ffffffd0','#8fd16a','#ff5c5c'][SV.opt.cc]||'#fff';g.strokeStyle=hitm>0?'#ffb347':cc;g.fillStyle=g.strokeStyle;g.lineWidth=2;g.beginPath();
- if(SV.opt.ch===0){g.arc(c.x,c.y,10,0,7);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){g.moveTo(c.x+a*6,c.y+b*6);g.lineTo(c.x+a*16,c.y+b*16)}g.stroke()}
+ g.globalAlpha=1;drawIcons();const c=mouse,cc=['#ffffffd0','#2bff3a','#ff5c5c'][SV.opt.cc]||'#fff';g.strokeStyle=hitm>0?'#ffb347':cc;g.fillStyle=g.strokeStyle;g.lineWidth=2;g.beginPath();
+ if(SV.opt.ch===0){g.closePath();const st=g.strokeStyle;g.beginPath();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){g.moveTo(c.x+a*6,c.y+b*6);g.lineTo(c.x+a*20,c.y+b*20)}g.strokeStyle='#000a';g.lineWidth=5;g.stroke();g.strokeStyle=st;g.lineWidth=3;g.stroke();g.fillRect(c.x-1.5,c.y-1.5,3,3)}
  else if(SV.opt.ch===1){for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){g.moveTo(c.x+a*4,c.y+b*4);g.lineTo(c.x+a*14,c.y+b*14)}g.stroke()}
  else{g.arc(c.x,c.y,3,0,7);g.fill()}
  if(hitm>0){g.beginPath();g.moveTo(c.x-8,c.y-8);g.lineTo(c.x+8,c.y+8);g.moveTo(c.x+8,c.y-8);g.lineTo(c.x-8,c.y+8);g.stroke()}
@@ -1204,17 +1313,191 @@ $('chl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 setInterval(()=>{if(chalOpen)renderChal()},1000);
 // ieroču inventārs profilā
 let wSel=2;
-function gunIcon(c,i,sk){const x=c.getContext('2d'),sg=g,q=WEP[i],sc=c.width/(q.len+24);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);try{g=x;x.translate(13*sc,c.height/2+sc);x.scale(sc,sc);x.filter='brightness(1.35)';gun(q,sk==null?SV.wsk[i]:sk)}finally{x.filter='none';g=sg;x.setTransform(1,0,0,1,0,0)}}
+// augstas detalizācijas ieroču zīmējumi veikalam un profilam (300x100 koordinātas, stobrs pa labi)
+function gunHD(x,i,sk){const pl=(WSK[sk|0]||WSK[0]).pal;let M=['#1e2124','#33383d','#4f565c','#9aa3aa'],Wd=['#4a2812','#7a4422','#a86a3a'],P=['#1a1c1e','#2a2d30','#44494e'];
+ if(pl){M=[pl[0],pl[1],pl[2],pl[3]];Wd=[pl[4],pl[5],pl[6]];P=[pl[7],pl[8],pl[9]]}
+ const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+ const met=(y0,y1,c=M)=>{const g2=x.createLinearGradient(0,y0,0,y1);g2.addColorStop(0,c[3]);g2.addColorStop(.18,c[2]);g2.addColorStop(.55,c[1]);g2.addColorStop(1,c[0]);return g2};
+ const wood=(y0,y1)=>{const g2=x.createLinearGradient(0,y0,0,y1);g2.addColorStop(0,Wd[2]);g2.addColorStop(.5,Wd[1]);g2.addColorStop(1,Wd[0]);return g2};
+ const poly=(y0,y1)=>met(y0,y1,[P[0],P[1],P[2],P[2]]);
+ const F=(st)=>{x.fillStyle=st;x.fill();x.lineWidth=1.2;x.strokeStyle='#050505';x.stroke()};
+ const box=(a,b,w,h,r,st)=>{rr(a,b,w,h,r);F(st)};
+ const path=(pts,st)=>{x.beginPath();x.moveTo(pts[0],pts[1]);for(let k=2;k<pts.length;k+=2)x.lineTo(pts[k],pts[k+1]);x.closePath();F(st)};
+ const grain=(a,b,w,h)=>{x.save();rr(a,b,w,h,3);x.clip();x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=.8;for(let k=0;k<6;k++){x.beginPath();x.moveTo(a,b+3+k*h/6);x.bezierCurveTo(a+w*.3,b+k*h/6,a+w*.6,b+6+k*h/6,a+w,b+2+k*h/6);x.stroke()}x.restore()};
+ const screws=(pts)=>{for(let k=0;k<pts.length;k+=2){x.fillStyle=M[0];x.beginPath();x.arc(pts[k],pts[k+1],2,0,7);x.fill();x.fillStyle=M[3];x.beginPath();x.arc(pts[k]-.5,pts[k+1]-.5,.8,0,7);x.fill()}};
+ const vents=(a,b,w,n)=>{x.fillStyle='#050505';for(let k=0;k<n;k++)rr(a+k*w/n+1,b,w/n-3,4,1.5),x.fill()};
+ const grip=(a,b,ang=.25,st)=>{path([a,b,a+16,b,a+16+22*ang,b+34,a+3+22*ang,b+36,a-2,b+30],st||poly(b,b+36));x.strokeStyle='rgba(255,255,255,.08)';for(let k=0;k<5;k++){x.beginPath();x.moveTo(a+3+k*6*ang,b+8+k*5);x.lineTo(a+14+k*6*ang,b+8+k*5);x.stroke()}};
+ const guard=(a,b,w)=>{x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+w*.1,b+16,a+w*.6,b+15);x.lineTo(a+w,b+4);x.lineWidth=3;x.strokeStyle=M[1];x.stroke();x.lineWidth=1;x.strokeStyle='#050505';x.stroke();x.fillStyle='#0a0a0a';x.fillRect(a+w*.42,b+2,3,9)};
+ const barrel=(a,b,w,h)=>box(a,b,w,h,1.5,met(b,b+h));
+ const sight=(a,b)=>{path([a,b,a+4,b-7,a+8,b-7,a+10,b],met(b-7,b))};
+ const scope=(a,b,w)=>{box(a+8,b+8,6,6,1,M[1]);box(a+w-14,b+8,6,6,1,M[1]);box(a,b-4,w,13,6,met(b-4,b+9));box(a-6,b-7,12,19,4,met(b-7,b+12));box(a+w-6,b-6,14,17,4,met(b-6,b+11));x.fillStyle='rgba(120,200,255,.5)';x.fillRect(a+w+6,b-3,2,11)};
+ const rail=(a,b,w)=>{box(a,b,w,4,1,met(b,b+4));x.fillStyle='#0a0a0a';for(let k=a+3;k<a+w-2;k+=5)x.fillRect(k,b,2,2)};
+ x.save();x.lineJoin='round';x.lineCap='round';
+ switch(i){
+ case 0: { // pistole: polimēra rāmis, tērauda aizslēgs
+  const stip=(pts)=>{x.save();x.beginPath();x.moveTo(pts[0],pts[1]);for(let k=2;k<pts.length;k+=2)x.lineTo(pts[k],pts[k+1]);x.closePath();x.clip();for(let yy=0;yy<120;yy+=2.2)for(let xx=60;xx<160;xx+=2.2){x.fillStyle=((xx*7+yy*13)|0)%3?'rgba(0,0,0,.35)':'rgba(255,255,255,.07)';x.fillRect(xx+(yy%4.4?1.1:0),yy,1.1,1.1)}x.restore()};
+  // rokturis
+  x.translate(18,2);x.scale(.78,.78);const gp=[104,50,150,50,148,60,143,66,141,74,138,80,136,88,133,96,131,104,128,112,84,116,80,108,92,62,96,52];path(gp,poly(50,116));stip([108,56,144,56,134,92,126,106,88,108,96,62]);
+  x.strokeStyle='rgba(255,255,255,.1)';x.lineWidth=1;x.beginPath();x.moveTo(98,54);x.lineTo(84,106);x.stroke();
+  box(80,111,50,8,2,met(111,119,P.concat(P[2])));x.fillStyle="rgba(255,255,255,.18)";x.fillRect(84,112,42,1);
+  // rāmis un sliede
+  path([110,46,252,46,252,58,214,58,206,62,150,62,148,52,104,52,96,46],poly(46,62));
+  x.fillStyle='#050505';for(let k=0;k<3;k++)rr(220+k*10,50,6,5,1),x.fill();
+  // mēlītes aizsargs
+  x.beginPath();x.moveTo(148,60);x.lineTo(150,82);x.quadraticCurveTo(151,88,160,88);x.lineTo(194,86);x.quadraticCurveTo(204,85,204,74);x.lineTo(206,60);x.lineTo(198,60);x.lineTo(196,74);x.quadraticCurveTo(195,79,190,79);x.lineTo(162,80);x.quadraticCurveTo(157,80,157,74);x.lineTo(156,60);x.closePath();F(poly(60,88));
+  path([170,58,176,58,180,66,177,76,173,76,174,66],met(58,76));
+  // aizslēgs
+  path([92,18,96,14,250,14,256,18,258,46,92,46],met(14,46));
+  x.fillStyle='rgba(255,255,255,.35)';x.fillRect(98,15,150,1.5);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(92,40,166,1.2);
+  x.fillStyle='rgba(0,0,0,.55)';for(let k=0;k<9;k++){x.fillRect(100+k*3.2,19,1.6,24)}for(let k=0;k<6;k++){x.fillRect(226+k*3.2,19,1.6,22)}
+  x.fillStyle='rgba(255,255,255,.12)';for(let k=0;k<9;k++){x.fillRect(101.6+k*3.2,19,.8,24)}
+  rr(164,19,40,13,2);x.fillStyle='#08090a';x.fill();box(166,22,36,9,2,met(22,31,['#6a5428','#9a7a3a','#c8a454','#f0d890']));x.fillStyle='#0a0a0a';x.fillRect(196,21,5,10);
+  box(256,20,4,22,1.5,M[0]);x.fillStyle='#000';x.beginPath();x.arc(258,30,3.5,0,7);x.fill();
+  path([244,14,247,8,252,8,253,14],met(8,14));x.fillStyle='#f4f4f4';x.fillRect(249,9.5,2,2);
+  path([96,14,98,7,112,7,113,14],met(7,14));x.fillStyle='#f4f4f4';x.fillRect(99,9.5,2,2);x.fillRect(108,9.5,2,2);
+  x.fillStyle='rgba(255,255,255,.4)';x.font='bold 7px sans-serif';x.fillText('RF 17',212,38);
+  box(132,46,22,5,2,met(46,51));x.fillStyle=M[3];x.beginPath();x.arc(136,48.5,1.2,0,7);x.fill();
+  box(116,48,10,4,1.5,M[0]);break}
+ case 1: { // revolveris: nerūsējošs tērauds, gumijas rokturis
+  const S=sk|0?M:['#4a4f54','#7d848a','#b9c0c5','#f2f5f7'];x.translate(14,2);x.scale(.82,.82);
+  // rokturis ar pirkstu iedobēm
+  x.beginPath();x.moveTo(98,56);x.lineTo(130,58);x.quadraticCurveTo(135,66,129,72);x.quadraticCurveTo(135,80,128,86);x.quadraticCurveTo(134,94,126,100);x.lineTo(120,112);x.quadraticCurveTo(98,118,80,108);x.quadraticCurveTo(72,86,88,66);x.closePath();F(poly(56,116));
+  x.save();x.clip();for(let yy=56;yy<118;yy+=2.4)for(let xx=78;xx<136;xx+=2.4){x.fillStyle=((xx*5+yy*3)|0)%4?'rgba(0,0,0,.3)':'rgba(255,255,255,.06)';x.fillRect(xx,yy,1.2,1.2)}x.restore();
+  x.fillStyle=S[2];x.beginPath();x.arc(102,84,4,0,7);x.fill();x.fillStyle=S[0];x.beginPath();x.arc(102,84,2,0,7);x.fill();
+  // rāmis
+  path([96,22,118,18,168,18,168,60,140,62,128,58,100,58,94,44],met(18,62,S));
+  x.fillStyle='rgba(255,255,255,.45)';x.fillRect(118,19,50,1.5);
+  // mēlītes aizsargs
+  x.beginPath();x.moveTo(124,58);x.quadraticCurveTo(122,82,142,82);x.quadraticCurveTo(160,82,160,62);x.lineTo(154,62);x.quadraticCurveTo(154,76,142,76);x.quadraticCurveTo(129,76,130,58);x.closePath();F(met(58,82,S));
+  path([138,60,143,60,146,68,141,74,138,73,140,66],met(60,74,S));
+  // gailis
+  path([100,24,92,12,86,8,88,5,98,10,108,20],met(5,24,S));x.fillStyle='rgba(0,0,0,.45)';for(let k=0;k<4;k++)x.fillRect(87+k*2.2,5.5+k*1.2,1,3);
+  // cilindrs
+  box(118,24,46,34,7,met(24,58,S));x.fillStyle='rgba(0,0,0,.42)';for(const yy of[29,38,47])rr(122,yy,38,5,2.5),x.fill();x.fillStyle='rgba(255,255,255,.3)';for(const yy of[28,37,46])x.fillRect(124,yy,34,1);
+  x.fillStyle='rgba(0,0,0,.55)';x.fillRect(118,40,46,1);box(108,34,8,7,2,met(34,41,S));
+  // stobrs ar ventilētu ribu un ekstraktora apvalku
+  box(164,22,108,20,3,met(22,42,S));box(164,15,108,8,2,met(15,23,S));x.fillStyle='#0b0c0d';for(let k=0;k<9;k++)rr(170+k*11,16.5,7,4,1.5),x.fill();
+  box(164,42,104,13,5,met(42,55,S));x.fillStyle='rgba(255,255,255,.4)';x.fillRect(166,23,104,1.5);x.fillRect(166,43,98,1);
+  x.fillStyle='rgba(0,0,0,.35)';x.fillRect(164,40,108,1.5);
+  box(270,18,5,26,1.5,S[0]);x.fillStyle='#000';x.beginPath();x.arc(272.5,32,3.6,0,7);x.fill();
+  path([258,15,262,6,270,6,271,15],met(6,15,S));x.fillStyle='#d23a2a';x.fillRect(264,8,4,4);
+  path([110,15,112,10,120,10,121,15],S[0]);
+  x.fillStyle='rgba(0,0,0,.4)';x.font='italic bold 7px sans-serif';x.fillText('RŪSA .357',190,36);
+  screws([150,50,108,48]);break}
+ case 2: { // automāts
+  const ribs=(a,b,w,h,st,c='rgba(0,0,0,.35)')=>{x.fillStyle=c;for(let k=a;k<a+w;k+=st)x.fillRect(k,b,st*.45,h)};
+  path([12,40,86,35,86,56,70,58,26,76,12,74],wood(35,76));grain(16,42,66,28);box(8,38,8,38,2,met(38,76,[P[0],P[1],P[2],P[2]]));
+  path([84,34,198,34,200,57,84,58],met(34,58));box(90,26,108,10,4,met(26,36));ribs(96,28,96,6,8,'rgba(0,0,0,.25)');
+  x.fillStyle='rgba(255,255,255,.3)';x.fillRect(88,35,108,1.5);x.fillStyle='rgba(0,0,0,.45)';x.fillRect(86,50,112,1.5);
+  path([108,40,156,39,156,43,110,45],M[0]);path([194,24,206,24,206,34,194,34],met(24,34));
+  path([112,56,130,56,140,92,124,95,112,62],wood(56,95));grain(114,60,22,32);
+  guard(132,56,30);
+  x.beginPath();x.moveTo(152,56);x.lineTo(180,56);x.quadraticCurveTo(186,80,206,96);x.lineTo(184,101);x.quadraticCurveTo(162,86,152,56);x.closePath();F(met(56,100,[P[0],P[1],P[2],P[2]]));
+  x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=1.5;for(let k=0;k<4;k++){x.beginPath();x.moveTo(156+k*2,62+k*9);x.lineTo(180+k*4,62+k*9);x.stroke()}
+  box(196,27,60,9,4,wood(27,36));path([198,40,250,40,252,56,200,58],wood(40,58));grain(200,42,50,14);ribs(206,44,40,10,8,'rgba(0,0,0,.2)');
+  box(250,29,14,13,2,met(29,42));barrel(262,38,32,7);x.strokeStyle=M[1];x.lineWidth=2;x.beginPath();x.moveTo(252,48);x.lineTo(288,48);x.stroke();
+  path([268,38,270,26,275,26,277,38],met(26,38));box(286,35,12,12,2,met(35,47));x.fillStyle='#050505';x.fillRect(289,37,2,8);x.fillRect(293,37,2,8);
+  screws([92,46,180,46,160,30]);break}
+ case 3: { // ložmetējs
+  path([10,36,76,33,78,58,46,60,34,72,10,70],poly(33,72));box(22,42,26,10,4,P[0]);box(6,34,8,40,2,P[0]);
+  path([74,28,210,28,210,58,74,58],met(28,58));box(92,16,78,14,4,met(16,30));x.fillStyle='rgba(0,0,0,.3)';for(let k=96;k<166;k+=7)x.fillRect(k,18,3,10);
+  x.strokeStyle=M[1];x.lineWidth=5;x.beginPath();x.moveTo(150,16);x.quadraticCurveTo(170,-2,192,16);x.stroke();x.lineWidth=1.2;x.strokeStyle='#050505';x.stroke();
+  x.fillStyle='rgba(255,255,255,.3)';x.fillRect(76,29,132,1.5);
+  box(112,60,50,36,3,met(60,96,['#2a2e18','#3f4628','#5a6438','#7a8650']));x.fillStyle='rgba(255,255,255,.5)';x.font='bold 7px sans-serif';x.fillText('7.62',124,82);
+  for(let k=0;k<6;k++){const bx=160+k*4,by=56-k*1.5;box(bx,by,4,9,1,met(by,by+9,['#6a4a10','#a8781e','#d8a840','#f8e090']))}
+  guard(88,58,26);path([76,58,94,58,102,92,86,95,76,64],poly(58,95));
+  box(208,30,62,22,4,met(30,52));x.fillStyle='#050505';for(let k=0;k<6;k++){x.beginPath();x.arc(216+k*9,41,3,0,7);x.fill()}
+  barrel(268,37,22,7);box(286,34,12,13,2,met(34,47));x.fillStyle='#050505';for(let k=0;k<3;k++)x.fillRect(288+k*3,36,1.5,9);
+  x.strokeStyle=M[0];x.lineWidth=3.5;x.beginPath();x.moveTo(246,52);x.lineTo(230,94);x.moveTo(246,52);x.lineTo(262,94);x.stroke();x.fillStyle=M[0];x.fillRect(226,93,10,3);x.fillRect(258,93,10,3);
+  screws([80,44,200,44]);break}
+ case 4: { // pumpja bise
+  path([12,40,88,35,90,56,70,58,28,76,12,74],wood(35,76));grain(16,42,70,28);box(6,38,10,40,3,'#151515');
+  path([88,32,156,32,158,58,90,58],met(32,58));x.fillStyle='#050505';rr(110,38,26,8,2);x.fill();x.fillStyle='rgba(255,255,255,.3)';x.fillRect(90,33,66,1.5);
+  path([100,56,116,56,124,92,108,95,100,62],wood(56,95));guard(118,56,28);
+  barrel(156,32,138,9);box(156,28,136,4,1,met(28,32));x.fillStyle='#050505';for(let k=160;k<288;k+=8)x.fillRect(k,28,4,2);
+  box(156,42,128,9,4,met(42,51));box(186,40,64,16,6,wood(40,56));x.fillStyle='rgba(0,0,0,.4)';for(let k=0;k<7;k++)x.fillRect(192+k*8,41,3,14);
+  x.fillStyle='#e8d8a0';x.beginPath();x.arc(290,30,2,0,7);x.fill();screws([96,46]);break}
+ case 5: { // dubultbise
+  path([10,42,80,38,96,40,98,56,76,58,30,76,10,72],wood(38,76));grain(14,44,70,28);box(4,40,8,36,3,'#151515');
+  x.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<5;k++)for(let j=0;j<3;j++)x.fillRect(84+k*3,44+j*3,1.5,1.5);
+  path([96,30,140,30,142,60,98,58],met(30,60,['#5a5a58','#9a9890','#d0ccc0','#f8f4e8']));
+  x.strokeStyle='rgba(60,50,30,.5)';x.lineWidth=.8;for(let k=0;k<5;k++){x.beginPath();x.arc(118,44,4+k*3,0,Math.PI*1.6);x.stroke()}
+  barrel(140,31,152,10);barrel(140,42,152,10);x.fillStyle='rgba(255,255,255,.3)';x.fillRect(142,32,148,1.5);x.fillRect(142,43,148,1.5);
+  box(140,52,80,9,4,wood(52,61));box(288,30,6,23,1,met(30,53));x.fillStyle='#050505';x.beginPath();x.arc(291,36,2.5,0,7);x.arc(291,47,2.5,0,7);x.fill();
+  path([100,26,112,22,116,30,104,30],met(22,30));guard(104,58,32);path([118,60,121,60,123,70,119,70],M[1]);path([126,60,129,60,131,70,127,70],M[1]);
+  screws([132,44]);break}
+ case 6: { // snaipere
+  path([6,38,64,36,80,40,82,60,58,60,44,74,8,72],poly(36,74));x.fillStyle='#050505';rr(52,48,16,10,4);x.fill();box(18,30,30,8,3,poly(30,38));box(2,36,8,38,2,'#111');
+  path([80,36,176,36,178,56,82,58],met(36,58));x.fillStyle='rgba(255,255,255,.3)';x.fillRect(82,37,94,1.5);
+  x.strokeStyle=M[2];x.lineWidth=3;x.beginPath();x.moveTo(98,46);x.lineTo(92,62);x.stroke();x.fillStyle=met(58,68);x.beginPath();x.arc(91,64,5,0,7);x.fill();x.stroke();
+  box(176,38,40,16,3,poly(38,54));barrel(214,41,72,7);x.fillStyle='rgba(0,0,0,.35)';for(let k=218;k<280;k+=10)x.fillRect(k,43,6,1.5);
+  box(282,36,16,16,2,met(36,52));x.fillStyle='#050505';for(let k=0;k<3;k++)x.fillRect(285+k*4,38,2,12);
+  box(110,26,8,12,1,M[1]);box(160,26,8,12,1,M[1]);
+  box(92,12,92,16,7,met(12,28));box(80,7,24,26,6,met(7,33));box(176,5,30,28,6,met(5,33));box(126,2,14,12,2,met(2,14));box(136,16,10,10,2,met(16,26));
+  const lg=x.createLinearGradient(204,6,208,32);lg.addColorStop(0,'rgba(140,220,255,.9)');lg.addColorStop(1,'rgba(40,80,160,.8)');x.fillStyle=lg;x.fillRect(204,8,3,22);
+  path([118,58,136,58,144,86,128,88],poly(58,88));guard(100,58,26);
+  x.strokeStyle=M[0];x.lineWidth=3;x.beginPath();x.moveTo(258,50);x.lineTo(244,92);x.moveTo(258,50);x.lineTo(272,92);x.stroke();break}
+ case 7: { // kaujas šautene
+  path([10,36,30,36,74,38,76,54,46,56,40,70,10,68],poly(36,70));box(4,34,8,38,2,'#111');box(56,40,22,8,3,M[1]);
+  path([74,30,176,30,178,56,76,56],met(30,56));rail(78,24,112);x.fillStyle='#050505';rr(130,36,24,8,2);x.fill();box(82,30,10,6,2,M[0]);
+  box(110,8,40,16,4,met(8,24));box(116,18,8,8,1,M[1]);box(136,18,8,8,1,M[1]);x.fillStyle='rgba(255,80,60,.8)';x.fillRect(148,12,2,8);
+  path([124,56,150,56,156,94,134,96],met(56,96,[P[0],P[1],P[2],P[2]]));x.strokeStyle='rgba(255,255,255,.12)';x.beginPath();x.moveTo(132,62);x.lineTo(150,62);x.moveTo(134,74);x.lineTo(152,74);x.moveTo(136,86);x.lineTo(154,86);x.stroke();
+  path([96,56,112,56,118,90,104,92,96,62],poly(56,92));guard(108,56,22);
+  box(176,30,74,24,3,poly(30,54));x.fillStyle='#050505';for(let k=0;k<5;k++)rr(182+k*13,38,9,4,2),x.fill();rail(180,26,66);
+  barrel(248,37,30,7);box(276,34,18,13,2,met(34,47));x.fillStyle='#050505';for(let k=0;k<4;k++)x.fillRect(278+k*4,36,1.5,9);path([244,30,246,20,252,20,254,30],met(20,30));
+  screws([168,42]);break}
+ case 8: { // raķetene
+  const O=sk|0?[P[0],P[1],P[2],P[2]]:['#2e3420','#4a5530','#6a7646','#8a9660'];
+  box(36,30,236,30,12,met(30,60,O));x.fillStyle='rgba(0,0,0,.25)';x.fillRect(46,40,216,2);x.fillStyle='#e0d080';x.font='bold 8px sans-serif';x.fillText('RF-PRŠ 85  ⚠',150,53);
+  path([4,22,40,28,40,62,4,68],met(22,68,O));x.fillStyle='#050505';x.beginPath();x.ellipse(6,45,3,20,0,0,7);x.fill();
+  box(266,26,18,38,6,met(26,64,O));path([284,32,296,40,298,45,296,50,284,58],met(32,58,['#3a4a20','#5a7030','#7a9040','#a0b860']));
+  box(120,12,40,18,3,met(12,30));box(156,16,10,10,2,M[0]);x.fillStyle='rgba(120,200,255,.6)';x.fillRect(162,18,3,6);
+  x.fillStyle='#e0b020';for(let k=0;k<6;k++)x.fillRect(212+k*7,32,4,4);
+  path([104,60,122,60,128,92,112,94,104,64],poly(60,94));guard(116,58,26);path([176,60,192,60,196,86,182,88],poly(60,88));
+  x.strokeStyle='#151515';x.lineWidth=2;x.beginPath();x.moveTo(60,34);x.quadraticCurveTo(150,4,250,34);x.stroke();break}
+ case 9: { // granātmetējs
+  x.strokeStyle=M[1];x.lineWidth=5;x.beginPath();x.moveTo(70,38);x.lineTo(16,40);x.lineTo(14,66);x.lineTo(70,56);x.stroke();x.lineWidth=1.2;x.strokeStyle='#050505';x.stroke();box(8,38,8,32,3,'#151515');
+  path([68,30,130,30,132,58,70,58],met(30,58));
+  box(128,20,80,50,14,met(20,70));x.fillStyle='rgba(0,0,0,.55)';for(let k=0;k<3;k++)rr(134,26+k*15,68,9,4.5),x.fill();x.fillStyle='rgba(255,255,255,.25)';for(let k=0;k<3;k++)x.fillRect(136,25+k*15,64,1.2);
+  box(206,24,84,22,6,met(24,46));x.fillStyle='rgba(0,0,0,.3)';for(let k=0;k<7;k++)x.fillRect(212+k*10,26,4,18);box(286,22,10,26,3,met(22,48));x.fillStyle='#050505';x.beginPath();x.arc(291,35,6,0,7);x.fill();
+  box(206,46,30,8,3,M[1]);path([236,46,254,46,256,74,240,76],poly(46,76));
+  path([240,24,244,8,262,8,264,24],met(8,24));x.fillStyle='#050505';x.fillRect(246,11,14,2);
+  path([88,58,104,58,112,92,96,95,88,64],poly(58,95));guard(100,58,26);screws([80,44,140,64]);break}
+ }
+ x.restore()}
+// spēles ieroča sprite no HD zīmējuma, salāgots ar veco formu pēc robežām
+const GS={};
+function gsBox(c){const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height).data,W=c.width,H=c.height;let x0=W,x1=-1,y0=H,y1=-1;
+ for(let y=0;y<H;y++)for(let X=0;X<W;X++)if(d[(y*W+X)*4+3]>40){if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return null;let my=0,n=0;for(let X=Math.max(x0,x1-6);X<=x1;X++)for(let y=0;y<H;y++)if(d[(y*W+X)*4+3]>40){my+=y;n++}return{x0,x1,y0,y1,my:n?my/n:(y0+y1)/2}}
+function mkGS(w,i,sk){try{const sg=g;const[a,ax]=cvs(480,240);g=ax;ax.translate(120,120);ax.scale(4,4);ax.lineWidth=.5;ax.strokeStyle='#000';try{gun(w,sk)}finally{g=sg}
+ const A=gsBox(a);if(!A)return null;const[b,bx]=cvs(900,300);bx.scale(3,3);gunHD(bx,i,sk);const B=gsBox(b);if(!B)return null;
+ const s=((A.x1-A.x0)/4)/(B.x1-B.x0);const[c,cx]=cvs(900,300);cx.drawImage(b,0,0);cx.globalCompositeOperation='source-atop';const gr=cx.createLinearGradient(0,B.y0,0,B.y1);gr.addColorStop(0,'rgba(255,255,255,.25)');gr.addColorStop(.5,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(0,0,0,.35)');cx.fillStyle=gr;cx.fillRect(0,0,900,300);
+ return{c,x:(A.x0-120)/4-B.x0*s,y:(A.my-120)/4-B.my*s,w:900*s,h:300*s}}catch(e){return null}}
+function gunS(w,sk){const i=WEP.indexOf(w),k=i+':'+(sk|0);if(!(k in GS))GS[k]=mkGS(w,i,sk|0);const e=GS[k];if(!e){gun(w,sk);return}g.drawImage(e.c,e.x,e.y,e.w,e.h)}
+function gunIcon(c,i,sk){const q=WEP[i],W=c.width,H=c.height,hd=W>=200,x=c.getContext('2d'),sg=g;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
+ const O=hd?document.createElement('canvas'):c;if(hd){O.width=W;O.height=H}const o=O.getContext('2d'),pad=hd?.82:1,sc=W*pad/(q.len+24);
+ if(hd){o.save();const k=Math.min(W/300,H/100)*.94;o.translate((W-300*k)/2,(H-100*k)/2);o.scale(k,k);gunHD(o,i,sk==null?SV.wsk[i]:sk);o.restore()}else try{g=o;o.setTransform(1,0,0,1,0,0);o.translate(W*(1-pad)/2+13*sc,H/2+sc);o.scale(sc,sc);o.filter='brightness(1.35)';gun(q,sk==null?SV.wsk[i]:sk)}finally{o.filter='none';g=sg;o.setTransform(1,0,0,1,0,0)}
+ if(!hd)return;
+ // materiāla apgaismojums: augšas spīdums, apakšas ēna, smalka tekstūra
+ const L=document.createElement('canvas');L.width=W;L.height=H;const l=L.getContext('2d');l.drawImage(O,0,0);l.globalCompositeOperation='source-atop';
+ const gr=l.createLinearGradient(0,H*.2,0,H*.85);gr.addColorStop(0,'rgba(255,255,255,.32)');gr.addColorStop(.38,'rgba(255,255,255,.04)');gr.addColorStop(.55,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.45)');l.fillStyle=gr;l.fillRect(0,0,W,H);
+ const sp=l.createLinearGradient(0,0,W,0);sp.addColorStop(0,'rgba(255,255,255,0)');sp.addColorStop(.42,'rgba(255,255,255,.18)');sp.addColorStop(.5,'rgba(255,255,255,0)');sp.addColorStop(.75,'rgba(255,255,255,.1)');sp.addColorStop(.8,'rgba(255,255,255,0)');l.fillStyle=sp;l.fillRect(0,0,W,H);
+ let sd=i*977+7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let k=0;k<W*H/60;k++){l.fillStyle=R()<.5?'rgba(255,255,255,.06)':'rgba(0,0,0,.08)';l.fillRect(R()*W,R()*H,1+R()*2,1)}
+ // gaišā mala augšā
+ const E=document.createElement('canvas');E.width=W;E.height=H;const e=E.getContext('2d');e.drawImage(O,0,0);e.globalCompositeOperation='source-in';e.fillStyle='rgba(255,255,255,.55)';e.fillRect(0,0,W,H);
+ x.save();x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=W/40;x.shadowOffsetX=W/90;x.shadowOffsetY=W/60;x.drawImage(O,0,0);x.restore();
+ x.drawImage(E,0,-Math.max(1,W/300));x.drawImage(L,0,0)}
 function renderWeps(){const w=$('wgrid');if(!w)return;w.innerHTML=WEP.map((q,i)=>`<button data-w="${i}" class="${i===wSel?'on':''} ${owns('w'+i)?'':'no'}" title="${q.n}"><canvas width="120" height="40"></canvas><span>${SV.wk[i]|0}</span></button>`).join('');
  w.querySelectorAll('canvas').forEach((c,i)=>gunIcon(c,i));const q=WEP[wSel],it=SHOP.find(s=>s.wi===wSel);
  const acc=Math.round(100-q.spr*400),mn=q.ex?'—':Math.round(q.dmg*q.pel*.9),mx=q.ex?'—':Math.round(q.dmg*q.pel*1.1),ow=owns('w'+wSel);
- $('wdet').innerHTML=`<div class="wdl"><canvas width="400" height="140" id="wbig"></canvas><div class="wacc">${ICO.acc()}<b>${Math.max(5,acc)}</b><span class="wnm">${q.n}</span></div></div>
+ $('wdet').innerHTML=`<div class="wdl"><canvas width="800" height="280" id="wbig"></canvas><div class="wacc">${ICO.acc()}<b>${Math.max(5,acc)}</b><span class="wnm">${q.n}</span></div></div>
   <div><h4>Raksturojums</h4><dl><dt>Min. bojājums:</dt><dd>${mn}</dd><dt>Maks. bojājums:</dt><dd>${mx}</dd><dt>Aptvere:</dt><dd>${q.mag}</dd><dt>Pārlādēšana:</dt><dd>${q.rel} s</dd><dt>Šāvienu intervāls:</dt><dd>${q.rate} s</dd></dl></div>
   <div><h4>Prasības</h4><dl><dt>Līmenis:</dt><dd>${it?it.r:0}</dd><dt>Nogalināti ar to:</dt><dd>${SV.wk[wSel]|0}</dd><dt>Statuss:</dt><dd style="color:${ow?'#9be05a':'#e0a060'}">${ow?'tev ir':'nav nopirkts'}</dd></dl>
   <div class="wpr"><span class="pbx">${ICO.coin()}<b>${it&&it.cur!=='n'?it.p:0}</b></span><span class="pbx">${ICO.note()}<b>${it&&it.cur==='n'?it.p:0}</b></span><button id="wgo">${ow?'Skini':'Uz veikalu'}</button></div></div>`;gunIcon($('wbig'),wSel)}
-let shc=0;
+let shc=0,shw=0;const SCN=['Pistoles','Revolveri','Automāti','Ložmetēji','Bises','Dubultbises','Snaiperšautenes','Kaujas šautenes','Raķešmetēji','Granātmetēji'];
 function shopNav(){const wc=shc<CATS.length;$('shc').innerHTML=[['Ieroči',wc?shc:0,wc],['Aprīkojums',CATS.length,shc===CATS.length],['Ķiveres',CATS.length+1,shc===CATS.length+1],['Kosmētika (skini)',SHC.length-1,shc===SHC.length-1]].map(([n,c,on])=>`<button data-c="${c}" class="${on?'on':''}">${n}</button>`).join('');
- const rep=c=>WEP.findIndex(w=>w.c===c);$('shcat').innerHTML=CATS.map((c,i)=>`<button data-c="${i}" class="${i===shc?'on':''}"><span>${c}</span><canvas width="120" height="40" data-g="${rep(i)}"></canvas></button>`).join('');$('shcat').querySelectorAll('canvas').forEach(c=>{if(+c.dataset.g>=0)gunIcon(c,+c.dataset.g)})}
+ $('shcat').innerHTML=SCN.map((c,i)=>`<button data-wi="${i}" class="${wc&&i===shw?'on':''}"><span>${c}</span><canvas width="120" height="40" data-g="${i}"></canvas></button>`).join('');$('shcat').querySelectorAll('canvas').forEach(c=>gunIcon(c,+c.dataset.g))}
 function renderWsk(){shopNav();const sh=$('shop');sh.className='wsk';
  const own=(w,k)=>k===0||!!SV.own['k'+w+'_'+k];
  sh.innerHTML=`<div><div class="seg" id="wskw">${WEP.map((q,i)=>`<button data-ww="${i}" class="${i===wskW?'on':''}">${q.n}</button>`).join('')}</div>
@@ -1226,9 +1509,9 @@ $('shop').addEventListener('click',e=>{if(shc!==SHC.length-1)return;const ww=e.t
  else if(e.target.id==='wskbuy'){const k=WSK[wskS],id='k'+wskW+'_'+wskS;if(wskS&&!SV.own[id]){if(wal(k)<k.p)return;pay(k);SV.own[id]=1}SV.wsk[wskW]=wskS;save();renderTop();renderWsk()}});
 let wskW=2,wskS=0;
 function renderShop(){if(shc===SHC.length-1){renderWsk();return}$('shop').className='shop';shopNav();const ri=rankInfo(SV.xp).i;
- const all=[...[0,2].map(i=>({id:'w'+i,n:WEP[i].n,cat:WEP[i].c,p:0,r:0,wi:i})),...SHOP].filter(it=>it.cat===shc);
+ const all=[...[0,2].map(i=>({id:'w'+i,n:WEP[i].n,cat:WEP[i].c,p:0,r:0,wi:i})),...SHOP].filter(it=>shc<CATS.length?it.wi!=null:it.cat===shc).sort((a,b)=>shc<CATS.length?a.wi-b.wi:0);
  if(shc<CATS.length){$('shop').className='shop shw';$('shop').innerHTML=all.map(it=>{const w=WEP[it.wi],o=owns(it.id)&&it.wi!==TRY,lock=ri<it.r,mn=w.ex?'—':Math.round(w.dmg*w.pel*.9),mx=w.ex?'—':Math.round(w.dmg*w.pel*1.1);
-   return`<div class="wcard"><div class="wcl">${o?'<b class="spc">TEV IR</b>':lock?`<b class="spc lk">${it.r}. LĪMENIS</b>`:''}<canvas class="sgun" width="300" height="100" data-g="${it.wi}"></canvas><div class="wcb"><span class="acc">${ICO.acc()}<b>${Math.max(5,Math.round(100-w.spr*400))}</b></span><span class="wn">${w.n}</span><span class="pbx">${it.cur==='n'?ICO.note():ICO.coin()}<b>${it.p}</b></span></div></div>
+   return`<div class="wcard${it.wi===shw?' cur':''}" data-card="${it.wi}"><div class="wcl">${o?'<b class="spc">TEV IR</b>':lock?`<b class="spc lk">${it.r}. LĪMENIS</b>`:''}<canvas class="sgun" width="600" height="200" data-g="${it.wi}"></canvas><div class="wcb"><span class="acc">${ICO.acc()}<b>${Math.max(5,Math.round(100-w.spr*400))}</b></span><span class="wn">${w.n}</span><span class="pbx">${it.cur==='n'?ICO.note():ICO.coin()}<b>${it.p}</b></span></div></div>
    <div class="wcm"><h4>Raksturojums</h4><dl><dt>Min. bojājums:</dt><dd>${mn}</dd><dt>Maks. bojājums:</dt><dd>${mx}</dd><dt>Aptvere:</dt><dd>${w.mag}</dd><dt>Pārlādēšana:</dt><dd>${w.rel} s</dd><dt>Šāvienu intervāls:</dt><dd>${w.rate} s</dd></dl></div>
    <div class="wcr"><h4>Prasības</h4><dl><dt>Līmenis:</dt><dd>${it.r}</dd><dt>Tavs līmenis:</dt><dd style="color:${lock?'#e07a5a':'#9be05a'}">${ri}</dd></dl><button data-try="${it.wi}">Izmēģināt</button><button class="go" data-buy="${it.id}" ${o||lock||wal(it)<it.p?'disabled':''}>${o?'Tev ir':lock?'Slēgts':'Pirkt'}</button></div></div>`}).join('')||'<p class="m">Šajā kategorijā vēl nav ieroču.</p>';
   $('shop').querySelectorAll('canvas[data-g]').forEach(c=>gunIcon(c,+c.dataset.g));return}
@@ -1385,7 +1668,7 @@ $('ci').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});$('cs').o
 $('skins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SV.skin=+b.dataset.s;save();renderProf()});
 $('skl').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||ptsFree()<=0||sk(b.dataset.k)>=10)return;SV.sk[b.dataset.k]++;save();renderProf()});
 $('skr').onclick=()=>{for(const[k]of SKL)SV.sk[k]=0;save();renderProf()};
-$('shc').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;shc=+b.dataset.c;renderShop()});$('shcat').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;shc=+b.dataset.c;renderShop()});
+$('shc').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;shc=+b.dataset.c;renderShop()});$('shcat').addEventListener('click',e=>{const b=e.target.closest('button[data-wi]');if(!b)return;shc=0;shw=+b.dataset.wi;renderShop();const sh=$('shop'),cd=sh.querySelector(`[data-card="${shw}"]`);if(cd){let p=cd.parentElement;while(p&&p!==document.body&&!(p.scrollHeight>p.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(p).overflowY)))p=p.parentElement;if(p&&p!==document.body)p.scrollTop+=cd.getBoundingClientRect().top-p.getBoundingClientRect().top}});
 $('shop').addEventListener('click',e=>{const t=e.target.closest('button[data-try]');if(t){const wi=+t.dataset.try;TRY=owns('w'+wi)?-1:wi;flt='sp';room=0;start();setTimeout(()=>{setW(wi);say('Izmēģinājums',`${WEP[wi].n}: šauj pa botiem. Esc, lai izietu.`)},50);return}const b=e.target.closest('button[data-buy]');if(!b)return;const it=SHOP.find(x=>x.id===b.dataset.buy);if(!it||owns(it.id)||wal(it)<it.p||rankInfo(SV.xp).i<it.r)return;pay(it);SV.own[it.id]=1;save();renderAll()});
 $('maps').addEventListener('click',e=>{const b=e.target.closest('button[data-play]');if(!b)return;const mi=+b.dataset.play;flt=RM?'on':'sp';room=flt==='on'?ONL.findIndex(r=>r[1]===mi):ROOMS.findIndex(r=>r[1]===mi);
  for(const x of $('ksub').children)x.classList.toggle('on',x.dataset.v===flt);$('tabs').children[0].click();renderRooms()});

@@ -493,8 +493,8 @@ const MAPS=[
  {n:'Saules nometne',camp:1,d:'Tropu bāze saulē: palmas, tanka vraks, konteineri, sastatnes un sieta žogi.',sky:['#6f9488','#c9c46e','#efd98a'],glow:'#fff4c0',far:null,mid:'#000',win:null,gnd:['#4a3a28','#7a6040'],box:'m',
   half:[[120,760,240,18,1],[160,600,180,18,1],[430,840,150,80],[640,700,260,18,1],[700,860,70,60],[980,780,240,18,1],[900,540,240,18,1],[1180,880,80,40],[560,500,140,18,1]],
   ctr:[[1440,720,320,18,1],[1500,560,200,18,1],[1540,400,120,18,1],[1520,840,160,80]],pk:[[220,760,'hp'],[760,700,'am'],[1000,540,'am']],pkc:[[1600,400,'hp']]}];
-const ONLV=[[0,70],[0,20],[0,70],[10,70],[0,70],[0,20],[20,70],[0,70],[0,70],[30,70],[0,70],[0,70]];
-const ONL=[['Rūsas cehs',0,0],['Ostas haoss',1,1],['Dziļā šahta',2,0],['Vagonu duelis',3,1],['Jumtu komandas',4,0],['Fabrikas arēna',0,1],['Doku komandas',1,0],['Šahtas arēna',2,1],['Depo komandas',3,0],['Jumtu haoss',4,1],['Saulainā nometne',5,0],['Nometnes haoss',5,1]];
+const ONLV=[[0,70],[0,70],[0,70],[0,20],[0,70],[10,70],[0,70],[0,20],[20,70],[0,70],[0,70],[30,70]];
+const ONL=[['Saulainā nometne',5,0],['Nometnes haoss',5,1],['Rūsas cehs',0,0],['Ostas haoss',1,1],['Dziļā šahta',2,0],['Vagonu duelis',3,1],['Jumtu komandas',4,0],['Fabrikas arēna',0,1],['Doku komandas',1,0],['Šahtas arēna',2,1],['Depo komandas',3,0],['Jumtu haoss',4,1]];
 const ROOMS=[['Saulainā nometne',5,0,5],['Nometnes haoss',5,1,7],['Rūsas cehs',0,0,5],['Krānu ēna',1,0,5],['Dziļā šahta',2,0,4],['Vagonu labirints',3,0,5],['Jumtu komandas',4,0,5],['Karstā zona',0,1,7],['Ostas haoss',1,1,7],['Tumšais tunelis',2,1,6],['Jumtu duelis',4,1,6],
  ['Karogs fabrikā',0,2,5],['Doku karogi',1,2,5],['Šahtas karogs',2,2,4],['Depo karogi',3,2,5],['Fabrikas aizstāvji',0,3,3],['Doku izdzīvošana',1,3,3],['Pēdējā šahta',2,3,3],['Depo izdzīvošana',3,3,3]];
 const BODIES=[{n:'Kājnieks',p:0,r:0,d:'Standarta ķivere, bruņuveste un brilles.'},{n:'Skauts',p:800,r:0,d:'Viegls tērps, cepure un sejas lakats.'},{n:'Smagais',p:2500,r:10,d:'Bieza bruņa, plecu plātnes un slēgta ķivere.'},{n:'Ēna',p:40,cur:'n',r:15,d:'Melns tērps ar kapuci un spīdošām acīm.'},{n:'Kiborgs',p:80,cur:'n',r:20,d:'Metāla korpuss ar vienu spīdošu aci.'}];
@@ -986,10 +986,17 @@ function campRect(r){if(r._c)return r._c;const pad=r.o?0:0,ext=r.o?920-r.y:0;con
   const tg=x.createLinearGradient(0,0,0,h);tg.addColorStop(0,'#b8b2a4');tg.addColorStop(.25,'#6e695e');tg.addColorStop(1,'#34312b');x.fillStyle=tg;x.fillRect(-4,0,w+8,h);
   x.fillStyle='#1d1b17';for(let k=2;k<w;k+=7)x.fillRect(k,4,3,h-8);x.fillStyle='#4a5a32aa';for(let k=0;k<w/40;k++)x.fillRect(R()*w,0,10+R()*30,3);
   x.fillStyle='#7a3a1488';for(let k=0;k<w/60;k++)x.fillRect(R()*w,h-4,4,6+R()*14);x.fillStyle='#ffffff40';x.fillRect(-4,0,w+8,1.5);x.strokeStyle='#121110';x.lineWidth=1;x.strokeRect(-3.5,.5,w+7,h-1)}
- else if(h<=50){// smilšu maisi
+ else if(r.k==='c'){// koka kaste
+  const pl=['#a8743c','#9a6834','#b47e44','#8e6030'];for(let y=0;y<h;y+=12){const pg=x.createLinearGradient(0,y,0,y+12);pg.addColorStop(0,'#c8925a');pg.addColorStop(.2,pl[(y/12|0)%4]);pg.addColorStop(1,'#6a4420');x.fillStyle=pg;x.fillRect(0,y,w,12);x.fillStyle='rgba(60,30,10,.35)';for(let k=0;k<w/14;k++){x.fillRect(R()*w,y+2+R()*8,8+R()*20,.8)}x.fillStyle='#3a2410';x.fillRect(0,y+11,w,1)}
+  const fr=Math.max(6,Math.min(w,h)*.12);x.fillStyle='#5e3a18';x.fillRect(0,0,w,fr);x.fillRect(0,h-fr,w,fr);x.fillRect(0,0,fr,h);x.fillRect(w-fr,0,fr,h);x.fillStyle='rgba(255,220,160,.25)';x.fillRect(0,0,w,1.5);x.fillRect(0,0,1.5,h);
+  x.save();x.beginPath();x.rect(fr,fr,w-fr*2,h-fr*2);x.clip();x.strokeStyle='#5e3a18';x.lineWidth=fr;x.beginPath();x.moveTo(fr,h-fr);x.lineTo(w-fr,fr);x.stroke();x.strokeStyle='rgba(255,220,160,.2)';x.lineWidth=1.5;x.beginPath();x.moveTo(fr,h-fr-fr*.4);x.lineTo(w-fr-fr*.4,fr);x.stroke();x.restore();
+  x.fillStyle='#2a1a0c';for(const[a,b]of[[fr/2,fr/2],[w-fr/2,fr/2],[fr/2,h-fr/2],[w-fr/2,h-fr/2]]){x.beginPath();x.arc(a,b,1.6,0,7);x.fill()}
+  if(w>=60){x.fillStyle='rgba(30,20,10,.55)';x.font=`bold ${Math.min(14,h*.18)|0}px monospace`;x.textAlign='center';x.fillText('RF ▲',w/2,h/2+4);x.textAlign='left'}
+  x.strokeStyle='#1a0e06';x.lineWidth=1;x.strokeRect(.5,.5,w-1,h-1)}
+ else if(h<=50&&r.k!=='k'){// smilšu maisi
   x.fillStyle='#00000040';x.fillRect(2,h-4,w,6);for(let row=0;row*16<h;row++)for(let k=-(row%2)*14;k<w;k+=28){const yy=h-16-row*16;const bg2=x.createLinearGradient(0,yy,0,yy+16);bg2.addColorStop(0,'#bfae80');bg2.addColorStop(1,'#7a6a46');x.fillStyle=bg2;x.beginPath();x.ellipse(k+14,yy+9,15,9,0,0,7);x.fill();x.strokeStyle='#4e4430';x.lineWidth=1;x.stroke()}}
- else if(w>=h*1.3){// konteiners
-  const base=['#5e6650','#6a5a4a','#4e5a5e'][(r.x|0)%3];x.fillStyle=base;x.fillRect(0,0,w,h);for(let k=6;k<w-4;k+=10){x.fillStyle='#ffffff14';x.fillRect(k,6,3,h-12);x.fillStyle='#00000040';x.fillRect(k+4,6,3,h-12)}
+ else if(w>=h*1.3||r.k==='k'){// konteiners
+  const base=r.k==='k'?KC[Math.abs(r.x*3+r.y)%4]:['#5e6650','#6a5a4a','#4e5a5e'][(r.x|0)%3];x.fillStyle=base;x.fillRect(0,0,w,h);for(let k=6;k<w-4;k+=10){x.fillStyle='#ffffff14';x.fillRect(k,6,3,h-12);x.fillStyle='#00000040';x.fillRect(k+4,6,3,h-12)}
   x.fillStyle='#2a2c26';x.fillRect(0,0,w,6);x.fillRect(0,h-6,w,6);x.fillRect(0,0,6,h);x.fillRect(w-6,0,6,h);x.fillRect(w/2-2,6,4,h-12);
   x.fillStyle='#1a1a18';for(const k of[w/2-14,w/2+10])x.fillRect(k,h*.3,4,h*.45);
   for(let k=0;k<w/18;k++){const rx=R()*w,rg2=x.createLinearGradient(0,0,0,h);rg2.addColorStop(0,'#7a3a1600');rg2.addColorStop(.5,'#8a4a1a88');rg2.addColorStop(1,'#5a2a1000');x.fillStyle=rg2;x.fillRect(rx,R()*h*.3,3+R()*6,h*.7)}
@@ -1014,6 +1021,7 @@ function campGround(r,x0,x1){const c=g;if(!CAMP.G){const[t,x]=cvs(512,420);const
 const KC=['#8c3b2a','#2f6a6e','#a8862e','#41566e'],VC=['#6b2f25','#2f4a5e','#4d5a2c'];
 function drawRect(r,m,ctx){const c=ctx||g;
  if(m.camp&&!ctx){if(r.k==='g'){campGround(r,Math.max(r.x,cam.x-60),Math.min(r.x+r.w,cam.x+VW+60));return}const cc=campRect(r);c.drawImage(cc,r.x-12,r.y);return}
+ if(!ctx&&(r.o||r.k==='c'||r.k==='k')){c.drawImage(campRect(r),r.x-12,r.y);if(r.o&&m.hall&&SV.opt.fx)for(let x=r.x+22;x<r.x+r.w-40;x+=90){const lg=c.createLinearGradient(0,r.y+r.h,0,r.y+r.h+120);lg.addColorStop(0,'#ffe3a02a');lg.addColorStop(1,'#ffe3a000');c.fillStyle=lg;c.beginPath();c.moveTo(x,r.y+r.h+4);c.lineTo(x+40,r.y+r.h+4);c.lineTo(x+75,r.y+r.h+120);c.lineTo(x-35,r.y+r.h+120);c.fill();c.fillStyle='#fff1c4';rr(x,r.y+r.h+1,40,5,3);c.fill()}return}
  if(r.o){if(ctx){c.fillStyle='#8a9093';c.fillRect(r.x,r.y,r.w,r.h);c.fillStyle='#ffe3a0';c.fillRect(r.x,r.y+r.h-3,r.w,3);return}
   c.fillStyle='#00000055';c.fillRect(r.x+14,r.y+r.h,9,920-r.y-r.h);c.fillRect(r.x+r.w-23,r.y+r.h,9,920-r.y-r.h);
   c.fillStyle='#2b3033';c.fillRect(r.x+12,r.y+r.h,9,920-r.y-r.h);c.fillRect(r.x+r.w-21,r.y+r.h,9,920-r.y-r.h);c.fillStyle='#555d61';c.fillRect(r.x+12,r.y+r.h,2,920-r.y-r.h);c.fillRect(r.x+r.w-21,r.y+r.h,2,920-r.y-r.h);
@@ -1219,7 +1227,7 @@ function renderRooms(){const on=flt==='on';$('difw').classList.toggle('hide',on)
  const rp=on?lobbyPeers.filter(p=>p.kind==='viewer'&&p.presence&&p.presence.where==='r'+room):[];
  $('rpl').innerHTML=on?(rp.length?rp.map(p=>{const q=p.presence;return`<div><span>${typeof q.c==='string'&&q.c?`<b class="ct">[${esc(q.c.slice(0,4))}]</b>`:''}${esc(String(q.n||'Karavīrs').slice(0,14))}</span>${lvTag(q.xp)}</div>`}).join(''):'<small>Istaba ir tukša. Pievienojies pirmais.</small>'):`<small>${sel?(sel[2]===1?sel[3]+' boti':sel[2]===3?'Tava komanda pret viļņiem':sel[3]+' pret '+sel[3]+' ar botiem'):''}</small>`}
 function preview(c,mi){const x=c.getContext('2d'),sv={MAP,R,PK,SOL,FAR,MID,cx:cam.x,cy:cam.y,g};
- try{loadMap(mi);g=x;const sc=c.height/440;cam.x=WW/2-(c.width/sc)/2;cam.y=WH-VH+40;x.setTransform(sc,0,0,sc,0,-300*sc);
+ try{loadMap(mi);g=x;const sc=c.height/(c.width>400?440:330);cam.x=WW/2-(c.width/sc)/2;cam.y=WH-VH+40;x.setTransform(sc,0,0,sc,0,-300*sc);
   const vw0=VW;drawBg();x.save();x.translate(-cam.x,-cam.y);drawMap();x.restore();x.setTransform(1,0,0,1,0,0);
   const vg=x.createLinearGradient(0,c.height-40,0,c.height);vg.addColorStop(0,'#0000');vg.addColorStop(1,'#000c');x.fillStyle=vg;x.fillRect(0,c.height-40,c.width,40);
   x.font='700 17px "Barlow Condensed",sans-serif';x.textAlign='left';x.fillStyle='#000';x.fillText(MAPS[mi].n,11,c.height-9);x.fillStyle='#f6e7cc';x.fillText(MAPS[mi].n,10,c.height-10)}

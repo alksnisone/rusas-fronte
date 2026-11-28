@@ -239,6 +239,16 @@ kbd{font:700 13px 'Barlow Condensed',sans-serif;background:#1c1915;border:1px so
 td.eye{width:26px;text-align:center}td.eye svg{width:20px;height:20px;vertical-align:-4px;filter:grayscale(1) brightness(2.2)}
 .bar1 .dsc{background:linear-gradient(#7a8cf0,#5865d8);color:#fff;border-radius:3px;padding:0 16px;text-decoration:none;font:700 15px Arial,sans-serif;gap:8px;min-width:150px;justify-content:center;border-right:0}.bar1 .dsc:hover{filter:brightness(1.12)}.bar1 .dsc svg{width:22px;height:22px}
 #onl{background:none!important;color:#cfc6b6!important;font-weight:400!important;padding:0 8px!important}
+
+.pnm{font:700 17px Arial!important;color:#f2f2f2;padding:2px 2px 6px;display:flex;justify-content:space-between;align-items:baseline}.pnm small{font:400 12px Arial!important;color:#cfc6b6}.pnm .ct{color:#3be03b;margin-right:6px}
+.plv{position:relative;height:20px;background:#0c0c0c;border:1px solid #000;box-shadow:inset 0 1px 3px #000;margin:6px 0 4px}.plv i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#e86a3a,#a8301a)}.plv span{position:relative;display:block;text-align:center;font:700 13px/20px Arial!important;color:#fff;text-shadow:0 1px 1px #000}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:10px}.ptabs button{background:linear-gradient(#262626,#050505);color:#f2f2f2;font:400 19px Arial!important;min-height:34px}.ptabs button.on{background:linear-gradient(#a8743f,#6c4220);color:#fff}
+.wgrid{gap:2px}.wgrid button{background:linear-gradient(#c07a34,#9a5a22)!important;min-height:30px;border:1px solid #5a3412}.wgrid button.on{background:linear-gradient(#e89a48,#c0702a)!important;box-shadow:inset 0 0 0 2px #ffd08a}.wgrid button.no{opacity:1;filter:saturate(.35) brightness(.75)}
+.wgrid button span{color:#fff;font:400 15px Arial!important}.wgrid canvas{filter:brightness(.35) contrast(1.4)}
+.wdet{grid-template-columns:260px 1fr 1fr;align-items:start}.wdl canvas{width:240px;height:84px}.wacc{display:flex;align-items:center;gap:8px;margin-top:6px;color:#f2f2f2}.wacc svg{width:26px;height:26px}.wacc b{font:400 20px Arial!important;color:#d0e86a}.wacc .wnm{margin-left:auto;font:400 17px Arial!important}
+.wdet h4{font:700 16px Arial!important;color:#f2f2f2}.wdet dl{font-size:14px}.wdet dt{color:#f2f2f2}.wdet dd{color:#f2f2f2}
+.wpr{display:flex;gap:6px;align-items:center;margin-top:10px}.pbx{display:flex;align-items:center;gap:4px;background:#000;border:1px solid #333;padding:2px 8px;color:#f2f2f2}.pbx svg{width:22px;height:16px}.wpr button{min-height:28px;height:28px;background:linear-gradient(#242424,#050505);color:#fff}
+.skinbox{background:linear-gradient(#3a2414cc,#1a0e06cc)!important;border:1px solid #000}
 </style></head><body>
 <div class="wrap"><div class="screen">
 <canvas id="c" width="1280" height="720" aria-label="Spēles laukums"></canvas>
@@ -279,7 +289,7 @@ td.eye{width:26px;text-align:center}td.eye svg{width:20px;height:20px;vertical-a
   </div>
  </section>
  <section id="t-prof" class="hide"><div class="pgrid">
-  <div class="skinbox"><div class="skt">Tērps</div><canvas id="skc" width="300" height="330"></canvas>
+  <div class="skinbox"><div class="pnm" id="pnm"></div><canvas id="skc" width="300" height="330"></canvas><div class="plv"><i id="plvb"></i><span id="plvt"></span></div>
    <div class="skn"><button id="skp" aria-label="Iepriekšējais tērps">◀</button><div><b id="skname"></b><small id="skdesc"></small></div><button id="skx" aria-label="Nākamais tērps">▶</button></div>
    <button class="go" id="skbuy"></button>
    <span class="lbl">Ķiveres krāsa</span><div class="seg" id="skins"></div></div>
@@ -287,7 +297,7 @@ td.eye{width:26px;text-align:center}td.eye svg{width:20px;height:20px;vertical-a
    <div class="nmrow"><div><label class="lbl" for="nm">Segvārds</label><input id="nm" maxlength="14" autocomplete="off"></div><div><label class="lbl" for="cl">Klana birka</label><input id="cl" maxlength="4" autocomplete="off" placeholder="RF"></div></div>
    <div class="pss"><div><h3 id="skh">Prasmes</h3><div id="skl" class="skl1"></div><div class="acts"><button id="skr">Sadalīt punktus no jauna</button></div></div>
     <div><h3>Statistika</h3><dl class="ppst pst2" id="pst"></dl></div></div>
-   <h3>Ieroči</h3><div class="wgrid" id="wgrid"></div><div class="wdet" id="wdet"></div>
+   <div class="ptabs" id="ptabs"><button class="on" data-pt="w">Ieroči</button><button data-pt="m">Medaļas</button><button data-pt="k">Kosmētika</button><button data-pt="s">Statistika</button></div><div class="wgrid" id="wgrid"></div><div class="wdet" id="wdet"></div>
   </div></div>
  </section>
  <section id="t-set" class="hide"><div class="setg">
@@ -1104,7 +1114,7 @@ function renderNet(){renderRooms();renderChat();$('onl').textContent=RM?`${Math.
  $('pl').innerHTML=pl.length?pl.map(p=>{const q=p.presence||{},w=typeof q.where==='string'&&/^r\d+$/.test(q.where)?ONL[+q.where.slice(1)]:null;return`<div class="pli${p.isMe&&p.sameTab?' me':''}" data-peer="${esc(p.peer)}" tabindex="0" title="${w?esc(w[0]):'Vestibilā'}${p.guest?' · viesis':''} · ${rankInfo(q.xp).i}. līmenis"><span>${typeof q.c==='string'&&q.c?`<b class="ct">[${esc(q.c.slice(0,4))}]</b>`:''}${esc(String(q.n||'Karavīrs').slice(0,14))}</span>${lvTag(q.xp)}</div>`}).join(''):'<div><small>Neviens nav tiešsaistē. Padalies ar spēles saiti, lai draugi var pievienoties.</small></div>';renderHof()}
 const hhmm=t=>{const d=new Date(t||Date.now());return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};let chOnlyPM=false;
 function renderChat(){const l=$('log');const L=chatLog.slice(-80).filter(c=>!chOnlyPM||c.pm);l.innerHTML=L.length?L.map(c=>c.sys?`<div class="sys"><span class="mod">[SISTĒMA]</span> ${esc(c.t)}</div>`:`<div class="${c.pm?'pm':''}"><b>${esc(c.n)}</b>${c.me&&!c.pm?' <small>(tu)</small>':''} <span class="cm">[${rankInfo(c.xp).i}] [${hhmm(c.ts)}]</span> ${esc(c.t)}</div>`).join(''):`<div class="cm">${chOnlyPM?'Privātu ziņu vēl nav. Uzspied uz spēlētāja, lai rakstītu viņam.':''}</div>`;l.scrollTop=l.scrollHeight}
-function renderProf(){const s=SV.st;$('nm').value=SV.name;$('cl').value=SV.clan||'';renderBody();renderWeps();renderChal();
+function renderProf(){const s=SV.st;{const r=rankInfo(SV.xp);$('pnm').innerHTML=`<span>${SV.clan?`<b class="ct">[${esc(SV.clan)}]</b>`:''}${esc(SV.name)}</span><small>${r.i}. līmenis · ${r.n}</small>`;$('plvb').style.width=Math.round(r.p*100)+'%';$('plvt').textContent=r.nx?`${SV.xp|0} / ${r.nx[0]}`:`${SV.xp|0}`}$('nm').value=SV.name;$('cl').value=SV.clan||'';renderBody();renderWeps();renderChal();
  $('pst').innerHTML=[[s.g,'Kaujas'],[s.w,'Uzvaras'],[s.k,'Nogalināti'],[s.d,'Krita'],[(s.k/Math.max(1,s.d)).toFixed(2),'N/K attiecība'],[s.best,'Labākā sērija'],[s.caps,'Sagrābti karogi'],[s.wave,'Augstākais vilnis']].map(([v,l])=>`<dt>${l}:</dt><dd>${esc(v)}</dd>`).join('');
  const fr=ptsFree();$('skh').textContent=`Prasmes · ${fr} brīvi punkti`;
  $('skl').innerHTML=SKL.map(([k,n,d])=>`<div class="skr" title="${d}"><span class="ski">${ICO[k]()}</span><span class="skn2">${n}</span><button data-k="${k}" aria-label="Pievienot punktu: ${n}" ${fr<=0||sk(k)>=10?'disabled':''}>+</button><div class="pips">${Array.from({length:10},(_,i)=>`<i class="${i<sk(k)?'f':''}"></i>`).join('')}</div><b class="skv">+${sk(k)}</b></div>`).join('')+`<div class="skpt"><span>Prasmes punkti:</span><b>${fr}</b></div>`+(ptsTotal()===0?'<p class="m" style="margin-top:4px;font-size:13px">Par katru jaunu līmeni saņem 1 prasmes punktu un 5 banknotes.</p>':'');
@@ -1161,8 +1171,11 @@ let wSel=2;
 function gunIcon(c,i,sk){const x=c.getContext('2d'),sg=g,q=WEP[i],sc=c.width/(q.len+24);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);try{g=x;x.translate(13*sc,c.height/2+sc);x.scale(sc,sc);x.filter='brightness(1.35)';gun(q,sk==null?SV.wsk[i]:sk)}finally{x.filter='none';g=sg;x.setTransform(1,0,0,1,0,0)}}
 function renderWeps(){const w=$('wgrid');if(!w)return;w.innerHTML=WEP.map((q,i)=>`<button data-w="${i}" class="${i===wSel?'on':''} ${owns('w'+i)?'':'no'}" title="${q.n}"><canvas width="120" height="40"></canvas><span>${SV.wk[i]|0}</span></button>`).join('');
  w.querySelectorAll('canvas').forEach((c,i)=>gunIcon(c,i));const q=WEP[wSel],it=SHOP.find(s=>s.wi===wSel);
- $('wdet').innerHTML=`<canvas width="400" height="140" id="wbig"></canvas><div><h4>${q.n} ${owns('w'+wSel)?'· tev ir':''}</h4><dl><dt>Bojājums</dt><dd>${q.ex?'sprādziens':q.dmg+(q.pel>1?' × '+q.pel:'')}</dd><dt>Aptvere</dt><dd>${q.mag}</dd><dt>Pārlādēšana</dt><dd>${q.rel} s</dd><dt>Šāvienu intervāls</dt><dd>${q.rate} s</dd></dl></div>
-  <div><h4>Prasības</h4><dl><dt>Līmenis</dt><dd>${it?it.r:0}</dd><dt>Cena</dt><dd>${it?price(it):'bez maksas'}</dd><dt>Nogalināti ar to</dt><dd>${SV.wk[wSel]|0}</dd></dl></div>`;gunIcon($('wbig'),wSel)}
+ const acc=Math.round(100-q.spr*400),mn=q.ex?'—':Math.round(q.dmg*q.pel*.9),mx=q.ex?'—':Math.round(q.dmg*q.pel*1.1),ow=owns('w'+wSel);
+ $('wdet').innerHTML=`<div class="wdl"><canvas width="400" height="140" id="wbig"></canvas><div class="wacc">${ICO.acc()}<b>${Math.max(5,acc)}</b><span class="wnm">${q.n}</span></div></div>
+  <div><h4>Raksturojums</h4><dl><dt>Min. bojājums:</dt><dd>${mn}</dd><dt>Maks. bojājums:</dt><dd>${mx}</dd><dt>Aptvere:</dt><dd>${q.mag}</dd><dt>Pārlādēšana:</dt><dd>${q.rel} s</dd><dt>Šāvienu intervāls:</dt><dd>${q.rate} s</dd></dl></div>
+  <div><h4>Prasības</h4><dl><dt>Līmenis:</dt><dd>${it?it.r:0}</dd><dt>Nogalināti ar to:</dt><dd>${SV.wk[wSel]|0}</dd><dt>Statuss:</dt><dd style="color:${ow?'#9be05a':'#e0a060'}">${ow?'tev ir':'nav nopirkts'}</dd></dl>
+  <div class="wpr"><span class="pbx">${ICO.coin()}<b>${it&&it.cur!=='n'?it.p:0}</b></span><span class="pbx">${ICO.note()}<b>${it&&it.cur==='n'?it.p:0}</b></span><button id="wgo">${ow?'Skini':'Uz veikalu'}</button></div></div>`;gunIcon($('wbig'),wSel)}
 let shc=0;
 function renderWsk(){$('shc').innerHTML=SHC.map((c,i)=>`<button data-c="${i}" class="${i===shc?'on':''}">${c}</button>`).join('');const sh=$('shop');sh.className='wsk';
  const own=(w,k)=>k===0||!!SV.own['k'+w+'_'+k];
@@ -1292,7 +1305,8 @@ $('ci').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});$('cs').o
  const tick=()=>{const d=new Date();$('clock').textContent=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()} ${hhmm()}`};tick();setInterval(tick,15000);
  const find=()=>{const v=$('cfind').value.trim().toLowerCase();if(!v)return;const p=lobbyPeers.find(q=>!(q.isMe&&q.sameTab)&&q.presence&&String(q.presence.n||'').toLowerCase()===v)||lobbyPeers.find(q=>!(q.isMe&&q.sameTab)&&q.presence&&String(q.presence.n||'').toLowerCase().includes(v));
   if(p){openPP(p.peer);$('cfind').value=''}else sysChat(RM?`Spēlētājs „${$('cfind').value.trim().slice(0,14)}” šobrīd nav tiešsaistē.`:'Meklēšana strādā tiešsaistē.')};
- document.querySelector('.bar1').addEventListener('click',e=>{if(e.target.closest('[data-goshop]'))document.querySelector('[data-t=shop]').click()});$('usrout').onclick=()=>$('lgout').onclick();{const dz=async()=>{try{const r=await fetch('https://discord.com/api/v9/invites/6Jqc9YeAdb?with_counts=true');if(!r.ok)return;const d=await r.json();const n=d&&typeof d.approximate_presence_count==='number'?d.approximate_presence_count:null;if(n!==null){$('dscn').textContent=n+' ONLINE';$('dsc').title=`Discord: ${n} tiešsaistē`+(typeof d.approximate_member_count==='number'?`, ${d.approximate_member_count} biedri`:'')}}catch(e){}};dz();setInterval(dz,300000)}$('cfb').onclick=find;$('cfind').addEventListener('keydown',e=>{if(e.key==='Enter')find()});
+ document.querySelector('.bar1').addEventListener('click',e=>{if(e.target.closest('[data-goshop]'))document.querySelector('[data-t=shop]').click()});$('usrout').onclick=()=>$('lgout').onclick();{const dz=async()=>{try{const r=await fetch('https://discord.com/api/v9/invites/6Jqc9YeAdb?with_counts=true');if(!r.ok)return;const d=await r.json();const n=d&&typeof d.approximate_presence_count==='number'?d.approximate_presence_count:null;if(n!==null){$('dscn').textContent=n+' ONLINE';$('dsc').title=`Discord: ${n} tiešsaistē`+(typeof d.approximate_member_count==='number'?`, ${d.approximate_member_count} biedri`:'')}}catch(e){}};dz();setInterval(dz,300000)}$('ptabs').addEventListener('click',e=>{const b=e.target.closest('button[data-pt]');if(!b)return;const t=b.dataset.pt;if(t==='m'){openChal();return}if(t==='k'){document.querySelector('[data-t=shop]').click();const sb=[...$('shc').children].find(x=>/skini/i.test(x.textContent));sb&&sb.click();return}if(t==='s'){document.querySelector('.pss').scrollIntoView({behavior:'smooth'});return}});
+ $('wdet').addEventListener('click',e=>{if(e.target.id==='wgo'){document.querySelector('[data-t=shop]').click();if(owns('w'+wSel)){const sb=[...$('shc').children].find(x=>/skini/i.test(x.textContent));sb&&sb.click()}}});$('cfb').onclick=find;$('cfind').addEventListener('keydown',e=>{if(e.key==='Enter')find()});
  $('rflt').onchange=()=>renderRooms();$('rref').onclick=()=>{renderNet();sysChat('Istabu saraksts atjaunots.')};$('rall').onclick=()=>{$('rflt').value='-1';renderRooms()}}
 $('skins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SV.skin=+b.dataset.s;save();renderProf()});
 $('skl').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||ptsFree()<=0||sk(b.dataset.k)>=10)return;SV.sk[b.dataset.k]++;save();renderProf()});

@@ -111,7 +111,7 @@ tr.sel .tag{color:#fff}
 .rpl{margin-top:4px;font:700 15px 'Barlow Condensed',sans-serif}.rpl div{display:flex;justify-content:space-between;padding:3px 8px;background:linear-gradient(#5a3a1a,#3a240f);border-bottom:1px solid #000;color:#e8c9a0}.rpl small{color:var(--mute);font:500 13px Barlow,sans-serif;display:block;padding:4px 2px}
 .plh{font:700 14px 'Barlow Condensed',sans-serif;color:#8d8475;text-transform:uppercase;letter-spacing:.5px;padding:2px 6px}
 .plist{max-height:none;height:calc(100% - 22px);min-height:200px}.plist div{align-items:center;padding:3px 6px;font-size:17px}.plist small{font:500 12px Barlow,sans-serif;color:var(--mute)}
-.ct{color:#5fd04a;margin-right:6px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5fd04a;box-shadow:0 0 6px #5fd04a;margin-right:6px;vertical-align:2px}
+.ct{color:#5fd04a;margin-right:6px}.admt{display:inline-block;background:#c0392b;color:#fff;font:700 11px Arial,Helvetica,sans-serif;line-height:14px;padding:0 4px;border-radius:3px;margin-left:5px;vertical-align:2px;letter-spacing:.5px;box-shadow:0 0 0 1px #000a}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5fd04a;box-shadow:0 0 6px #5fd04a;margin-right:6px;vertical-align:2px}
 .lv{font:700 15px 'Barlow Condensed',sans-serif;color:#d7d0c0;white-space:nowrap}.lv i{font-style:normal;margin-right:3px;text-shadow:0 0 1px #000,0 1px 2px #000}
 .lvr i{font-style:normal;text-shadow:0 1px 2px #000}
 .pgrid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px}@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}}
@@ -569,7 +569,7 @@ function sbRoom(name,fast){const ch=SB.channel('rf-'+name,{config:{presence:{key
   leave(){closed=true;clearTimeout(timer);return SB.removeChannel(ch)}};
  return R}
 let SBTOK='';const sbTok=()=>localStorage.getItem('rfsbtok')||sessionStorage.getItem('rfsbtok')||'';
-const sbErr=e=>{const m=String(e&&e.message||'');return /RF_TAKEN/.test(m)?'Šis segvārds jau ir aizņemts.':/RF_BAD/.test(m)?'Nepareizs segvārds vai parole.':/RF_NICK/.test(m)?'Segvārdam jābūt 3–14 burtiem vai cipariem.':/RF_PW/.test(m)?'Parolei jābūt 6–72 zīmēm.':/RF_SESSION/.test(m)?'Sesija beigusies. Ieej vēlreiz.':/rf_|function|schema|does not exist|404/i.test(m)?'Datubāze vēl nav uzstādīta: palaid jauno setup.sql.':'Neizdevās savienoties ar datubāzi. Mēģini vēlreiz.'};
+const sbErr=e=>{const m=String(e&&e.message||'');if(/RF_BANNED/.test(m)){const q=m.slice(m.indexOf('RF_BANNED')).split('|'),u=q[1]||'',r=q.slice(2).join('|');return`Konts bloķēts ${u?'līdz '+u:'uz visiem laikiem'}.${r?' Iemesls: '+r:''}`}return /RF_TAKEN/.test(m)?'Šis segvārds jau ir aizņemts.':/RF_BAD/.test(m)?'Nepareizs segvārds vai parole.':/RF_NICK/.test(m)?'Segvārdam jābūt 3–14 burtiem vai cipariem.':/RF_PW/.test(m)?'Parolei jābūt 6–72 zīmēm.':/RF_SESSION/.test(m)?'Sesija beigusies. Ieej vēlreiz.':/rf_|function|schema|does not exist|404/i.test(m)?'Datubāze vēl nav uzstādīta: palaid jauno setup.sql.':'Neizdevās savienoties ar datubāzi. Mēģini vēlreiz.'};
 async function sbRpc(f,a){const r=await SB.rpc(f,a);if(r.error)throw r.error;return r.data}
 async function sbLB(){if(!SB)return;try{const r=await SB.from('rf_leaderboard').select('id,nick,clan,xp');if(r.error)throw r.error;LBDB=(r.data||[]).map(o=>({id:o.id,n:o.nick,c:o.clan,xp:o.xp}));renderHof()}
  catch(e){const st=$('lgdb');if(!UID){st.textContent='Datubāze vēl nav uzstādīta: palaid setup.sql Supabase SQL Editor.';st.className='lgdb off'}}}
@@ -578,10 +578,22 @@ let CFGN=0;function applyCfg(c){if(!c||typeof c!=='object')return;const w=c.w&&t
  for(const it of SHOP){if(it.wi==null||!w[it.wi])continue;const q=w[it.wi],p=Math.floor(num(q.p,it.p)),r=Math.floor(num(q.r,it.r));if(p>=0&&p<=1e7)it.p=p;if(r>=0&&r<=100)it.r=r;if(q.cur==='n'||q.cur==='c')it.cur=q.cur==='n'?'n':undefined}
  NEWS.splice(0,CFGN);CFGN=0;if(Array.isArray(c.news)){const L=c.news.slice(0,30).filter(n=>n&&typeof n==='object').map(n=>[String(n.d||'').slice(0,20),String(n.t||'').slice(0,80),(Array.isArray(n.l)?n.l:[]).slice(0,20).map(v=>String(v).slice(0,300))]);NEWS.unshift(...L);CFGN=L.length}
  try{nwI=Math.min(nwI,NEWS.length-1);renderShop();renderNews()}catch(e){}}
-async function sbCfg(){try{applyCfg(await sbRpc('rf_config_get',{}))}catch(e){}}
+async function sbCfg(){try{applyCfg(await sbRpc('rf_config_get',{}))}catch(e){}sbAdm()}
+// admini (ADMIN birka), izmešana, bloķēšana un admina dāvanas
+let ADMS=new Set(),stBusy=false;const isAdm=(n,gu)=>!gu&&ADMS.size>0&&ADMS.has(String(n||'').toLowerCase()),meAdm=()=>ACC==='db'&&isAdm(SV.name),admT=a=>a?'<b class="admt">ADMIN</b>':'';
+async function sbAdm(){try{const L=await sbRpc('rf_admin_list',{});if(!Array.isArray(L))return;const n=new Set(L.map(x=>String(x).toLowerCase()));if([...n].join()===[...ADMS].join())return;ADMS=n;try{if(!$('menu').classList.contains('hide'))$('accn').innerHTML=esc('● '+SV.name+' ☁')+admT(meAdm());renderNet()}catch(e){}}catch(e){}}
+async function sbStatus(){if(!SB||ACC!=='db'||!SBTOK||stBusy)return;stBusy=true;const tok=SBTOK;try{const r=await sbRpc('rf_status',{p_token:tok});if(!r||tok!==SBTOK)return;if(r.out){kickOut(r);return}if(Array.isArray(r.grants)&&r.grants.length)applyGrants(r.grants)}catch(e){}finally{stBusy=false}}
+function kickOut(r){const why=r.out==='ban'?`Admins tavu kontu bloķēja ${r.until?'līdz '+r.until:'uz visiem laikiem'}.`:r.out==='kick'?'Admins tevi izmeta no spēles.':'Sesija beigusies. Ieej vēlreiz.',rs=r.reason?' Iemesls: '+String(r.reason).slice(0,200):'';
+ SBTOK='';try{if(state==='play'||net)toLobby()}catch(e){}$('lgout').onclick();lgMsg(why+rs);try{if(typeof sysChat==='function')sysChat(why+rs)}catch(e){}}
+function applyGrants(G){const t=[];let c=0,n=0,x=0,lv=null;
+ for(const q of G){if(!q||typeof q!=='object')continue;const qc=num(q.c,0)|0,qn=num(q.n,0)|0,qx=num(q.xp,0)|0;c+=qc;n+=qn;
+  if(q.lvl!=null&&isFinite(q.lvl)){lv=Math.max(0,Math.min(LVMAX,q.lvl|0));SV.xp=xpFor(lv)}if(qx){x+=qx;SV.xp=Math.max(0,(SV.xp|0)+qx)}}
+ SV.coins=Math.max(0,(SV.coins|0)+c);SV.notes=Math.max(0,(SV.notes|0)+n);if(ptsFree()<0)SV.sk={};
+ if(c)t.push((c>0?'+':'')+c+' monētas');if(n)t.push((n>0?'+':'')+n+' banknotes');if(x)t.push((x>0?'+':'')+x+' XP');if(lv!=null)t.push(lv+'. līmenis');if(!t.length)return;
+ save();try{if(state==='play')say('Admins tev iedeva',t.join(', '));sysChat('Admins tev iedeva: '+t.join(', ')+'.');renderAll();lobbyPres()}catch(e){}}
 async function sbInit(){const st=$('lgdb');st.textContent='Datubāze: savienota. Konts strādās jebkurā datorā.';st.className='lgdb on';
  $('lgnote').textContent='Konts glabājas datubāzē: vajag tikai segvārdu un paroli, e-pastu neprasām. Paroles netiek glabātas, tikai to šifrēts nospiedums. Spēlē nav īstas naudas.';
- sbLB();setInterval(sbLB,30000);sbCfg();setInterval(sbCfg,120000);const t=sbTok();if(!t)return;
+ sbLB();setInterval(sbLB,30000);sbCfg();setInterval(sbCfg,120000);setInterval(sbStatus,15000);const t=sbTok();if(!t)return;
  try{const a=await sbRpc('rf_session',{p_token:t});if(!a||!a.id){localStorage.removeItem('rfsbtok');sessionStorage.removeItem('rfsbtok');return}
   SBTOK=t;UID=a.id;DBACC={n:a.nick};$('lgn').value=a.nick;lgTab(0);if($('menu').classList.contains('hide'))await dbEnter()}catch(e){}}
 async function sbSubmit(){const n=$('lgn').value.trim(),pw=$('lgp').value;
@@ -607,7 +619,7 @@ async function dbFlush(){if(!(DB||SB)||!UID||ACC!=='db'||dbBusy)return;dbBusy=tr
  if(DBACC&&typeof DBACC.n==='string'){$('lgn').value=DBACC.n;lgTab(0);if(localStorage.getItem('rfremdb')===UID&&$('menu').classList.contains('hide'))await dbEnter()}else if(!$('login').classList.contains('hide'))lgTab(1);
  DB.collection('players').orderBy('xp','desc').limit(100).onSnapshot(q=>{LBDB=q.docs.map(d=>({id:d.id,...d.data()}));renderHof()},()=>{})})();
 async function dbEnter(){let o=null;dbLast='';dbPubLast='';try{if(SB){const d=await sbRpc('rf_load',{p_token:SBTOK});if(d&&typeof d==='object'&&Object.keys(d).length)o=d}else{const d=await dbSaveRef().get();if(d.exists){o=JSON.parse(String(d.data().sv||'null'));dbLast=String(d.data().sv||'')}}}catch(e){}
- ACC='db';applySave(o);if(DBACC&&DBACC.n)SV.name=DBACC.n;try{localStorage.setItem('rf3:db',JSON.stringify(SV))}catch(e){}enterGame();dbQueue()}
+ ACC='db';applySave(o);if(DBACC&&DBACC.n)SV.name=DBACC.n;try{localStorage.setItem('rf3:db',JSON.stringify(SV))}catch(e){}enterGame();dbQueue();if(SB)setTimeout(sbStatus,1500)}
 function useAcc(n){ACC=n?n.toLowerCase():null;let o=null;try{o=JSON.parse(localStorage.getItem(ACC?'rf3:'+ACC:'rf3')||'null')}catch(e){}applySave(o);if(n)SV.name=accs()[ACC]?accs()[ACC].n:n;save()}
 function addXP(n,noCh){const b=rankInfo(SV.xp).i;SV.xp+=n;if(!noCh)CH('xp',n);const a=rankInfo(SV.xp).i;if(a>b){const nt=(a-b)*5;SV.notes=(SV.notes|0)+nt;if(typeof say==='function'&&state==='play')say(`Līmenis ${a}`,`+${nt} banknotes`)}}
 // uzdevumi
@@ -670,7 +682,7 @@ function lobbyPres(){if(!RM)return;RM.presence({n:SV.name,c:SV.clan,bd:SV.body,h
 (async()=>{await 0;try{RM=window.claude&&window.claude.use?await window.claude.use('room'):null}catch(e){RM=null}
  if(!RM){await SBP;if(SB)try{RM=sbRoom('lobby',false)}catch(e){RM=null}}
  if(!RM){$('onl').textContent='Tiešsaiste nav pieejama';sysChat('Tiešsaistes istabas strādā claude.ai vai tīmekļa versijā ar datubāzi. Viens spēlētājs strādā vienmēr.');renderRooms();return}
- RM.onPeers(ch=>{lobbyPeers=ch.peers;for(const p of ch.peers)if(p.isMe&&p.sameTab)myLobbyPeer=p.peer;for(const p of ch.peers){const c=p.presence&&p.presence.chat;if(c&&typeof c.t==='string'&&num(c.ts,0)&&!seenChat.has(p.peer+':'+c.ts)){seenChat.add(p.peer+':'+c.ts);const mine=p.isMe&&p.sameTab;if(c.to&&!mine&&c.to!==myLobbyPeer)continue;const tn=c.to?(lobbyPeers.find(q=>q.peer===c.to)||{}).presence:null;chatLog.push({ts:num(c.ts,Date.now()),xp:num(p.presence.xp,0),n:String(p.presence.n||'Karavīrs').slice(0,14)+(c.to?(mine?' → '+String(tn&&tn.n||'?').slice(0,14):' → tev'):''),t:c.t.slice(0,140),me:mine,pm:!!c.to})}}
+ RM.onPeers(ch=>{lobbyPeers=ch.peers;for(const p of ch.peers)if(p.isMe&&p.sameTab)myLobbyPeer=p.peer;for(const p of ch.peers){const c=p.presence&&p.presence.chat;if(c&&typeof c.t==='string'&&num(c.ts,0)&&!seenChat.has(p.peer+':'+c.ts)){seenChat.add(p.peer+':'+c.ts);const mine=p.isMe&&p.sameTab;if(c.to&&!mine&&c.to!==myLobbyPeer)continue;const tn=c.to?(lobbyPeers.find(q=>q.peer===c.to)||{}).presence:null;chatLog.push({ts:num(c.ts,Date.now()),xp:num(p.presence.xp,0),ad:mine?meAdm():isAdm(p.presence.n,p.guest),n:String(p.presence.n||'Karavīrs').slice(0,14)+(c.to?(mine?' → '+String(tn&&tn.n||'?').slice(0,14):' → tev'):''),t:c.t.slice(0,140),me:mine,pm:!!c.to})}}
   chatLog=chatLog.slice(-80);renderNet()},e=>{$('onl').textContent='Tiešsaiste nav pieejama'});
  RM.onConnection(c=>{$('onl').textContent=c?`${Math.max(1,lobbyPeers.filter(p=>p.kind==='viewer').length)} TIEŠSAISTĒ`:'Savienojas…'},()=>{});lobbyPres();sysChat('Esi vestibilā. Izvēlies istabu un spied „Pievienoties”.')})();
 function sysChat(t){chatLog.push({n:'',t,sys:1,ts:Date.now()});renderChat()}
@@ -691,7 +703,7 @@ function netSync(dt){if(!NR)return;const peers=NR.peers();
  for(const p of peers){if(p.isMe&&p.sameTab){myPeer=p.peer;continue}if(p.kind!=='viewer')continue;const q=p.presence||{};if(typeof q.x!=='number')continue;
   let s=RS.get(p.peer),fresh=false;
   if(!s){s=mk(0,'',false);s.isR=true;s.peer=p.peer;s.alive=false;RS.set(p.peer,s);S.push(s);fresh=true;s.x=num(q.x,0);s.y=num(q.y,0)}
-  s.name=String(q.n||'Karavīrs').slice(0,14);s.xp=num(q.xp,0);s.bd=BODIES[q.bd]?q.bd|0:0;s.ws=WSK[q.ws]?q.ws|0:0;s.team=mode===1?num(q.tm,7)|0:(q.tm===1?1:0);s.tx=Math.max(0,Math.min(WW,num(q.x,s.x)));s.ty=Math.max(-400,Math.min(WH,num(q.y,s.y)));
+  s.name=String(q.n||'Karavīrs').slice(0,14);s.gu=!!p.guest;s.xp=num(q.xp,0);s.bd=BODIES[q.bd]?q.bd|0:0;s.ws=WSK[q.ws]?q.ws|0:0;s.team=mode===1?num(q.tm,7)|0:(q.tm===1?1:0);s.tx=Math.max(0,Math.min(WW,num(q.x,s.x)));s.ty=Math.max(-400,Math.min(WH,num(q.y,s.y)));
   s.vx=num(q.vx,0);s.vy=num(q.vy,0);s.aim=num(q.a,0);s.wep=Math.max(0,Math.min(WEP.length-1,num(q.w,0)|0));s.mhp=Math.max(1,num(q.mh,100));s.hp=num(q.hp,s.mhp);s.crd=!!q.cr;s.prn=!!q.pr;s.h=s.prn?18:s.crd?30:46;s.k=num(q.k,0)|0;s.d=num(q.d,0)|0;
   const al=!!q.al;if(al&&!s.alive){s.x=s.tx;s.y=s.ty}s.alive=al;s.face=Math.cos(s.aim)<0?-1:1;
   if(num(q.rd,0)>rd){rd=num(q.rd,0)|0;resetRound()}
@@ -1241,6 +1253,7 @@ function solTag(s,tc,ty){
   {const sx=cx+tw/2+8,sy=ny-4,c=lvc(lv);g.save();g.translate(sx,sy);g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?2.6:6;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fillStyle=c;g.fill();g.strokeStyle='#000';g.lineWidth=1;g.stroke();g.restore()}
   const bw=Math.max(34,tw*.9),bx=s.x+13-bw/2,hp=Math.max(0,s.hp)/s.mhp;g.fillStyle='#000b';g.fillRect(bx-1,ny+3,bw+2,5);g.fillStyle=hp>.5?'#3fd03a':hp>.25?'#e0c03a':'#e03a2a';g.fillRect(bx,ny+4,bw*hp,3);
   if(s.isR){g.fillStyle='#8fd16a';g.beginPath();g.arc(cx-tw/2-7,ny-4,3,0,7);g.fill()}
+  if(typeof isAdm==='function'&&(s.isP?meAdm():s.isR&&isAdm(s.name,s.gu))){g.font='700 9px Arial,Helvetica,sans-serif';g.textAlign='left';const ax=cx+tw/2+17,aw=g.measureText('ADMIN').width+6;g.fillStyle='#000';g.fillRect(ax-1,ny-11,aw+2,12);g.fillStyle='#c0392b';g.fillRect(ax,ny-10,aw,10);g.fillStyle='#fff';g.fillText('ADMIN',ax+3,ny-2);g.textAlign='center'}
   if(s.isP){const by=ny-26+Math.sin(now*5)*2;g.fillStyle='#000';g.beginPath();g.moveTo(s.x+4,by-1);g.lineTo(s.x+22,by-1);g.lineTo(s.x+13,by+9);g.fill();g.fillStyle='#f0c020';g.beginPath();g.moveTo(s.x+6,by);g.lineTo(s.x+20,by);g.lineTo(s.x+13,by+7);g.fill()}}}
 function txt(t,x,y,sz,c,al){g.font=`700 ${Math.round(sz*.84)}px Arial,Helvetica,sans-serif`;g.textAlign=al||'left';g.fillStyle='#0009';g.fillText(t,x+1,y+2);g.fillStyle=c;g.fillText(t,x,y)}
 const clock=v=>{const m=Math.max(0,Math.ceil(v));return`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
@@ -1310,7 +1323,7 @@ function drawHud(){const HH=SV.opt.hh===1&&state==='play';if(HH)g.globalAlpha=0;
  if(hitm>0){g.beginPath();g.moveTo(c.x-8,c.y-8);g.lineTo(c.x+8,c.y+8);g.moveTo(c.x+8,c.y-8);g.lineTo(c.x-8,c.y+8);g.stroke()}
  if(tab)drawBoard()}
 function drawBoard(){g.fillStyle='#0b1110e8';rr(VW/2-420,90,840,520,12);g.fill();
- const row=(s,x,y)=>{if(s.isP){g.fillStyle='#ffffff14';g.fillRect(x-8,y-22,390,30)}txt(s.name+(s.isR?' ●':''),x,y,20,s.alive?col(s).c:'#7d8985');txt(String(s.k),x+300,y,20,'#ece6d8','right');txt(String(s.d),x+370,y,20,'#ece6d8','right')};
+ const row=(s,x,y)=>{if(s.isP){g.fillStyle='#ffffff14';g.fillRect(x-8,y-22,390,30)}txt(s.name+(s.isR?' ●':'')+((typeof isAdm==='function')&&(s.isP?meAdm():s.isR&&isAdm(s.name,s.gu))?' [ADMIN]':''),x,y,20,s.alive?col(s).c:'#7d8985');txt(String(s.k),x+300,y,20,'#ece6d8','right');txt(String(s.d),x+370,y,20,'#ece6d8','right')};
  const head=(t,x,c)=>{txt(t,x,130,26,c);txt('Nog.',x+300,130,16,'#9fada8','right');txt('Krita',x+370,130,16,'#9fada8','right')};
  if(mode===1){const l=[...S].sort((a,b)=>b.k-a.k||a.d-b.d);head('Visi pret visiem',VW/2-400,'#ece6d8');l.slice(0,16).forEach((s,i)=>row(s,i<8?VW/2-400:VW/2+20,170+(i%8)*34))}
  else for(const t of[0,1]){const x=VW/2-400+t*420,l=S.filter(s=>s.team===t).sort((a,b)=>b.k-a.k||a.d-b.d).slice(0,12);head(mode===3&&t?'Iebrucēji':`${T[t].n} · ${score[t]}`,x,T[t].c);l.forEach((s,i)=>row(s,x,170+i*34))}
@@ -1348,7 +1361,7 @@ function renderRooms(){const on=flt==='on';$('difw').classList.toggle('hide',on)
   :ROOMS.map((r,i)=>rf>=0&&r[2]!==rf?'':`<tr data-i="${i}" tabindex="0" class="${i===room?'sel':''}"><td>${esc(r[0])}</td><td>${MAPS[r[1]].n}</td><td><span class="tag">${MODES[r[2]].s}</span> ${MODES[r[2]].n}</td><td class="num">${r[2]===1?r[3]+' boti':r[2]===3?r[3]+' + viļņi':r[3]+' pret '+r[3]}</td><td class="num lvr">${ICO.star(lvc(0))}0–${ICO.star(lvc(70))}70</td><td class="eye" title="Priekšskatījums">${ICO.acc()}</td></tr>`).join('');
  const sel=on?ONL[room]:ROOMS[room];if(sel)preview($('pv'),sel[1]);
  const rp=on?lobbyPeers.filter(p=>p.kind==='viewer'&&p.presence&&p.presence.where==='r'+room):[];
- $('rpl').innerHTML=on?(rp.length?rp.map(p=>{const q=p.presence;return`<div><span>${typeof q.c==='string'&&q.c?`<b class="ct">[${esc(q.c.slice(0,4))}]</b>`:''}${esc(String(q.n||'Karavīrs').slice(0,14))}</span>${lvTag(q.xp)}</div>`}).join(''):'<small>Istaba ir tukša. Pievienojies pirmais.</small>'):`<small>${sel?(sel[2]===1?sel[3]+' boti':sel[2]===3?'Tava komanda pret viļņiem':sel[3]+' pret '+sel[3]+' ar botiem'):''}</small>`}
+ $('rpl').innerHTML=on?(rp.length?rp.map(p=>{const q=p.presence;return`<div><span>${typeof q.c==='string'&&q.c?`<b class="ct">[${esc(q.c.slice(0,4))}]</b>`:''}${esc(String(q.n||'Karavīrs').slice(0,14))}${typeof admT==='function'?admT(p.isMe&&p.sameTab?meAdm():isAdm(q.n,p.guest)):''}</span>${lvTag(q.xp)}</div>`}).join(''):'<small>Istaba ir tukša. Pievienojies pirmais.</small>'):`<small>${sel?(sel[2]===1?sel[3]+' boti':sel[2]===3?'Tava komanda pret viļņiem':sel[3]+' pret '+sel[3]+' ar botiem'):''}</small>`}
 function preview(c,mi){const x=c.getContext('2d'),sv={MAP,R,PK,SOL,FAR,MID,cx:cam.x,cy:cam.y,g};
  try{loadMap(mi);g=x;const sc=c.height/(c.width>400?440:330);cam.x=WW/2-(c.width/sc)/2;cam.y=WH-VH+40;x.setTransform(sc,0,0,sc,0,-300*sc);
   const vw0=VW;drawBg();x.save();x.translate(-cam.x,-cam.y);drawMap();x.restore();x.setTransform(1,0,0,1,0,0);
@@ -1357,9 +1370,9 @@ function preview(c,mi){const x=c.getContext('2d'),sv={MAP,R,PK,SOL,FAR,MID,cx:ca
  finally{MAP=sv.MAP;R=sv.R;PK=sv.PK;SOL=sv.SOL;FAR=sv.FAR;MID=sv.MID;cam.x=sv.cx;cam.y=sv.cy;g=sv.g}}
 function renderNet(){renderRooms();renderChat();$('onl').textContent=RM?`${Math.max(1,lobbyPeers.filter(p=>p.kind==='viewer').length)} TIEŠSAISTĒ`:'Tiešsaiste nav pieejama';
  const pl=lobbyPeers.filter(p=>p.kind==='viewer');$('plh').textContent=`Tiešsaistē · ${pl.length}`;
- $('pl').innerHTML=pl.length?pl.map(p=>{const q=p.presence||{},w=typeof q.where==='string'&&/^r\d+$/.test(q.where)?ONL[+q.where.slice(1)]:null;return`<div class="pli${p.isMe&&p.sameTab?' me':''}" data-peer="${esc(p.peer)}" tabindex="0" title="${w?esc(w[0]):'Vestibilā'}${p.guest?' · viesis':''} · ${rankInfo(q.xp).i}. līmenis"><span>${typeof q.c==='string'&&q.c?`<b class="ct">[${esc(q.c.slice(0,4))}]</b>`:''}${esc(String(q.n||'Karavīrs').slice(0,14))}</span>${lvTag(q.xp)}</div>`}).join(''):'<div><small>Neviens nav tiešsaistē. Padalies ar spēles saiti, lai draugi var pievienoties.</small></div>';renderHof()}
+ $('pl').innerHTML=pl.length?pl.map(p=>{const q=p.presence||{},w=typeof q.where==='string'&&/^r\d+$/.test(q.where)?ONL[+q.where.slice(1)]:null;return`<div class="pli${p.isMe&&p.sameTab?' me':''}" data-peer="${esc(p.peer)}" tabindex="0" title="${w?esc(w[0]):'Vestibilā'}${p.guest?' · viesis':''} · ${rankInfo(q.xp).i}. līmenis"><span>${typeof q.c==='string'&&q.c?`<b class="ct">[${esc(q.c.slice(0,4))}]</b>`:''}${esc(String(q.n||'Karavīrs').slice(0,14))}${typeof admT==='function'?admT(p.isMe&&p.sameTab?meAdm():isAdm(q.n,p.guest)):''}</span>${lvTag(q.xp)}</div>`}).join(''):'<div><small>Neviens nav tiešsaistē. Padalies ar spēles saiti, lai draugi var pievienoties.</small></div>';renderHof()}
 const hhmm=t=>{const d=new Date(t||Date.now());return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};let chOnlyPM=false;
-function renderChat(){const l=$('log');const L=chatLog.slice(-80).filter(c=>!chOnlyPM||c.pm);l.innerHTML=L.length?L.map(c=>c.sys?`<div class="sys"><span class="mod">[SISTĒMA]</span> ${esc(c.t)}</div>`:`<div class="${c.pm?'pm':''}"><b>${esc(c.n)}</b>${c.me&&!c.pm?' <small>(tu)</small>':''} <span class="cm">[${rankInfo(c.xp).i}] [${hhmm(c.ts)}]</span> ${esc(c.t)}</div>`).join(''):`<div class="cm">${chOnlyPM?'Privātu ziņu vēl nav. Uzspied uz spēlētāja, lai rakstītu viņam.':''}</div>`;l.scrollTop=l.scrollHeight}
+function renderChat(){const l=$('log');const L=chatLog.slice(-80).filter(c=>!chOnlyPM||c.pm);l.innerHTML=L.length?L.map(c=>c.sys?`<div class="sys"><span class="mod">[SISTĒMA]</span> ${esc(c.t)}</div>`:`<div class="${c.pm?'pm':''}"><b>${esc(c.n)}</b>${typeof admT==='function'?admT(c.ad):''}${c.me&&!c.pm?' <small>(tu)</small>':''} <span class="cm">[${rankInfo(c.xp).i}] [${hhmm(c.ts)}]</span> ${esc(c.t)}</div>`).join(''):`<div class="cm">${chOnlyPM?'Privātu ziņu vēl nav. Uzspied uz spēlētāja, lai rakstītu viņam.':''}</div>`;l.scrollTop=l.scrollHeight}
 function renderProf(){const s=SV.st;{const r=rankInfo(SV.xp);$('pnm').innerHTML=`<span>${SV.clan?`<b class="ct">[${esc(SV.clan)}]</b>`:''}${esc(SV.name)}</span><small>${r.i}. līmenis · ${r.n}</small>`;$('plvb').style.width=Math.round(r.p*100)+'%';$('plvt').textContent=r.nx?`${SV.xp|0} / ${r.nx[0]}`:`${SV.xp|0}`}$('nm').value=SV.name;$('cl').value=SV.clan||'';renderBody();renderWeps();renderChal();
  $('pst').innerHTML=[[s.g,'Kaujas'],[s.w,'Uzvaras'],[s.k,'Nogalināti'],[s.d,'Krita'],[(s.k/Math.max(1,s.d)).toFixed(2),'N/K attiecība'],[s.best,'Labākā sērija'],[s.caps,'Sagrābti karogi'],[s.wave,'Augstākais vilnis']].map(([v,l])=>`<dt>${l}:</dt><dd>${esc(v)}</dd>`).join('');
  const fr=ptsFree();$('skh').textContent=`Prasmes · ${fr} brīvi punkti`;
@@ -1378,7 +1391,7 @@ function renderBody(){const c=$('skc');if(!c)return;const x=c.getContext('2d'),b
  if(o){bb.textContent=SV.body===pvB?'Izvēlēts kaujām':'Izvēlēties';bb.disabled=SV.body===pvB}else if(L<b.r){bb.textContent=`Vajag ${b.r}. līmeni`;bb.disabled=true}else{bb.textContent=`Pirkt: ${price(b)}`;bb.disabled=wal(b)<b.p}}
 $('wgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;wSel=+b.dataset.w;renderWeps()});
 function openPP(peer){const p=lobbyPeers.find(q=>q.peer===peer);if(!p)return;const q=p.presence||{},pf=q.pf&&typeof q.pf==='object'?q.pf:{},st=pf.st&&typeof pf.st==='object'?pf.st:{},sk=pf.sk&&typeof pf.sk==='object'?pf.sk:{};const ri=rankInfo(q.xp),me=p.isMe&&p.sameTab,nm=String(q.n||'Karavīrs').slice(0,14);
- $('ppn').innerHTML=`${typeof q.c==='string'&&q.c?`<b class="ct">[${esc(q.c.slice(0,4))}]</b>`:''}${esc(nm)}<small>${lvTag(q.xp)} ${esc(ri.n)} · ${num(q.xp,0)|0} XP${p.guest?' · viesis':''}</small>`;
+ $('ppn').innerHTML=`${typeof q.c==='string'&&q.c?`<b class="ct">[${esc(q.c.slice(0,4))}]</b>`:''}${esc(nm)}${typeof admT==='function'?admT(me?meAdm():isAdm(nm,p.guest)):''}<small>${lvTag(q.xp)} ${esc(ri.n)} · ${num(q.xp,0)|0} XP${p.guest?' · viesis':''}</small>`;
  $('ppcur').innerHTML=`<span>● ${num(pf.cn,0)|0} monētas</span><span>▮ ${num(pf.nt,0)|0} banknotes</span>`;
  const c=$('ppcv'),x=c.getContext('2d'),sg=g,bd=BODIES[q.bd]?q.bd|0:0;const bg=x.createRadialGradient(120,150,10,120,150,190);bg.addColorStop(0,'#4a3a26');bg.addColorStop(1,'#0c0a08');x.setTransform(1,0,0,1,0,0);x.fillStyle=bg;x.fillRect(0,0,240,280);x.fillStyle='#2b3134';x.fillRect(0,250,240,30);
  try{g=x;x.setTransform(3.6,0,0,3.6,120-13*3.6,250-46*3.6);drawSol({x:0,y:0,face:1,aim:-.1,wep:2,team:0,isP:false,bd,gnd:true,walk:0,crd:false,prot:0,fl:0,name:'',mhp:1,hp:1})}finally{g=sg;x.setTransform(1,0,0,1,0,0)}
@@ -1994,7 +2007,7 @@ function finish(){state='over';mouse.d=false;tab=false;let win,tie=false,res;con
 let lgMode=0;
 function lgMsg(t,ok){$('lgmsg').textContent=t;$('lgmsg').classList.toggle('ok',!!ok)}
 function lgTab(m){lgMode=m;$('lgt0').classList.toggle('on',!m);$('lgt1').classList.toggle('on',!!m);$('lgp2w').classList.toggle('hide',!m);$('lgok').textContent=m?'Izveidot kontu':'Ieiet spēlē';$('lgp').autocomplete=m?'new-password':'current-password';lgMsg('')}
-function enterGame(){$('login').classList.add('hide');$('menu').classList.remove('hide');$('accn').textContent=ACC?'● '+SV.name+(ACC==='db'?' ☁':''):'Viesis';$('lgout').textContent=ACC?'Iziet':'Ieiet';renderAll();lobbyPres&&lobbyPres();setTimeout(()=>{try{checkDaily()}catch(e){}},600)}
+function enterGame(){$('login').classList.add('hide');$('menu').classList.remove('hide');$('accn').innerHTML=ACC?esc('● '+SV.name+(ACC==='db'?' ☁':''))+(typeof admT==='function'?admT(meAdm()):''):'Viesis';$('lgout').textContent=ACC?'Iziet':'Ieiet';renderAll();lobbyPres&&lobbyPres();setTimeout(()=>{try{checkDaily()}catch(e){}},600)}
 async function lgSubmit(e){e.preventDefault();if(SB)return sbSubmit();if(DB&&UID)return dbSubmit();const n=$('lgn').value.trim(),pw=$('lgp').value,key=n.toLowerCase(),A=accs();
  if(!/^[\p{L}\p{N}_ .-]{3,14}$/u.test(n))return lgMsg('Segvārdam jābūt 3–14 burtiem vai cipariem.');if(pw.length<6)return lgMsg('Parolei jābūt vismaz 6 zīmēm.');
  if(!(window.crypto&&crypto.subtle))return lgMsg('Šis pārlūks neatbalsta drošu paroļu glabāšanu. Spēlē kā viesis.');

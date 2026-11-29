@@ -1725,6 +1725,86 @@ setInterval(()=>{if(chalOpen)renderChal()},1000);
 // ieroču inventārs profilā
 let wCat=null,wSel=0;
 // augstas detalizācijas ieroču zīmējumi veikalam un profilam (300x100 koordinātas, stobrs pa labi)
+// v4.31 ar roku zīmēti ieroči (katram savs siluets un detaļas). Koordinātas 300x100, stobrs pa labi.
+const HDW={};
+function hdT(x,h){const{met,poly,F,rr,M,Wd}=h;
+ const P=(pts,fill)=>{x.beginPath();x.moveTo(pts[0],pts[1]);for(let k=2;k<pts.length;k+=2)x.lineTo(pts[k],pts[k+1]);x.closePath();F(fill)},
+  B=(a,b,w,hh,r,fill)=>{rr(a,b,w,hh,r);F(fill)},
+  Mt=(y0,y1,c)=>met(y0,y1,c||M),Pl=(y0,y1)=>poly(y0,y1),
+  Wo=(y0,y1)=>{const q=x.createLinearGradient(0,y0,0,y1);q.addColorStop(0,Wd[2]);q.addColorStop(.45,Wd[1]);q.addColorStop(1,Wd[0]);return q},
+  L=(x0,y0,x1,y1,a=.4,w=1)=>{x.strokeStyle='rgba(255,255,255,'+a+')';x.lineWidth=w;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()},
+  Dk=(x0,y0,x1,y1,a=.45,w=1)=>{x.strokeStyle='rgba(0,0,0,'+a+')';x.lineWidth=w;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()},
+  D=(a,b,w,hh,r=1.5)=>{rr(a,b,w,hh,r);x.fillStyle='#050505';x.fill();L(a+1,b+hh-.4,a+w-1,b+hh-.4,.15)},
+  C=(cx,cy,r,fill)=>{x.beginPath();x.arc(cx,cy,r,0,7);F(fill)},
+  dot=(cx,cy,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()},
+  serr=(x0,y0,hh,n,st=3)=>{for(let k=0;k<n;k++){Dk(x0+k*st,y0,x0+k*st,y0+hh,.5,1.2);L(x0+k*st+1.2,y0,x0+k*st+1.2,y0+hh,.18)}},
+  stip=(pts,dens=2.4)=>{x.save();x.beginPath();x.moveTo(pts[0],pts[1]);for(let k=2;k<pts.length;k+=2)x.lineTo(pts[k],pts[k+1]);x.closePath();x.clip();let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let yy=0;yy<100;yy+=dens)for(let xx=0;xx<300;xx+=dens){if(r()<.5){x.fillStyle=r()<.5?'rgba(0,0,0,.35)':'rgba(255,255,255,.07)';x.fillRect(xx,yy,1.1,1.1)}}x.restore()},
+  checker=(pts)=>{x.save();x.beginPath();x.moveTo(pts[0],pts[1]);for(let k=2;k<pts.length;k+=2)x.lineTo(pts[k],pts[k+1]);x.closePath();x.clip();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=.7;for(let k=-100;k<300;k+=3){x.beginPath();x.moveTo(k,0);x.lineTo(k+100,100);x.moveTo(k+100,0);x.lineTo(k,100);x.stroke()}x.restore()},
+  trig=(x0,y0,w=30)=>{x.beginPath();x.moveTo(x0,y0);x.quadraticCurveTo(x0+2,y0+16,x0+w*.55,y0+16);x.quadraticCurveTo(x0+w,y0+15,x0+w,y0);x.lineWidth=3.4;x.strokeStyle=M[1];x.stroke();x.lineWidth=1;x.strokeStyle='#050505';x.stroke();x.beginPath();x.moveTo(x0+w*.42,y0);x.quadraticCurveTo(x0+w*.5,y0+7,x0+w*.36,y0+11);x.lineWidth=2.6;x.strokeStyle='#111';x.stroke()},
+  muzzle=(x0,y0,hh,w=10)=>{B(x0,y0,w,hh,1.5,Mt(y0,y0+hh));x.fillStyle='#050505';x.beginPath();x.ellipse(x0+w,y0+hh/2,1.4,hh*.28,0,0,7);x.fill()},
+  wear=(x0,y0,w,hh,n=8)=>{let sd=x0*7+y0;const r=()=>(sd=(sd*16807+3)%2147483647)/2147483647;x.strokeStyle='rgba(255,255,255,.13)';x.lineWidth=.6;for(let k=0;k<n;k++){const px=x0+r()*w,py=y0+r()*hh;x.beginPath();x.moveTo(px,py);x.lineTo(px+2+r()*6,py+(r()-.5)*1.5);x.stroke()}},
+  brush=(x0,y0,w,hh)=>{for(let q=y0+1;q<y0+hh-1;q+=1.8){x.fillStyle=((q*10)|0)%2?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)';x.fillRect(x0+1,q,w-2,.9)}};
+ return{...h,P,B,Mt,Pl,Wo,L,Dk,D,C,dot,serr,stip,checker,trig,muzzle,wear,brush}}
+// ===== PISTOLES =====
+HDW[14]=(x,h)=>{const t=hdT(x,h),M=h.M,P=h.P,F=h.F;// Vanags P9: polimēra pistole
+ t.P([88,58,140,58,138,66,134,92,130,98,96,98,90,92,92,70],t.Pl(58,98));t.stip([92,62,136,62,132,94,96,94]);t.B(92,94,42,6,2,t.Mt(94,100));
+ t.P([66,50,222,50,222,57,190,59,160,62,126,62,108,60,70,58],t.Pl(50,62));for(let k=0;k<4;k++)t.D(176+k*10,53,6,2.4,1);
+ t.P([60,30,226,30,230,34,230,49,60,49,56,46,56,33],t.Mt(30,49));t.brush(60,31,168,17);t.serr(68,33,13,7);t.D(146,33,34,6,1);t.B(148,34,30,3,1,t.Mt(34,37,['#6a5010','#a88020','#e8c050','#fff6c0']));
+ t.B(64,25,12,6,1.5,t.Mt(25,31));t.B(216,25,6,6,1,t.Mt(25,31));t.dot(219,27.5,1,'#fff');t.dot(68,27.5,.9,'#fff');t.dot(73,27.5,.9,'#fff');
+ t.muzzle(230,36,9,4);t.trig(130,58,30);t.L(62,31,226,31,.55);t.wear(70,34,150,12,10);h.screws([118,56,186,56])};
+HDW[15]=(x,h)=>{const t=hdT(x,h),M=h.M,P=h.P,F=h.F;// Bruņinieks 45: tērauda pistole ar koka paneļiem
+ t.P([96,56,140,56,136,64,132,96,96,98,88,92,90,66],t.Mt(56,98));const gp=[98,62,132,62,128,92,98,94,94,88];t.P(gp,t.Wo(62,94));t.checker(gp);h.screws([113,66,111,88]);
+ t.P([80,26,92,24,96,32,84,34],t.Mt(24,34));t.P([66,48,224,48,224,56,140,58,124,62,98,60,70,56],t.Mt(48,62));
+ t.P([62,30,222,30,228,34,228,48,62,48,58,44,58,33],t.Mt(30,48,['#3a3a3a','#5e5e5e','#8a8a8a','#e0e0e0']));t.brush(62,31,162,16);t.serr(66,33,12,8,2.6);t.D(140,33,30,5,1);
+ t.B(218,24,6,6,1,t.Mt(24,30));t.B(66,24,14,6,1.5,t.Mt(24,30));t.muzzle(228,35,9,3);t.trig(126,58,28);t.L(64,31,222,31,.6);
+ x.beginPath();x.moveTo(86,56);x.quadraticCurveTo(80,60,92,62);x.lineWidth=3;x.strokeStyle=M[2];x.stroke();t.wear(70,34,150,12,12)};
+HDW[16]=(x,h)=>{const t=hdT(x,h),M=h.M,P=h.P,F=h.F;// Rūsas Magnums: revolveris ar garu stobru
+ t.P([86,52,112,56,108,70,104,96,82,100,66,94,70,70,76,58],t.Wo(52,100));t.grain(70,58,36,38);t.checker([78,62,104,64,100,90,82,94,74,86]);
+ t.P([76,32,148,32,150,58,112,62,96,60,80,52],t.Mt(32,62));t.brush(80,33,66,26);
+ t.B(150,26,128,7,2,t.Mt(26,33));for(let k=0;k<7;k++)t.D(156+k*17,27.5,9,2.2,1);t.B(148,32,130,14,3,t.Mt(32,46));t.L(150,33,276,33,.6);t.B(152,46,58,6,3,t.Mt(46,52));t.B(268,22,6,5,1,t.Mt(22,27));
+ t.B(108,28,44,30,8,t.Mt(28,58));for(let k=0;k<3;k++)t.B(112+k*13,32,8,22,4,t.Mt(32,54,['#141414','#2a2a2a','#4a4a4a','#8a8a8a']));t.L(110,30,150,30,.5);
+ t.P([70,24,80,22,90,34,82,36],t.Mt(22,36));t.trig(102,58,24);t.muzzle(276,30,15,4);t.wear(150,34,120,10,10)};
+HDW[17]=(x,h)=>{const t=hdT(x,h),M=h.M,P=h.P,F=h.F;// Ziemeļu Mauzers: aptvere priekšā mēlītei, slotas rokturis
+ t.P([84,50,112,50,114,92,104,100,84,98,74,90,78,60],t.Wo(50,100));for(let k=0;k<9;k++)t.Dk(82,58+k*4.4,110,58+k*4.4,.4,1.2);
+ t.B(70,28,96,26,4,t.Mt(28,54));t.brush(70,29,96,24);t.D(84,32,40,5,1);t.P([60,24,70,28,70,40,62,44,56,36],t.Mt(24,44));t.C(60,34,6,t.Mt(28,40));t.dot(60,34,3,'#050505');
+ t.B(138,52,28,40,3,t.Mt(52,92));for(let k=0;k<6;k++)t.Dk(140,58+k*5.5,164,58+k*5.5,.35);t.B(136,88,32,5,2,t.Mt(88,93));
+ t.B(166,34,108,9,2,t.Mt(34,43));t.L(168,35,272,35,.55);t.B(166,30,40,5,1.5,t.Mt(30,35));t.B(264,28,5,6,1,t.Mt(28,34));t.muzzle(274,33,11,3);t.trig(110,54,26);t.wear(72,34,90,16,8)};
+// ===== MAŠĪNPISTOLES =====
+HDW[18]=(x,h)=>{const t=hdT(x,h),M=h.M,P=h.P,F=h.F;// Kabatas Zibsnis: kompakta, aptvere rokturī
+ t.P([116,54,150,54,148,98,118,98],t.Pl(54,98));t.stip([120,58,146,58,144,90,120,90]);t.B(118,92,30,8,2,t.Mt(92,100));
+ t.B(66,30,160,26,4,t.Mt(30,56));t.brush(66,31,160,24);for(let k=0;k<10;k++)t.Dk(80+k*12,32,80+k*12,44,.35,1.2);t.L(68,31,224,31,.5);
+ t.B(150,26,14,6,2,t.Mt(26,32));t.C(156,24,3,t.Mt(21,27));t.B(212,22,8,8,1,t.Mt(22,30));t.B(70,22,10,8,1,t.Mt(22,30));
+ t.B(226,36,20,14,3,t.Mt(36,50));t.muzzle(246,39,8,8);t.trig(146,56,24);t.D(176,46,30,4,1);
+ x.lineWidth=3;x.strokeStyle=M[1];x.beginPath();x.moveTo(66,40);x.lineTo(30,42);x.lineTo(28,56);x.lineTo(66,50);x.stroke();t.B(22,40,8,18,2,t.Mt(40,58));t.wear(70,34,150,18)};
+HDW[19]=(x,h)=>{const t=hdT(x,h),M=h.M,P=h.P,F=h.F;// Skorpions: slaida, salokāma stieples laide, liekta aptvere
+ x.lineWidth=2.6;x.strokeStyle=M[1];x.beginPath();x.moveTo(96,34);x.lineTo(30,30);x.quadraticCurveTo(22,32,24,40);x.lineTo(96,44);x.stroke();
+ t.P([96,52,122,52,118,94,100,96,92,88],t.Wo(52,96));t.grain(94,56,24,36);
+ x.beginPath();x.moveTo(168,52);x.quadraticCurveTo(170,80,188,96);x.lineTo(202,92);x.quadraticCurveTo(186,76,184,52);x.closePath();F(t.Mt(52,96));for(let k=0;k<4;k++)t.L(172+k*2,60+k*8,184+k*3,60+k*8,.15);
+ t.B(92,32,130,22,6,t.Mt(32,54));t.brush(92,33,130,20);t.D(130,36,36,5,1);t.B(214,36,26,12,3,t.Mt(36,48));t.muzzle(240,38,8,6);t.B(232,28,4,8,1,t.Mt(28,36));t.B(98,26,12,7,1,t.Mt(26,33));
+ t.trig(122,54,26);t.L(94,33,220,33,.5);h.screws([110,46,200,46]);t.wear(96,36,120,14)};
+HDW[20]=(x,h)=>{const t=hdT(x,h),M=h.M,P=h.P,F=h.F;// Kurzemes MP: šaura liekta aptvere, polimēra laide un apvalks
+ t.P([14,36,60,34,68,40,68,58,58,62,40,64,16,74,12,72],t.Pl(34,74));t.D(24,44,30,8,3);t.B(8,34,8,40,2,t.Mt(34,74,['#050505','#121212','#1e1e1e','#3a3a3a']));t.B(66,40,32,8,3,t.Mt(40,48));
+ t.B(96,30,116,24,10,t.Mt(30,54));t.brush(98,31,112,22);t.B(98,24,34,8,3,t.Mt(24,32));t.C(106,26,5,t.Mt(21,31));t.D(140,36,28,5,1);
+ t.P([104,54,128,54,124,92,108,94,102,86],t.Pl(54,94));t.stip([106,58,124,58,120,88,108,90]);t.trig(124,55,24);
+ x.beginPath();x.moveTo(156,54);x.quadraticCurveTo(158,78,174,94);x.lineTo(186,90);x.quadraticCurveTo(172,74,170,54);x.closePath();F(t.Mt(54,94));
+ t.B(200,26,52,6,3,t.Mt(26,32));t.P([210,32,256,35,256,50,210,52],t.Pl(32,52));for(let k=0;k<6;k++)t.Dk(216+k*6,38,216+k*6,48,.5,1.6);
+ t.B(256,38,22,7,2,t.Mt(38,45));t.C(268,32,5,t.Mt(27,37));t.dot(268,32,2.5,'#050505');t.muzzle(278,37,9,6);t.L(98,31,210,31,.5);t.wear(100,34,100,16)};
+HDW[21]=(x,h)=>{const t=hdT(x,h),M=h.M,P=h.P,F=h.F;// Bungu MP: koka laide, caurumots stobra apvalks, bungas aptvere
+ x.beginPath();x.moveTo(10,46);x.lineTo(120,36);x.lineTo(160,36);x.lineTo(160,56);x.lineTo(110,58);x.quadraticCurveTo(90,60,70,66);x.lineTo(14,80);x.closePath();F(t.Wo(36,80));h.grain(16,42,140,30);t.B(6,44,8,38,2,t.Mt(44,82));
+ t.B(118,30,48,14,4,t.Mt(30,44));t.brush(118,31,48,12);t.D(130,33,22,4,1);t.B(160,30,100,16,6,t.Mt(30,46));for(let k=0;k<6;k++){t.D(168+k*14,34,8,4,2);t.D(168+k*14,40,8,3,1.5)}
+ t.P([258,28,276,32,276,46,258,48],t.Mt(28,48));t.B(268,24,5,6,1,t.Mt(24,30));t.B(120,24,10,6,1,t.Mt(24,30));
+ t.C(150,74,22,t.Mt(52,96));t.C(150,74,15,t.Mt(59,89,['#1a1a1a','#2a2a2a','#4a4a4a','#7a7a7a']));t.dot(150,74,4,'#050505');t.L(136,62,150,56,.3,2);t.trig(124,56,24);t.wear(162,34,90,10)};
+HDW[22]=(x,h)=>{const t=hdT(x,h),M=h.M,P=h.P,F=h.F;// Ēnas MP-9: kompakta, rokturis priekšā, sliede
+ t.P([108,54,138,54,134,98,110,98,104,90],t.Pl(54,98));t.stip([110,58,134,58,130,92,110,92]);t.B(108,92,28,8,2,t.Mt(92,100));t.trig(134,55,24);
+ t.P([84,32,220,30,226,36,226,54,84,56,78,50,78,38],t.Pl(30,56));t.brush(84,33,136,20);h.rail(90,26,128);t.D(128,38,30,5,1);t.B(90,24,10,8,1,t.Mt(24,32));
+ t.P([182,54,200,54,198,90,184,92],t.Pl(54,92));for(let k=0;k<5;k++)t.Dk(184,62+k*6,198,62+k*6,.4);
+ t.B(226,38,24,10,2,t.Mt(38,48));t.muzzle(250,39,8,6);x.lineWidth=3;x.strokeStyle=P[1];x.beginPath();x.moveTo(80,42);x.lineTo(40,44);x.lineTo(40,58);x.lineTo(80,54);x.stroke();t.B(34,40,8,22,2,t.Mt(40,62));t.wear(86,36,130,14)};
+HDW[23]=(x,h)=>{const t=hdT(x,h),M=h.M,P=h.P,F=h.F;// Klusais Lūsis: leņķaina, garš klusinātājs, kolimators
+ x.lineWidth=3;x.strokeStyle=M[1];x.beginPath();x.moveTo(84,40);x.lineTo(30,40);x.moveTo(84,50);x.lineTo(30,50);x.stroke();t.B(22,34,10,24,3,t.Pl(34,58));
+ t.P([108,56,138,56,134,98,110,98,104,88],t.Pl(56,98));t.stip([110,60,134,60,130,92,110,92]);t.B(108,92,28,7,2,t.Mt(92,99));t.trig(134,57,22);
+ t.P([84,34,204,30,214,36,214,56,170,58,150,60,84,58,80,52,80,40],t.Pl(30,60));t.brush(86,35,124,20);h.rail(90,26,116);
+ t.B(130,12,36,16,3,t.Mt(12,28));t.D(162,15,4,10,1);t.dot(150,20,1.5,'#ff3a2a');t.P([176,56,194,56,190,80,180,80],t.Pl(56,80));
+ t.B(214,34,76,16,7,t.Mt(34,50,['#141414','#262626','#3a3a3a','#6a6a6a']));for(let k=0;k<7;k++)t.Dk(222+k*9,36,222+k*9,48,.35,1.2);t.L(216,35,288,35,.3);t.wear(88,36,120,16)};
 function gunHD(x,i,sk){const pl=(WSK[sk|0]||WSK[0]).pal;let M=['#1e2124','#33383d','#4f565c','#9aa3aa'],Wd=['#4a2812','#7a4422','#a86a3a'],P=['#1a1c1e','#2a2d30','#44494e'];
  if(pl){M=[pl[0],pl[1],pl[2],pl[3]];Wd=[pl[4],pl[5],pl[6]];P=[pl[7],pl[8],pl[9]]}
  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
@@ -1911,7 +1991,8 @@ function gunHD(x,i,sk){const pl=(WSK[sk|0]||WSK[0]).pal;let M=['#1e2124','#33383
   x.strokeStyle='#151515';x.lineWidth=4;x.beginPath();x.moveTo(150,74);x.quadraticCurveTo(160,90,190,60);x.stroke();
   box(126,60,34,38,8,met(60,98,['#4a0a06','#8a1a10','#c83a24','#ff9a80']));x.fillStyle='rgba(255,255,255,.4)';x.fillRect(130,64,4,28);box(134,54,18,8,2,met(54,62));
   x.fillStyle='#f0d040';x.fillRect(130,80,26,6);x.fillStyle='#151515';for(let k=0;k<4;k++)x.fillRect(132+k*6,80,3,6);screws([78,44]);break}
- default: { const w=WEP[i]||{},k=w.k||'ar',v=w.v|0,E=w.en||'#ff8a30',wd=(v%2===0)&&(k==='ar'||k==='sg'||k==='sn'||k==='bow'||k==='mg'),glow=(cx,cy,r)=>{x.save();x.globalCompositeOperation='lighter';const q=x.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,E+'cc');q.addColorStop(1,E+'00');x.fillStyle=q;x.fillRect(cx-r,cy-r,r*2,r*2);x.restore()};
+ default: { if(HDW[i]){let ok=1;x.save();try{HDW[i](x,{met,poly,F,rr,M,Wd,P,box,path,barrel,sight,scope,rail,grip,guard,grain,screws,vents})}catch(e){ok=0;console.warn("HDW",i,e)}x.restore();if(ok)break;x.clearRect(-50,-50,400,200)}
+ const w=WEP[i]||{},k=w.k||'ar',v=w.v|0,E=w.en||'#ff8a30',wd=(v%2===0)&&(k==='ar'||k==='sg'||k==='sn'||k==='bow'||k==='mg'),glow=(cx,cy,r)=>{x.save();x.globalCompositeOperation='lighter';const q=x.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,E+'cc');q.addColorStop(1,E+'00');x.fillStyle=q;x.fillRect(cx-r,cy-r,r*2,r*2);x.restore()};
   const woodSt=(y0,y1)=>{const q=x.createLinearGradient(0,y0,0,y1);q.addColorStop(0,Wd[2]);q.addColorStop(.5,Wd[1]);q.addColorStop(1,Wd[0]);return q};
   const stock=(t)=>{if(t==='wood'){path([14,40,92,36,92,60,30,72,12,70],woodSt(36,72));grain(16,40,70,28)}else if(t==='poly'){path([12,38,92,36,92,58,40,62,28,74,12,74],poly(36,74));box(14,40,10,30,3,met(40,70))}else if(t==='skel'){x.lineWidth=5;x.strokeStyle=M[1];x.beginPath();x.moveTo(92,42);x.lineTo(22,44);x.lineTo(20,68);x.lineTo(92,56);x.stroke();x.lineWidth=1.2;x.strokeStyle='#050505';x.stroke();box(14,40,10,32,3,met(40,72))}};
   const mag=(t,a)=>{if(t==='curve')path([a,60,a+18,60,a+26,94,a+8,98],met(60,98));else if(t==='str')box(a,60,15,32,2,met(60,92));else if(t==='drum'){x.beginPath();x.arc(a+10,76,17,0,7);F(met(59,93));x.fillStyle='rgba(255,255,255,.15)';x.beginPath();x.arc(a+6,72,6,0,7);x.fill()}else if(t==='box')box(a,60,36,26,3,met(60,86,P.concat([P[2]])));};

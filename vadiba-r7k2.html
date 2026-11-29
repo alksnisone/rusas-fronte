@@ -21,6 +21,12 @@ td input,td select{padding:5px 6px}.n{width:110px}.l{width:80px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
 .ne{border:1px solid #4a3a26;border-radius:6px;padding:10px;margin-bottom:10px;background:#231b14}
 .hide{display:none}.muted{color:#9a8e7a;font-size:13px}
+.wrap{max-width:1100px}.tag{display:inline-block;font-size:11px;font-weight:bold;padding:1px 5px;border-radius:3px;margin-left:5px;vertical-align:1px}
+.t-adm{background:#c0392b;color:#fff}.t-own{background:#f0c24a;color:#1b1611}.t-ban{background:#5a1e14;color:#ffb4a0;border:1px solid #a04030}
+.pt td{vertical-align:middle}.pt tr.sel td{background:#3a2c1e}.pt tr{cursor:pointer}.pt tr:hover td{background:#30251b}
+.act{margin-top:12px;border-top:1px solid #4a3a26;padding-top:12px}.act h3{margin:0 0 8px;font-size:16px;color:#f0c24a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px}
+.act .row button{white-space:nowrap}.lg{font-size:13px;max-height:260px;overflow:auto}.lg div{padding:3px 0;border-bottom:1px solid #3a2e20}
 </style>
 </head>
 <body>
@@ -47,6 +53,35 @@ td input,td select{padding:5px 6px}.n{width:110px}.l{width:80px}
   <div class="muted" style="margin-top:8px">Katru punktu raksti jaunā rindā. Jaunākais ieraksts ir augšā, un tas parādās pirms spēles iebūvētajiem jaunumiem.</div></div>
 
   <div class="row" style="margin-top:18px"><button id="save">Saglabāt visu</button><span id="sm" class="msg"></span></div>
+
+  <h2>Spēlētāji</h2>
+  <div class="box">
+   <div class="row"><input id="pq" placeholder="Meklēt pēc segvārda…" style="max-width:320px"><button class="sec" id="pqb">Meklēt</button><span class="sp"></span><span class="muted" id="pcount"></span></div>
+   <div style="overflow:auto;max-height:420px;margin-top:10px"><table class="pt"><thead><tr><th>Segvārds</th><th>Līmenis</th><th>XP</th><th>Monētas</th><th>Banknotes</th><th>Statuss</th></tr></thead><tbody id="ptb"></tbody></table></div>
+   <div class="muted" style="margin-top:6px">Uzspied uz spēlētāja, lai redzētu darbības. Monētas un banknotes rāda pēdējo saglabāto stāvokli.</div>
+   <div id="act" class="act hide">
+    <h3 id="an"></h3>
+    <div class="row"><b style="min-width:120px">Iedot</b></div>
+    <div class="grid">
+     <div><label for="gc">Monētas (+/−)</label><input id="gc" type="number" step="1" placeholder="0"></div>
+     <div><label for="gn">Banknotes (+/−)</label><input id="gn" type="number" step="1" placeholder="0"></div>
+     <div><label for="gx">XP (+/−)</label><input id="gx" type="number" step="1" placeholder="0"></div>
+     <div><label for="gl">Uzstādīt līmeni (0–70)</label><input id="gl" type="number" min="0" max="70" step="1" placeholder="nemainīt"></div>
+    </div>
+    <div class="row" style="margin-top:8px"><button id="gb">Iedot</button><span class="muted">Spēlētājs to saņem ~15 sekunžu laikā, ja ir spēlē, vai nākamreiz ieejot.</span></div>
+    <div class="row" style="margin-top:14px"><b style="min-width:120px">Izmest / bloķēt</b></div>
+    <div class="grid">
+     <div style="grid-column:span 2"><label for="br">Iemesls (redzēs spēlētājs)</label><input id="br" maxlength="200" placeholder="piem. ņirgāšanās čatā"></div>
+     <div><label for="bm">Bloķēšanas ilgums</label><select id="bm"><option value="60">1 stunda</option><option value="1440">1 diena</option><option value="10080">7 dienas</option><option value="43200">30 dienas</option><option value="0">Uz visiem laikiem</option></select></div>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="sec" id="kb">Kick (izmest)</button><button class="del" id="bb">Ban (bloķēt)</button><button class="sec" id="ub">Atbloķēt</button></div>
+    <div class="row" style="margin-top:14px" id="admrow"><b style="min-width:120px">Admina tiesības</b><button class="sec" id="ab"></button><span class="muted" id="abm"></span></div>
+    <div id="am" class="msg"></div>
+   </div>
+  </div>
+
+  <h2>Admina darbību žurnāls</h2>
+  <div class="box"><div id="lg" class="lg muted">…</div><button class="sec" id="lgr" style="margin-top:8px">Atjaunot</button></div>
  </div>
 </div>
 <script>
@@ -58,10 +93,27 @@ let SB=null,TOK=sessionStorage.getItem('rfadm')||'',CFG={};
 async function lib(){if(window.supabase)return;for(const u of['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js']){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});if(window.supabase)return}catch(e){}}throw new Error('Neizdevās ielādēt datubāzes bibliotēku.')}
 async function rpc(f,a){if(!SB){await lib();SB=window.supabase.createClient(SBURL,SBKEY,{auth:{persistSession:false,autoRefreshToken:false}})}const r=await SB.rpc(f,a);if(r.error)throw r.error;return r.data}
 const msg=(el,t,ok)=>{el.textContent=t;el.className='msg '+(ok?'ok':'err')};
-function errText(e){const m=String(e&&e.message||e);if(/RF_BAD/.test(m))return'Nepareizs segvārds vai parole.';if(/RF_ADMIN/.test(m))return'Šim kontam nav admina tiesību.';if(/rf_admin|rf_config|function/.test(m))return'Datubāzē vēl nav admina funkciju. Palaid admin.sql Supabase SQL redaktorā.';return'Kļūda: '+m}
+function errText(e){const m=String(e&&e.message||e);if(/RF_BAD/.test(m))return'Nepareizs segvārds vai parole.';if(/RF_ADMIN/.test(m))return'Šim kontam nav admina tiesību.';if(/RF_OWNER/.test(m))return'Admina tiesības dot vai noņemt var tikai galvenais admins.';if(/RF_PROTECTED/.test(m))return'Adminu nevar izmest vai bloķēt. Vispirms noņem admina tiesības (galveno adminu nevar).';if(/RF_SELF/.test(m))return'Sevi izmest vai bloķēt nevar.';if(/RF_NOUSER/.test(m))return'Spēlētājs nav atrasts.';if(/RF_EMPTY/.test(m))return'Ievadi vismaz vienu vērtību.';if(/RF_BANNEDUSER/.test(m))return'Bloķētam spēlētājam nevar dot admina tiesības.';if(/rf_admin_players|rf_admin_grant|rf_admin_kick|rf_admin_ban|rf_admin_info|rf_admin_log_get|rf_admin_set_admin|rf_admin_unban/.test(m))return'Datubāzē vēl nav jauno funkciju. Palaid admin2.sql Supabase SQL redaktorā.';if(/rf_admin|rf_config|function/.test(m))return'Datubāzē vēl nav admina funkciju. Palaid admin.sql Supabase SQL redaktorā.';return'Kļūda: '+m}
 async function login(){const m=$('lgm');msg(m,'Pārbaudu…',1);try{const a=await rpc('rf_login',{p_nick:$('un').value,p_pw:$('pw').value});$('pw').value='';const ok=await rpc('rf_admin_check',{p_token:a.token});if(!ok){await rpc('rf_logout',{p_token:a.token}).catch(()=>{});msg(m,'Šim kontam nav admina tiesību.');return}
  TOK=a.token;sessionStorage.setItem('rfadm',TOK);$('who').textContent=a.nick;await open()}catch(e){msg(m,errText(e))}}
-async function open(){CFG=(await rpc('rf_config_get',{}))||{};$('login').classList.add('hide');$('panel').classList.remove('hide');render()}
+async function open(){CFG=(await rpc('rf_config_get',{}))||{};$('login').classList.add('hide');$('panel').classList.remove('hide');render();
+ try{ME=await rpc('rf_admin_info',{p_token:TOK})}catch(e){ME=null}loadPlayers();loadLog()}
+let ME=null,PL=[],SEL=null;
+const fmtD=t=>t?new Date(t).toLocaleString('lv-LV',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+async function loadPlayers(){const tb=$('ptb');try{PL=await rpc('rf_admin_players',{p_token:TOK,p_q:$('pq').value})||[]}catch(e){tb.innerHTML=`<tr><td colspan="6" class="err">${esc(errText(e))}</td></tr>`;return}
+ $('pcount').textContent=PL.length>=100?'Rāda pirmos 100':PL.length+' spēlētāji';
+ tb.innerHTML=PL.map(p=>`<tr data-id="${esc(p.id)}" class="${SEL&&SEL===p.id?'sel':''}"><td>${esc(p.nick)}${p.owner?'<span class="tag t-own">GALVENAIS</span>':p.admin?'<span class="tag t-adm">ADMIN</span>':''}</td><td>${p.lvl|0}</td><td>${p.xp|0}</td><td>${Number(p.coins)||0}</td><td>${Number(p.notes)||0}</td><td>${p.banned?`<span class="tag t-ban">BLOĶĒTS${p.ban_until?' līdz '+esc(fmtD(p.ban_until)):''}</span>`:p.has_session?'<span class="muted">ielogojies</span>':'<span class="muted">—</span>'}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">Neviens nav atrasts.</td></tr>';
+ if(SEL)showAct()}
+function showAct(){const p=PL.find(x=>x.id===SEL);if(!p){$('act').classList.add('hide');return}$('act').classList.remove('hide');
+ $('an').innerHTML=esc(p.nick)+(p.owner?'<span class="tag t-own">GALVENAIS</span>':p.admin?'<span class="tag t-adm">ADMIN</span>':'')+(p.banned?`<span class="tag t-ban">BLOĶĒTS${p.ban_reason?': '+esc(p.ban_reason):''}</span>`:'');
+ const self=ME&&ME.id===p.id;$('kb').disabled=$('bb').disabled=self||p.admin;$('ub').disabled=!p.banned;
+ const own=ME&&ME.owner;$('ab').textContent=p.admin?'Noņemt admina tiesības':'Padarīt par adminu';$('ab').disabled=!own||p.owner||(!p.admin&&p.banned);
+ $('abm').textContent=!own?'Admina tiesības var mainīt tikai galvenais admins.':p.owner?'Galvenajam adminam tiesības noņemt nevar.':p.admin?'Adminu nevar izmest vai bloķēt, kamēr viņam ir tiesības.':''}
+async function act(f,args,okText){const m=$('am');if(!SEL)return;msg(m,'Izpildu…',1);try{await rpc(f,{p_token:TOK,p_id:SEL,...args});msg(m,okText,1);await loadPlayers();loadLog()}catch(e){if(/RF_ADMIN/.test(String(e&&e.message))){out();return}msg(m,errText(e))}}
+const intv=id=>{const v=$(id).value.trim();return v===''?0:Math.trunc(+v)||0};
+async function loadLog(){try{const L=await rpc('rf_admin_log_get',{p_token:TOK})||[];const A={grant:'iedeva',kick:'izmeta','ban':'bloķēja',unban:'atbloķēja','admin+':'padarīja par adminu','admin-':'noņēma admina tiesības'};
+ $('lg').innerHTML=L.length?L.map(l=>{const i=l.info||{};let d='';if(l.action==='grant')d=[i.coins?i.coins+' monētas':'',i.notes?i.notes+' banknotes':'',i.xp?i.xp+' XP':'',i.lvl!=null?'līmeni '+i.lvl:''].filter(Boolean).join(', ');else if(i.reason)d='iemesls: '+i.reason;if(l.action==='ban')d+=(d?', ':'')+(i.until?'līdz '+fmtD(i.until):'uz visiem laikiem');
+  return`<div>${esc(fmtD(l.at))} · <b>${esc(l.admin||'?')}</b> ${esc(A[l.action]||l.action)} <b>${esc(l.target||'?')}</b>${d?' ('+esc(d)+')':''}</div>`}).join(''):'Pagaidām nav ierakstu.'}catch(e){$('lg').textContent=errText(e)}}
 function render(){const w=CFG.w||{};$('wt').innerHTML=W.map(([n,i,p,r,c])=>{const q=w[i]||{},cur=q.cur||c||'c';return`<tr data-i="${i}"><td>${esc(n)}</td><td><input class="n" type="number" min="0" max="10000000" placeholder="${p}" value="${q.p??''}"></td><td><select><option value="c"${cur==='c'?' selected':''}>Monētas</option><option value="n"${cur==='n'?' selected':''}>Banknotes</option></select></td><td><input class="l" type="number" min="0" max="100" placeholder="${r}" value="${q.r??''}"></td><td><button class="sec rs">Noklusējums</button></td></tr>`}).join('');
  const N=Array.isArray(CFG.news)?CFG.news:[];$('nl').innerHTML=N.map((n,k)=>ne(n,k)).join('')||'<div class="muted" style="margin-bottom:10px">Pagaidām nav neviena paša jaunuma.</div>'}
 function ne(n,k){return`<div class="ne" data-k="${k}"><div class="row"><div style="width:140px"><label>Datums</label><input class="nd" value="${esc(n.d||'')}" placeholder="29.11.2026"></div><div class="sp"><label>Virsraksts</label><input class="nt" value="${esc(n.t||'')}" placeholder="Rūsas fronte 4.15"></div><button class="del nx" style="align-self:flex-end">Dzēst</button></div><label>Punkti</label><textarea class="nlines">${esc((n.l||[]).join('\n'))}</textarea></div>`}
@@ -70,6 +122,14 @@ function collect(){const w={};for(const tr of $('wt').children){const i=tr.datas
 async function save(){const m=$('sm');msg(m,'Saglabāju…',1);try{const d=collect();await rpc('rf_admin_save',{p_token:TOK,p_data:d});CFG=d;msg(m,'Saglabāts. Spēlē parādīsies dažu minūšu laikā.',1)}catch(e){if(/RF_ADMIN/.test(String(e&&e.message))){out();return}msg(m,errText(e))}}
 async function out(){if(TOK)await rpc('rf_logout',{p_token:TOK}).catch(()=>{});TOK='';sessionStorage.removeItem('rfadm');$('panel').classList.add('hide');$('login').classList.remove('hide')}
 $('lgb').onclick=login;$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('save').onclick=save;$('out').onclick=out;$('rel').onclick=()=>open().catch(e=>msg($('sm'),errText(e)));
+$('pqb').onclick=loadPlayers;$('pq').addEventListener('keydown',e=>{if(e.key==='Enter')loadPlayers()});$('lgr').onclick=loadLog;
+$('ptb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;SEL=tr.dataset.id;for(const r of $('ptb').children)r.classList.toggle('sel',r===tr);msg($('am'),'',1);showAct()});
+$('gb').onclick=()=>{const lv=$('gl').value.trim(),c=intv('gc'),n=intv('gn'),x=intv('gx'),l=lv===''?null:Math.max(0,Math.min(70,Math.trunc(+lv)||0));
+ if(!c&&!n&&!x&&l==null)return msg($('am'),'Ievadi vismaz vienu vērtību.');act('rf_admin_grant',{p_coins:c,p_notes:n,p_xp:x,p_lvl:l},'Iedots. Spēlētājs to saņems ~15 sekunžu laikā vai nākamreiz ieejot.').then(()=>{for(const id of['gc','gn','gx','gl'])$(id).value=''})};
+$('kb').onclick=()=>{const p=PL.find(x=>x.id===SEL);if(p&&confirm(`Izmest ${p.nick} no spēles?`))act('rf_admin_kick',{p_reason:$('br').value},'Izmests. Spēlētājam būs jāieiet no jauna.')};
+$('bb').onclick=()=>{const p=PL.find(x=>x.id===SEL),mi=+$('bm').value;if(p&&confirm(`Bloķēt ${p.nick} (${$('bm').selectedOptions[0].text.toLowerCase()})?`))act('rf_admin_ban',{p_minutes:mi||null,p_reason:$('br').value},'Bloķēts un izmests no spēles.')};
+$('ub').onclick=()=>act('rf_admin_unban',{},'Atbloķēts.');
+$('ab').onclick=()=>{const p=PL.find(x=>x.id===SEL);if(!p)return;const on=!p.admin;if(confirm(on?`Dot ${p.nick} admina tiesības? Viņš varēs mainīt cenas, iedot naudu, izmest un bloķēt spēlētājus.`:`Noņemt ${p.nick} admina tiesības?`))act('rf_admin_set_admin',{p_on:on},on?'Admina tiesības piešķirtas.':'Admina tiesības noņemtas.')};
 $('nadd').onclick=()=>{const d=collect();d.news=[{d:new Date().toLocaleDateString('lv-LV'),t:'',l:[]},...d.news];CFG=d;render()};
 $('nl').addEventListener('click',e=>{if(!e.target.classList.contains('nx'))return;e.target.closest('.ne').remove()});
 $('wt').addEventListener('click',e=>{if(!e.target.classList.contains('rs'))return;const tr=e.target.closest('tr');tr.querySelectorAll('input').forEach(i=>i.value='');const def=W.find(x=>x[1]==tr.dataset.i);tr.querySelector('select').value=(def&&def[4])||'c'});

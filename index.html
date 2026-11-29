@@ -307,6 +307,26 @@ input:focus{border-color:#8a5420;box-shadow:inset 0 1px 3px #000,0 0 0 1px #c970
 .card h2,.bar1 .lg{text-shadow:0 2px 0 #000,0 0 18px #e0642c55}
 #chatp{box-shadow:inset 0 1px 0 #ffffff12,0 -4px 12px #0008}
 canvas.slot,#skc,#ppcv,#clemb,#chc,#whjack{filter:drop-shadow(0 4px 10px #000a)}
+/* v4.18: bagātāks vestibila fons un paneļi */
+.ov:not(.mid){background:
+  radial-gradient(ellipse 80% 50% at 50% -10%,#ffb46a26 0,#0000 70%),
+  radial-gradient(ellipse at 70% 55%,#6a361466 0,#0000 55%),
+  radial-gradient(ellipse at 15% 85%,#3a281866 0,#0000 50%),
+  radial-gradient(ellipse 120% 90% at 50% 50%,#0000 60%,#000a 100%),
+  repeating-linear-gradient(115deg,#ffffff06 0 2px,#0000 2px 7px),
+  repeating-linear-gradient(25deg,#00000040 0 3px,#0000 3px 11px),
+  linear-gradient(180deg,#221c16f2,#120f0cf2 60%,#0b0a08f5)}
+.box{box-shadow:inset 0 0 0 1px #ffffff08,inset 0 10px 24px #0006}
+.item{background:linear-gradient(160deg,#2a231b,#120f0c 55%,#0c0a08)}
+.stats div{background:linear-gradient(160deg,#272019,#0e0c0a)}
+.stats b{text-shadow:0 0 12px #f0c24a55,0 2px 0 #000}
+.tabs button:not(.on){background:linear-gradient(#323232,#141414 50%,#070707 51%,#050505)}
+.sub button:not(.on){background:linear-gradient(#2e2e2e,#111 50%,#060606 51%,#040404)}
+.tabs button:not(.on):hover,.sub button:not(.on):hover{background:linear-gradient(#4a4036,#1e1a16 50%,#0e0c0a 51%,#0a0908);color:#ffd9a8}
+button.on,button.go,.tabs button.on,.sub button.on{background-image:linear-gradient(#f3a54e,#c46c22 50%,#a35517 51%,#7d3d0e)}
+.bar1{background:linear-gradient(#262420,#0c0b0a 60%,#050505)}
+th{color:#b0a690;text-shadow:0 1px 0 #000}
+.ov.mid{background:radial-gradient(ellipse at 50% 45%,#2a160a99,#000000d0 70%)}
 </style></head><body>
 <div class="zbar" id="zbar"><button id="zin" title="Tuvināt" aria-label="Tuvināt">+</button><button id="zh" title="Sākotnējais izmērs" aria-label="Sākotnējais izmērs">⌂</button><button id="zout" title="Tālināt" aria-label="Tālināt">−</button></div><div class="wrap"><div class="screen">
 <canvas id="c" width="1280" height="720" aria-label="Spēles laukums"></canvas>
@@ -454,7 +474,11 @@ const cv=$('c');let g=cv.getContext('2d');
 // v4.17: augstas izšķirtspējas zīmēšana (asāki karavīri, ieroči, teksts un efekti)
 let DPR=1,dprLow=0;{const st=g.setTransform.bind(g);g.setTransform=function(a,b,c,d,e,f){if(typeof a==='object'&&a)return st(a);st(a*DPR,b*DPR,c*DPR,d*DPR,e*DPR,f*DPR)};g.resetTransform=function(){st(DPR,0,0,DPR,0,0)}}
 function fitDPR(){const r=cv.getBoundingClientRect(),s=Math.min(r.width/1280,r.height/720)||1,hi=typeof SV!=='object'||!SV.opt||SV.opt.fx!==0;
- let k=hi&&!dprLow?Math.max(1,Math.min(2,Math.ceil(s*(window.devicePixelRatio||1)*4)/4)):1;if(k!==DPR){DPR=k;cv.width=Math.round(1280*k);cv.height=Math.round(720*k)}}
+ let k=hi&&!dprLow?Math.max(1,Math.min(2,Math.ceil(s*(window.devicePixelRatio||1)*4)/4)):1;if(k!==DPR){DPR=k;CVK=k;cv.width=Math.round(1280*k);cv.height=Math.round(720*k)}}
+// v4.18: karšu tekstūru kešs augstākā izšķirtspējā. Kanva ar _k tiek zīmēta savā loģiskajā izmērā.
+{const DI=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(im,a,b,c,d,e,f,h,i){const k=im&&im._k;if(!k)return DI.apply(this,arguments);
+ const n=arguments.length;if(n===3)return DI.call(this,im,a,b,im.width/k,im.height/k);if(n===5)return DI.call(this,im,a,b,c,d);return DI.call(this,im,a*k,b*k,c*k,d*k,e,f,h,i)}}
+let CVK=1;function cvsHD(w,h){const k=CVK;if(k<=1)return cvs(w,h);const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w*k));c.height=Math.max(1,Math.ceil(h*k));c._k=k;const x=c.getContext('2d');x.scale(k,k);return[c,x]}
 // vestibila kanvām tāpat: lielāks pikseļu blīvums, bet tie paši loģiskie izmēri kodā un izkārtojumā
 const CWD=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width'),CHD=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'height');
 function hdCanvas(c){try{if(!c||c._hd||!CWD||!CWD.set)return;const k=Math.min(2,Math.ceil((window.devicePixelRatio||1)*4)/4);if(k<=1)return;const x=c.getContext('2d');if(!x)return;
@@ -623,7 +647,7 @@ let CFGN=0;function applyCfg(c){if(!c||typeof c!=='object')return;const w=c.w&&t
 async function sbCfg(){try{applyCfg(await sbRpc('rf_config_get',{}))}catch(e){}sbAdm()}
 // admini (ADMIN birka), izmešana, bloķēšana un admina dāvanas
 let ADMS=new Set(),stBusy=false;const isAdm=(n,gu)=>!gu&&ADMS.size>0&&ADMS.has(String(n||'').toLowerCase()),meAdm=()=>ACC==='db'&&isAdm(SV.name),admT=a=>a?'<b class="admt">ADMIN</b>':'';
-async function sbAdm(){try{const L=await sbRpc('rf_admin_list',{});if(!Array.isArray(L))return;const n=new Set(L.map(x=>String(x).toLowerCase()));if([...n].join()===[...ADMS].join())return;ADMS=n;try{if(!$('menu').classList.contains('hide'))$('accn').innerHTML=esc('● '+SV.name+' ☁')+admT(meAdm());renderNet()}catch(e){}}catch(e){}}
+async function sbAdm(){try{const L=await sbRpc('rf_admin_list',{});if(!Array.isArray(L))return;const n=new Set(L.map(x=>String(x).toLowerCase()));if([...n].join()===[...ADMS].join())return;ADMS=n;try{if(ACC==='db'&&!$('menu').classList.contains('hide'))$('accn').innerHTML=esc('● '+SV.name+' ☁')+admT(meAdm());renderNet()}catch(e){}}catch(e){}}
 async function sbStatus(){if(!SB||ACC!=='db'||!SBTOK||stBusy)return;stBusy=true;const tok=SBTOK;try{const r=await sbRpc('rf_status',{p_token:tok});if(!r||tok!==SBTOK)return;if(r.out){kickOut(r);return}if(Array.isArray(r.grants)&&r.grants.length)applyGrants(r.grants)}catch(e){}finally{stBusy=false}}
 function kickOut(r){const why=r.out==='ban'?`Admins tavu kontu bloķēja ${r.until?'līdz '+r.until:'uz visiem laikiem'}.`:r.out==='kick'?'Admins tevi izmeta no spēles.':'Sesija beigusies. Ieej vēlreiz.',rs=r.reason?' Iemesls: '+String(r.reason).slice(0,200):'';
  SBTOK='';try{if(state==='play'||net)toLobby()}catch(e){}$('lgout').onclick();lgMsg(why+rs);try{if(typeof sysChat==='function')sysChat(why+rs)}catch(e){}}
@@ -812,7 +836,8 @@ function throwG(s){if(!s||s.gren<=0||!s.alive||s.gcd>0)return;if(s.isP)CH('gren'
  if(net&&s===P1){myShots.push({i:++shotId,x:Math.round(q.x),y:Math.round(q.y),vx:Math.round(q.vx),vy:Math.round(q.vy),w:-1});myShots=myShots.slice(-12)}}
 function layMine(s){if(!s||!s.alive||s.mn<=0||!s.gnd)return;if(M.filter(m=>m.o===s).length+myMines.length>=4){say('Par daudz mīnu','Vienlaikus var būt četras');return}s.mn--;
  if(net)myMines.push({i:++mineId,x:s.x+13,y:s.y+s.h,arm:.8});else M.push({x:s.x+13,y:s.y+s.h,tm:s.team,o:s,arm:.8})}
-function shell(s){const w=WEP[s.wep];if(!w||w.ex||!SV.opt.fx||Math.abs(s.x-(cam.x+VW/2))>800)return;P.push({x:s.x+13,y:s.y+15,vx:-s.face*(50+Math.random()*70),vy:-160-Math.random()*90,l:.9,ml:.9,c:w.c===2?'#c8423a':w.en?'#8adfff':'#f0c860',s:2.6,gr:1100,shl:1,r:Math.random()*6})}
+function shell(s){const w=WEP[s.wep];if(!w||w.ex||!SV.opt.fx||Math.abs(s.x-(cam.x+VW/2))>800)return;P.push({x:s.x+13,y:s.y+15,vx:-s.face*(50+Math.random()*70),vy:-160-Math.random()*90,l:.9,ml:.9,c:w.c===2?'#c8423a':w.en?'#8adfff':'#f0c860',s:2.6,gr:1100,shl:1,r:Math.random()*6});
+ if(!w.en&&P.length<500){const ml=w.len*.9+14;P.push({x:s.x+13+Math.cos(s.aim)*ml,y:s.y+(s.h||46)*(s.crd?.45:.3)+Math.sin(s.aim)*ml,vx:Math.cos(s.aim)*40+(Math.random()-.5)*20,vy:-25-Math.random()*20,l:.5+Math.random()*.3,ml:1.6,c:'#b8b0a4',s:5+Math.random()*4,gr:-30,sm:1})}}
 function smoke(x,y,n,big){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=Math.random()*90*big;P.push({x:x+Math.cos(a)*10,y:y+Math.sin(a)*10,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.5-30,l:1.2+Math.random()*1.2,ml:2.4,c:'#5a5650',s:10+Math.random()*14*big,gr:-25,sm:1})}}
 function impact(x,y,vx,vy,en){const v=Math.hypot(vx,vy)||1,ux=-vx/v,uy=-vy/v,n=SV.opt.fx?8:3;
  P.push({x,y,vx:0,vy:0,l:.09,ml:.09,c:en||'#ffd27a',s:26,gr:0,fb:1});if(SV.opt.fx&&typeof LIT!=='undefined'){LIT.push({x,y,r:46,c:en&&/^#[0-9a-f]{6}$/i.test(en)?en:'#ffb060',t0:now,d:.14});if(LIT.length>12)LIT.shift()}
@@ -832,7 +857,9 @@ function hurt(s,dm,o,wn,hs){if(!s.alive||s.prot>0)return;
   feed.unshift({a:o&&o!==s?o.name:'',ac:o?col(o).c:'#fff',b:s.name,bc:col(s).c,w:wn+(hs?' · galvā':''),t:5});feed.length=Math.min(feed.length,6);
   snd(500,.3,.3,s.x)}}
 function boom(x,y,tm,o,wn,r){const bonus=o&&o.isP?1+.06*sk('ex'):1;r*=o&&o.isP?1+.04*sk('ex'):1;
- burst(x,y,'#ffb347',26,520);burst(x,y,'#6b625a',16,300);P.push({x,y,vx:0,vy:0,l:.35,ml:.35,c:'#fff',s:r*1.1,gr:0,fb:1});if(SV.opt.fx){smoke(x,y,10,1.4);P.push({x,y,vx:0,vy:0,l:.42,ml:.42,c:'#ffd8a0',s:r*1.5,gr:0,rg:1});LIT.push({x,y,r:r*2.4+120,c:'#ff9a40',t0:now,d:.6});if(LIT.length>12)LIT.shift()}snd(260,.7,.6,x);
+ burst(x,y,'#ffb347',26,520);burst(x,y,'#6b625a',16,300);P.push({x,y,vx:0,vy:0,l:.35,ml:.35,c:'#fff',s:r*1.1,gr:0,fb:1});if(SV.opt.fx){smoke(x,y,10,1.4);P.push({x,y,vx:0,vy:0,l:.42,ml:.42,c:'#ffd8a0',s:r*1.5,gr:0,rg:1});LIT.push({x,y,r:r*2.4+120,c:'#ff9a40',t0:now,d:.6});if(LIT.length>12)LIT.shift();addDecal(x,y,Math.max(40,r*.8));
+  for(let i=0;i<12;i++){const a=Math.random()*Math.PI*2,v=40+Math.random()*120;P.push({x:x+Math.cos(a)*r*.25,y:y+Math.sin(a)*r*.2,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.6-40,l:.35+Math.random()*.35,ml:.7,c:'#ff8a30',s:r*(.25+Math.random()*.25),gr:-90,fire:1})}
+  for(let i=0;i<8;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,v=300+Math.random()*350;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.8+Math.random()*.6,ml:1.4,c:'#2a2622',s:4+Math.random()*4,gr:1100})}}snd(260,.7,.6,x);
  if(Math.abs(x-(cam.x+VW/2))<700)shake=Math.max(shake,12);
  for(const s of S){if(!s.alive||(s.team===tm&&s!==o))continue;const d=Math.hypot(s.x+13-x,s.y+s.h/2-y);
   if(d<r&&los(x,y-4,s.x+13,s.y+s.h/2))hurt(s,(s===o?.4:1)*bonus*(15+85*(1-d/r)),o,wn)}}
@@ -1049,7 +1076,7 @@ function drawCampBg(){const sx=VW*.58-cam.x*.03,sy=200-cam.y*.06;
  for(let k=0;k<7;k++){const cx=((k*331-cam.x*.06+now*4)%(VW+600)+VW+600)%(VW+600)-300,cy=60+k%3*55-cam.y*.04,cg=g.createRadialGradient(cx,cy,0,cx,cy,220);cg.addColorStop(0,'#f2e6b855');cg.addColorStop(1,'#f2e6b800');g.fillStyle=cg;g.fillRect(cx-220,cy-220,440,440)}
  const L=campLayers();for(const k of['far','mid','near']){const l=L[k];if(!l)continue;const[c,p,G]=l,base=920-300*(1-p)-cam.y*p;g.drawImage(c,-cam.x*p,base-G);if(k==='mid'){g.fillStyle='#f0dc9a22';g.fillRect(0,0,VW,VH)}}}
 // nometnes objektu tekstūras (kešotas katram taisnstūrim)
-function campRect(r){if(r._c)return r._c;const pad=r.o?0:0,ext=r.o?920-r.y:0;const[c,x]=cvs(r.w+24,r.h+ext+12);x.translate(12,0);const R=srnd(r.x*7+r.y*3),w=r.w,h=r.h;
+function campRect(r){if(r._c)return r._c;const pad=r.o?0:0,ext=r.o?920-r.y:0;const[c,x]=cvsHD(r.w+24,r.h+ext+12);x.translate(12,0);const R=srnd(r.x*7+r.y*3),w=r.w,h=r.h;
  if(r.o){// sastatnes ar režģa grīdu
   const cl=ext;x.strokeStyle='#4b4740';x.lineWidth=7;x.beginPath();const posts=[4,w-4];if(w>220)posts.splice(1,0,w/2);for(const p of posts){x.moveTo(p,h);x.lineTo(p,cl)}x.stroke();
   x.strokeStyle='#8a8478';x.lineWidth=2;x.beginPath();for(const p of posts){x.moveTo(p-2,h);x.lineTo(p-2,cl)}x.stroke();
@@ -1081,7 +1108,7 @@ function campRect(r){if(r._c)return r._c;const pad=r.o?0:0,ext=r.o?920-r.y:0;con
   x.strokeStyle='#5a3a24';x.lineWidth=2;x.beginPath();for(let k=0;k<3;k++){const bx=8+R()*(w-16);x.moveTo(bx,0);x.lineTo(bx+(R()-.5)*10,-10-R()*12)}x.stroke();
   x.fillStyle='#ffffff28';x.fillRect(0,0,w,2);x.fillStyle='#4a5a2a88';x.fillRect(0,0,w,3);x.strokeStyle='#2a2722';x.strokeRect(.5,.5,w-1,h-1)}
  return r._c=c}
-function campGround(r,x0,x1){const c=g;if(!CAMP.G){const[t,x]=cvs(512,420);const R=srnd(77);
+function campGround(r,x0,x1){const c=g;if(!CAMP.G){const[t,x]=cvsHD(512,420);const R=srnd(77);
   const sg=x.createLinearGradient(0,0,0,420);sg.addColorStop(0,'#7a6040');sg.addColorStop(.08,'#5e4a30');sg.addColorStop(.4,'#4a3a28');sg.addColorStop(1,'#241c14');x.fillStyle=sg;x.fillRect(0,0,512,420);
   for(let y=40;y<420;y+=34+R()*30){x.fillStyle='#00000030';x.beginPath();x.moveTo(0,y);for(let X=0;X<=512;X+=32)x.lineTo(X,y+Math.sin(X*.03+y)*6);x.lineTo(512,y+5);x.lineTo(0,y+5);x.fill();x.fillStyle='#ffffff10';x.fillRect(0,y+6,512,2)}
   for(let k=0;k<260;k++){const y=R()*420;x.fillStyle=['#8a7458','#3a2c1c','#a08a68','#5a4a36'][k%4];x.beginPath();x.ellipse(R()*512,y,1+R()*(y<30?3:6),1+R()*3,0,0,7);x.fill()}
@@ -1157,7 +1184,7 @@ function drawThemeBg(th){const L=themeLayers(th);
   if(k==='mid'&&th==='falls'&&L.falls&&SV.opt.fx){g.save();g.globalAlpha=.55;g.fillStyle='#ffffff';for(const fx of L.falls){const X=fx+ox;if(X<-200||X>VW+200)continue;for(let i=0;i<16;i++){const lx=X-26+((i*37)%150),ly=oy+G-560+((now*420+i*97)%560);g.fillRect(lx,ly,2.5,34)}}g.restore()}}
  if(th==='ice'&&SV.opt.fx){g.fillStyle='#ffffff';for(let i=0;i<90;i++){const sp=30+i%5*14,px=((i*173+Math.sin(now*.8+i)*30-cam.x*(.3+i%3*.2))%VW+VW)%VW,py=((i*97+now*sp-cam.y*.3)%VH+VH)%VH;g.globalAlpha=.5+.5*(i%3)/2;g.beginPath();g.arc(px,py,1+i%3,0,7);g.fill()}g.globalAlpha=1}
  if(th==='space'&&SV.opt.fx){for(let i=0;i<5;i++){const bl=Math.floor(now*1.5+i)%3===0;if(!bl)continue;g.fillStyle='#ff4a3a';g.fillRect(((i*311-cam.x*.3)%VW+VW)%VW,200+i*30-cam.y*.3,3,3)}}}
-function themeRect(r,th){if(r._c)return r._c;const ext=r.o?920-r.y:0;const[c,x]=cvs(r.w+24,r.h+ext+12);x.translate(12,0);const R=srnd(r.x*7+r.y*3),w=r.w,h=r.h;
+function themeRect(r,th){if(r._c)return r._c;const ext=r.o?920-r.y:0;const[c,x]=cvsHD(r.w+24,r.h+ext+12);x.translate(12,0);const R=srnd(r.x*7+r.y*3),w=r.w,h=r.h;
  const lg=(y0,y1,...cs)=>{const q=x.createLinearGradient(0,y0,0,y1);cs.forEach((v,i)=>q.addColorStop(i/(cs.length-1),v));return q};
  if(r.o){
   if(th==='space'){const gl=x.createLinearGradient(0,h,0,h+90);gl.addColorStop(0,'rgba(90,224,255,.35)');gl.addColorStop(1,'rgba(90,224,255,0)');x.fillStyle=gl;x.beginPath();x.moveTo(10,h);x.lineTo(w-10,h);x.lineTo(w+20,h+90);x.lineTo(-20,h+90);x.fill();
@@ -1181,7 +1208,7 @@ function themeRect(r,th){if(r._c)return r._c;const ext=r.o?920-r.y:0;const[c,x]=
   x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=1;x.beginPath();for(let k=0;k<3;k++){let cx=R()*w,cy=R()*h;x.moveTo(cx,cy);for(let j=0;j<4;j++){cx+=(R()-.5)*24;cy+=(R()-.5)*24;x.lineTo(cx,cy)}}x.stroke();
   x.fillStyle='#f6fafc';x.beginPath();x.moveTo(-3,6);for(let k=-3;k<=w+3;k+=10)x.lineTo(k,-3-R()*6);x.lineTo(w+3,8);x.closePath();x.fill();x.strokeStyle='#3a7aa8';x.strokeRect(.5,.5,w-1,h-1)}
  return r._c=c}
-function themeGround(r,x0,x1,th){const c=g,key='G'+th;if(!THL[key]){const[t,x]=cvs(512,420);const R=srnd(91);
+function themeGround(r,x0,x1,th){const c=g,key='G'+th;if(!THL[key]){const[t,x]=cvsHD(512,420);const R=srnd(91);
   if(th==='space'){x.fillStyle='#1a2026';x.fillRect(0,0,512,420);for(let y=24;y<420;y+=64)for(let X=0;X<512;X+=128){const pg=x.createLinearGradient(0,y,0,y+62);pg.addColorStop(0,'#3a444e');pg.addColorStop(1,'#20262c');x.fillStyle=pg;x.fillRect(X+2,y+2,124,60);x.fillStyle='#0c1014';for(const[a,b]of[[6,6],[118,6],[6,54],[118,54]])x.fillRect(X+a,y+b,3,3)}
    x.save();x.beginPath();x.rect(0,0,512,14);x.clip();x.fillStyle='#e0b020';x.fillRect(0,0,512,14);x.fillStyle='#111';for(let k=-14;k<512;k+=20){x.beginPath();x.moveTo(k,14);x.lineTo(k+10,14);x.lineTo(k+24,0);x.lineTo(k+14,0);x.fill()}x.restore();x.fillStyle='#5ae0ff';x.fillRect(0,16,512,3);x.fillStyle='rgba(90,224,255,.25)';x.fillRect(0,19,512,8)}
   else if(th==='falls'){const sg=x.createLinearGradient(0,0,0,420);sg.addColorStop(0,'#4a3a2a');sg.addColorStop(.3,'#3a3026');sg.addColorStop(1,'#1a1612');x.fillStyle=sg;x.fillRect(0,0,512,420);for(let k=0;k<40;k++){const y=30+R()*380,rw=10+R()*30;x.fillStyle=['#6a645c','#5a544c','#7a746a'][k%3];x.beginPath();x.ellipse(R()*512,y,rw,rw*.6,0,0,7);x.fill()}
@@ -1374,8 +1401,8 @@ function drawBoard(){g.fillStyle='#0b1110e8';rr(VW/2-420,90,840,520,12);g.fill()
  if(mode===1){const l=[...S].sort((a,b)=>b.k-a.k||a.d-b.d);head('Visi pret visiem',VW/2-400,'#ece6d8');l.slice(0,16).forEach((s,i)=>row(s,i<8?VW/2-400:VW/2+20,170+(i%8)*34))}
  else for(const t of[0,1]){const x=VW/2-400+t*420,l=S.filter(s=>s.team===t).sort((a,b)=>b.k-a.k||a.d-b.d).slice(0,12);head(mode===3&&t?'Iebrucēji':`${T[t].n} · ${score[t]}`,x,T[t].c);l.forEach((s,i)=>row(s,x,170+i*34))}
  if(net)txt('● spēlētājs tiešsaistē',VW/2-400,596,15,'#8fd16a')}
-function draw(){g.setTransform(1,0,0,1,0,0);drawBg();g.save();
- g.translate(-Math.round(cam.x)+(Math.random()-.5)*shake,-Math.round(cam.y)+(Math.random()-.5)*shake);drawMap();
+function draw(){g.setTransform(1,0,0,1,0,0);drawBg();drawFog();g.save();
+ g.translate(-Math.round(cam.x)+(Math.random()-.5)*shake,-Math.round(cam.y)+(Math.random()-.5)*shake);drawAO();drawMap();drawDecals();
  for(const s of S)if(s.alive)drawSol(s);
  if(SV.opt.fx){g.globalCompositeOperation='lighter';for(const s of S)if(s.alive&&s.fl>0&&!s.prn){const w=WEP[s.wep]||WEP[0],k=Math.min(1,s.fl/.06),mx=s.x+13+Math.cos(s.aim)*(w.len*.9+14),my=s.y+(s.h||46)*(s.crd?.45:.3)+Math.sin(s.aim)*(w.len*.9+14),z=70+k*40;g.globalAlpha=.32*k;g.drawImage(softSpr(w.en&&/^#[0-9a-f]{6}$/i.test(w.en)?w.en:'#ffb060'),mx-z,my-z,z*2,z*2)}
   LIT=LIT.filter(l=>now>=l.t0&&now-l.t0<l.d);for(const l of LIT){const a=1-(now-l.t0)/l.d,z=l.r*(1+.3*(1-a));g.globalAlpha=a*a*.75;g.drawImage(softSpr(l.c),l.x-z,l.y-z,z*2,z*2)}g.globalAlpha=1;g.globalCompositeOperation='source-over'}
@@ -1389,6 +1416,8 @@ function draw(){g.setTransform(1,0,0,1,0,0);drawBg();g.save();
  for(const q of G){g.fillStyle='#4e5c30';g.beginPath();g.arc(q.x,q.y,6,0,7);g.fill();if(Math.floor(q.t*8)%2){g.fillStyle='#ff4d2e';g.fillRect(q.x-1,q.y-9,3,3)}}
  for(const p of P){const al=Math.max(0,p.l/p.ml);if(p.fb){g.globalAlpha=1;g.globalCompositeOperation='lighter';const k=1-al,rg=g.createRadialGradient(p.x,p.y,0,p.x,p.y,p.s*(.5+k*.6));rg.addColorStop(0,`rgba(255,240,200,${al})`);rg.addColorStop(.35,`rgba(255,150,50,${al*.8})`);rg.addColorStop(1,'rgba(255,80,0,0)');g.fillStyle=rg;g.beginPath();g.arc(p.x,p.y,p.s*(.5+k*.6),0,7);g.fill();g.globalCompositeOperation='source-over';continue}
  if(p.spk){g.globalAlpha=Math.min(1,al*1.6);g.globalCompositeOperation='lighter';g.strokeStyle=p.c;g.lineWidth=1.6;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.025,p.y-p.vy*.025);g.stroke();g.globalCompositeOperation='source-over';continue}
+ if(p.fire){const k=1-al,z=p.s*(1+k*1.2);g.globalCompositeOperation='lighter';g.globalAlpha=al*.9;g.drawImage(softSpr(k<.35?'#ffe8a0':k<.7?'#ff8a30':'#c83a10'),p.x-z,p.y-z,z*2,z*2);g.globalCompositeOperation='source-over';
+  if(k>.5){g.globalAlpha=(k-.5)*.7;const zz=z*1.3;g.drawImage(softSpr('#3a3430'),p.x-zz,p.y-zz,zz*2,zz*2)}continue}
  if(p.rg){const k=1-al,r=p.s*(.15+.85*(1-(1-k)*(1-k)));g.globalAlpha=al*.9;g.globalCompositeOperation='lighter';g.strokeStyle=p.c;g.lineWidth=2+al*7;g.beginPath();g.arc(p.x,p.y,r,0,7);g.stroke();g.globalAlpha=al*.35;g.lineWidth=14*al+2;g.stroke();g.globalCompositeOperation='source-over';continue}
  if(p.sm){const hx=/^#[0-9a-f]{6}$/i.test(p.c);if(hx){const z=p.s*1.25;g.globalAlpha=al*.55;g.drawImage(softSpr(p.c),p.x-z,p.y-z,z*2,z*2)}else{g.globalAlpha=al*.45;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.s/2,0,7);g.fill()}continue}
  if(HOT.has(p.c)&&SV.opt.fx){g.globalAlpha=al;g.globalCompositeOperation='lighter';const z=p.s*2.6;g.drawImage(softSpr(p.c),p.x-z,p.y-z,z*2,z*2);g.fillStyle='#fff4d0';g.fillRect(p.x-p.s/3,p.y-p.s/3,p.s/1.5,p.s/1.5);g.globalCompositeOperation='source-over';continue}
@@ -1396,9 +1425,25 @@ function draw(){g.setTransform(1,0,0,1,0,0);drawBg();g.save();
  if(p.shl){g.globalAlpha=Math.min(1,al*2);g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-2,-1,4,2);g.restore();continue}
  g.globalAlpha=al;g.fillStyle=p.c;g.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}g.globalAlpha=1;
  g.restore();if(SV.opt.fx){g.fillStyle='#ffe8c0';for(let i=0;i<46;i++){const ph=i*97.3,sx=((ph*13.7+now*(6+i%5*3)-cam.x*(.15+i%3*.1))%(VW+40)+VW+40)%(VW+40)-20,sy=((ph*7.1+Math.sin(now*.6+i)*30-cam.y*(.1+i%4*.05))%VH+VH)%VH;g.globalAlpha=.08+.1*(.5+.5*Math.sin(now*1.3+i));const z=1+i%3;g.fillRect(sx,sy,z,z)}g.globalAlpha=1}
+ drawShafts();
  if(SV.opt.fx){if(!GRADE){GRADE=g.createLinearGradient(0,0,0,VH);GRADE.addColorStop(0,'#fff0d8');GRADE.addColorStop(.45,'#80808000');GRADE.addColorStop(.55,'#80808000');GRADE.addColorStop(1,'#20283a')}g.globalCompositeOperation='soft-light';g.globalAlpha=.35;g.fillStyle=GRADE;g.fillRect(0,0,VW,VH);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
  if(!VIG){VIG=document.createElement('canvas');VIG.width=VW;VIG.height=VH;const v=VIG.getContext('2d'),rg=v.createRadialGradient(VW/2,VH*.45,VH*.35,VW/2,VH*.45,VW*.75);rg.addColorStop(0,'#0000');rg.addColorStop(1,'#000000a0');v.fillStyle=rg;v.fillRect(0,0,VW,VH)}g.drawImage(VIG,0,0);drawHud()}
-let VIG=null,GRADE=null,LIT=[];const HOT=new Set(['#ffb347','#ffe9a0','#ffb040']);
+let VIG=null,GRADE=null,LIT=[],DEC=[],FOGM=null,FOGC='#808080';
+// v4.18 apgaismojums: ēnas zem platformām un kastēm, atmosfēras migla, gaismas stari, sodrēju pēdas
+function drawAO(){if(!SV.opt.fx)return;const x0=cam.x-80,x1=cam.x+VW+80,sh=softSpr('#000000');
+ for(const r of R){if(r.k==='g'||r.k==='w'||r.x>x1||r.x+r.w<x0)continue;
+  if(r.o||r.y+r.h<860){const q=g.createLinearGradient(0,r.y+r.h,0,r.y+r.h+70);q.addColorStop(0,'#00000070');q.addColorStop(1,'#00000000');g.fillStyle=q;g.fillRect(r.x+6,r.y+r.h,r.w-12,70)}
+  if(!r.o){g.globalAlpha=.55;g.drawImage(sh,r.x-24,r.y+r.h-9,r.w+48,18);g.globalAlpha=1}}}
+function addDecal(x,y,r){let top=null;for(const q of R){if(q.k==='w'||x<q.x||x>q.x+q.w)continue;if(q.y>=y-14&&q.y-y<60&&(!top||q.y<top.y))top=q}if(!top)return;DEC.push({x,y:top.y,r,t0:now});if(DEC.length>40)DEC.shift()}
+function drawDecals(){if(!DEC.length)return;DEC=DEC.filter(d=>now>=d.t0&&now-d.t0<30);const sh=softSpr('#000000'),em=softSpr('#ff7020');
+ for(const d of DEC){const a=1-(now-d.t0)/30;g.globalAlpha=.6*a;g.drawImage(sh,d.x-d.r,d.y-d.r*.22,d.r*2,d.r*.44);
+  const e=1-(now-d.t0)/3;if(e>0){g.globalCompositeOperation='lighter';g.globalAlpha=.5*e*(.7+.3*Math.sin(now*9+d.x));g.drawImage(em,d.x-d.r*.5,d.y-d.r*.12,d.r,d.r*.24);g.globalCompositeOperation='source-over'}}g.globalAlpha=1}
+function drawFog(){if(!SV.opt.fx)return;if(FOGM!==MAP){FOGM=MAP;try{let rs=0,gs=0,bs=0;for(const fx of[.2,.5,.8]){const d=g.getImageData(Math.floor(VW*fx*DPR),Math.floor(VH*.5*DPR),1,1).data;rs+=d[0];gs+=d[1];bs+=d[2]}
+  const h=v=>Math.max(0,Math.min(255,Math.round(v/3*1.1+12))).toString(16).padStart(2,'0');FOGC='#'+h(rs)+h(gs)+h(bs)}catch(e){FOGC='#808080'}}
+ const gy=920-cam.y,q=g.createLinearGradient(0,gy-330,0,gy+10);q.addColorStop(0,FOGC+'00');q.addColorStop(.7,FOGC+'26');q.addColorStop(1,FOGC+'40');g.fillStyle=q;g.fillRect(0,gy-330,VW,340)}
+function drawShafts(){if(!SV.opt.fx||MAP.ceil||MAP.camp||MAP.box==='k')return;g.save();g.globalCompositeOperation='lighter';
+ for(let i=0;i<5;i++){const bx=((i*317+200-cam.x*.25)%(VW+500)+VW+500)%(VW+500)-250,sw=Math.sin(now*.25+i*1.7)*30,w=60+i%3*40,q=g.createLinearGradient(0,0,0,VH);q.addColorStop(0,'#fff2d016');q.addColorStop(.6,'#fff2d008');q.addColorStop(1,'#fff2d000');g.fillStyle=q;
+  g.beginPath();g.moveTo(bx+sw,-10);g.lineTo(bx+sw+w,-10);g.lineTo(bx+w*2.4+180,VH);g.lineTo(bx+180+w*.6,VH);g.fill()}g.restore()}const HOT=new Set(['#ffb347','#ffe9a0','#ffb040']);
 // vestibils
 const esc=v=>String(v).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const LVMAX=70,xpFor=L=>L<=0?0:Math.round(40*L*L+160*L);
@@ -1763,9 +1808,13 @@ function drawFig(x,o){const sg=g;g=x;try{
  const cap=(a,b,c,d,r1,r2,cl,pt)=>{const dx=c-a,dy=d-b,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,an=Math.atan2(ny,nx);
   x.beginPath();x.moveTo(a+nx*r1,b+ny*r1);x.lineTo(c+nx*r2,d+ny*r2);x.arc(c,d,r2,an,an-Math.PI,true);x.lineTo(a-nx*r1,b-ny*r1);x.arc(a,b,r1,an+Math.PI,an,true);x.closePath();
   x.lineWidth=1.3;x.strokeStyle='#0a0908';x.stroke();const rm=Math.max(r1,r2);x.fillStyle=lg((a+c)/2-nx*rm,(b+d)/2-ny*rm,(a+c)/2+nx*rm,(b+d)/2+ny*rm,cl);x.fill();
-  if(pt){x.save();x.globalAlpha=.65;x.fillStyle=pt;x.fill();x.restore()}};
+  if(pt){x.save();x.globalAlpha=.65;x.fillStyle=pt;x.fill();x.restore()}
+  if(HQ){const sg=ny<0?1:-1,o1=sg*.5,lw=Math.max(.8,rm*.38);x.save();x.clip();x.lineCap='round';x.strokeStyle='rgba(255,244,220,.26)';x.lineWidth=lw;x.beginPath();x.moveTo(a+nx*r1*o1,b+ny*r1*o1);x.lineTo(c+nx*r2*o1,d+ny*r2*o1);x.stroke();
+   x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=lw*1.3;x.beginPath();x.moveTo(a-nx*r1*o1*1.5,b-ny*r1*o1*1.5);x.lineTo(c-nx*r2*o1*1.5,d-ny*r2*o1*1.5);x.stroke();x.restore()}};
  const poly=(p,fill,lw=1.3)=>{x.beginPath();x.moveTo(p[0],p[1]);for(let k=2;k<p.length;k+=2)x.lineTo(p[k],p[k+1]);x.closePath();x.lineWidth=lw;x.strokeStyle='#0a0908';x.stroke();x.fillStyle=fill;x.fill()};
- const ell=(cx,cy,rx,ry,fill,ol)=>{x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);if(ol){x.lineWidth=1.3;x.strokeStyle=ol;x.stroke()}x.fillStyle=fill;x.fill()};
+ const ell=(cx,cy,rx,ry,fill,ol)=>{x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);if(ol){x.lineWidth=1.3;x.strokeStyle=ol;x.stroke()}x.fillStyle=fill;x.fill();
+  if(HQ&&rx>=2.5){x.fillStyle='rgba(255,246,225,.22)';x.beginPath();x.ellipse(cx-rx*.32,cy-ry*.4,rx*.42,ry*.28,-.4,0,7);x.fill()}};
+ const HQ=SV.opt.fx!==0;
  const glow=(cx,cy,r,c)=>{x.save();x.globalCompositeOperation='lighter';const q=x.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,c+'aa');q.addColorStop(1,c+'00');x.fillStyle=q;x.fillRect(cx-r,cy-r,r*2,r*2);x.restore()};
  const ik=(s,h,l1,l2,dn)=>{const dx=h[0]-s[0],dy=h[1]-s[1],d=Math.min(Math.hypot(dx,dy),l1+l2-.01),a=Math.atan2(dy,dx),c=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));const e=a+c*dn;return[s[0]+Math.cos(e)*l1,s[1]+Math.sin(e)*l1]};
  x.save();x.scale(f,1);let aim=o.aim;if(f<0)aim=Math.PI-aim;aim=Math.atan2(Math.sin(aim),Math.cos(aim));
@@ -2001,7 +2050,7 @@ function showDaily(r){const st=SV.daily.streak|0,idx=(st-1)%7;$('dlt').textConte
  $('daily').classList.remove('hide')}
 $('dlx').onclick=()=>$('daily').classList.add('hide');$('dlch').onclick=()=>{$('daily').classList.add('hide');openChal()};
 // jaunumi
-const NEWS=[['29.11.2026','Rūsas fronte 4.17',['Asāka grafika: kauja tiek zīmēta augstā izšķirtspējā, tāpēc karavīri, ieroči un teksts ir skaidrāki.','Jauni efekti: sprādzienu triecienvilnis, gaisma no šāvieniem un sprādzieniem, mīksti dūmi, kvēlojošas dzirksteles.','Uzlaboti vārdu un dzīvības josliņas, HUD paneļi un izvēlņu pogas.','Ja dators kļūst lēns, iestatījumos izvēlies Efektu kvalitāte: Zema.']],['28.11.2026','Rūsas fronte 4.7',['Tuvināšanas pogas +, ⌂ un − ekrāna labajā malā.','Ikdienas balvas: nāc katru dienu un saņem monētas un banknotes.','Jaunumu, noteikumu un info logs.']],
+const NEWS=[['29.11.2026','Rūsas fronte 4.18',['Karavīriem ir apjomīga ēnošana un gaismas atspīdumi uz ķiveres, rokām un kājām.','Karšu tekstūras tiek zīmētas augstā izšķirtspējā, platformas un kastes met ēnas.','Atmosfēras migla, gaismas stari āra kartēs un krāsu korekcija.','Lielāki sprādzieni ar uguns bumbu, šķembām un sodrēju pēdām, kas lēnām izzūd. Pēc šāviena paliek dūmi.','Jauns izvēlņu izskats: spīdīgas pogas un cilnes, dziļāks fons un paneļi.']],['29.11.2026','Rūsas fronte 4.17',['Asāka grafika: kauja tiek zīmēta augstā izšķirtspējā, tāpēc karavīri, ieroči un teksts ir skaidrāki.','Jauni efekti: sprādzienu triecienvilnis, gaisma no šāvieniem un sprādzieniem, mīksti dūmi, kvēlojošas dzirksteles.','Uzlaboti vārdu un dzīvības josliņas, HUD paneļi un izvēlņu pogas.','Ja dators kļūst lēns, iestatījumos izvēlies Efektu kvalitāte: Zema.']],['28.11.2026','Rūsas fronte 4.7',['Tuvināšanas pogas +, ⌂ un − ekrāna labajā malā.','Ikdienas balvas: nāc katru dienu un saņem monētas un banknotes.','Jaunumu, noteikumu un info logs.']],
  ['28.11.2026','Rūsas fronte 4.6',['Jauns profils: līmeņa josla, apakšcilnes un ieroču raksturojums.','Discord poga ar tiešsaistes skaitu.']],
  ['27.11.2026','Rūsas fronte 4.2',['Banka ar spēles valūtu, laimes rats un klanu cilne.','Jauns ieroča skins „Rūsas leģenda”.']],
  ['26.11.2026','Rūsas fronte 4.0',['Konti datubāzē: segvārds un parole darbojas jebkurā datorā.','Tiešsaistes istabas, čats un privātās ziņas.']]];
@@ -2125,6 +2174,7 @@ function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;if(t-last>0||dt>0)
  if(state!=='over')update(dt);draw();requestAnimationFrame(loop)}
 addEventListener('resize',()=>fitDPR());
 for(const id of['pv','skc','ppcv','chc','clemb','lgart','whjack','wprev'])hdCanvas($(id));
+try{fitDPR()}catch(e){}
 demo();renderAll();requestAnimationFrame(loop);
 {const rem=localStorage.getItem('rfrem'),A=accs();if(rem&&A[rem]){useAcc(A[rem].n);enterGame()}else{$('lgn').value=rem||'';drawLgArt();if(!Object.keys(A).length)lgTab(1)}}
 }

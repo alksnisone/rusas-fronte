@@ -657,6 +657,56 @@ const ROOMS=[['Orbītas stacija',6,0,5],['Ūdenskritums',7,0,5],['Sasalusī aiza
 const BODIES=[{n:'Kājnieks',p:0,r:0,d:'Standarta ķivere, bruņuveste un brilles.'},{n:'Skauts',p:800,r:0,d:'Viegls tērps, cepure un sejas lakats.'},{n:'Smagais',p:2500,r:10,d:'Bieza bruņa, plecu plātnes un slēgta ķivere.'},{n:'Ēna',p:40,cur:'n',r:15,d:'Melns tērps ar kapuci un spīdošām acīm.'},{n:'Kiborgs',p:80,cur:'n',r:20,d:'Metāla korpuss ar vienu spīdošu aci.'}];
 const SKINS=[{n:'Komandas',c:null,p:0},{n:'Tuksnesis',c:'#c2a46a',p:600},{n:'Nakts',c:'#26262c',p:600},{n:'Purvs',c:'#5d6b3a',p:900},{n:'Zelts',c:'#e6c24a',p:30,cur:'n'}];
 const WP={1:[600,0],3:[4000,20],4:[800,5],5:[2200,15],6:[1500,10],7:[3000,15],8:[2500,15],9:[3500,25],10:[35,25,'n'],11:[1800,5],12:[50,30,'n'],13:[5000,20]};
+const WREQ={};
+// v4.27 jaunie ieroči: [nosaukums, grupa, veids, variants, bojājums, intervāls, aptvere, pārlāde, izkliede, skrotis, garums, monētas, banknotes, līmenis, prec., spēks, sprādz., papildus]
+const WGRP=['Pistoles','Mašīnpistoles','Bises','Triecienšautenes','Snaiperšautenes','Ložmetēji','Enerģijas ieroči','Raķešmetēji','Stihiju ieroči','Viduslaiku ieroči'];
+{const WG=[0,0,3,5,2,2,4,3,7,7,6,6,6,8];WEP.forEach((w,i)=>{if(w.g==null)w.g=WG[i]})}
+const NEWW=[
+ ['Vanags P9',0,'pi',0,28,.22,15,1.2,.025,1,15,700,1,3,1,1,1],
+ ['Bruņinieks 45',0,'pi',1,48,.25,7,1.5,.02,1,16,5600,8,17,4,7,3],
+ ['Rūsas Magnums',0,'pi',3,70,.45,6,1.8,.012,1,19,9800,14,28,8,10,4],
+ ['Ziemeļu Mauzers',0,'pi',2,62,.18,10,1.6,.015,1,20,14500,22,40,10,9,8],
+ ['Kabatas Zibsnis',1,'smg',0,11,.08,20,1.8,.08,1,18,630,0,3,1,1,1],
+ ['Skorpions',1,'smg',1,12,.09,30,2.3,.075,1,19,1575,1,4,2,1,1],
+ ['Kurzemes MP',1,'smg',2,14,.1,30,2.5,.06,1,22,1575,2,5,2,2,1],
+ ['Bungu MP',1,'smg',3,13,.1,71,3.2,.08,1,24,1838,2,6,2,3,1],
+ ['Ēnas MP-9',1,'smg',1,18,.11,16,2.3,.05,1,20,3100,3,12,4,4,2],
+ ['Klusais Lūsis',1,'smg',4,42,.12,25,2,.03,1,26,17500,42,51,10,10,10],
+ ['Sētas bise',2,'sg',0,9,.6,8,2.5,.14,7,24,1575,0,3,1,1,1],
+ ['Taktiskā bise',2,'sg',1,9,.45,7,2.5,.13,8,25,2100,1,5,1,3,1],
+ ['Bungu bise',2,'sg',2,11,.3,12,2,.15,7,24,3710,4,11,2,5,3],
+ ['Purva Kobra',2,'sg',3,13,.3,14,2,.14,8,25,7400,10,25,5,8,7],
+ ['Dzelzs SPAS',2,'sg',1,16,.35,8,1.8,.12,9,26,17710,28,41,8,10,10],
+ ['Vecā divstobrene',2,'sg',4,20,.8,2,2,.16,14,24,28980,37,51,9,10,10],
+ ['Kalašs',3,'ar',0,22,.15,30,2.5,.05,1,27,4340,4,11,3,4,3],
+ ['Strēlnieks M',3,'ar',1,23,.16,30,3,.045,1,28,3710,4,11,3,4,3],
+ ['Buļļa AUG',3,'ar',2,28,.15,35,3,.035,1,26,4900,6,15,4,5,4,{sc:1}],
+ ['Smilšu SCAR',3,'ar',3,32,.2,30,3.2,.035,1,28,5460,5,15,4,5,4],
+ ['Smaragda Griezējs',3,'ar',4,36,.18,20,2,.03,1,29,6790,11,21,6,6,6,{en:'#3affb0'}],
+ ['Ribu kara šautene',3,'ar',5,48,.16,45,2.5,.03,1,31,12000,18,35,10,10,9],
+ ['Mežsarga šautene',4,'sn',0,70,1,6,1.5,.006,1,32,7200,9,21,8,5,4],
+ ['Ozola WA',4,'sn',1,95,1,6,1.7,.004,1,31,14000,20,31,10,7,8],
+ ['Draguns',4,'sn',2,105,.9,10,1.5,.004,1,34,14840,25,35,10,8,9],
+ ['Lielais Barets',4,'sn',3,160,1.4,5,2.5,.002,1,36,21210,39,51,10,10,10],
+ ['Stepes RPD',5,'mg',0,18,.085,60,3.5,.09,1,30,4935,6,15,3,6,4],
+ ['Lauka M60',5,'mg',1,19,.09,75,3.5,.09,1,31,4935,6,15,3,6,4],
+ ['Zāģis 42',5,'mg',2,22,.06,100,4,.1,1,32,11000,16,30,6,10,8],
+ ['Rotējošais Pērkons',5,'mg',3,20,.04,200,5,.11,1,34,19000,30,45,8,10,10],
+ ['Jonu karabīne',6,'en',0,34,.16,24,2.2,.015,1,26,8000,12,20,6,5,5,{en:'#5affd0'}],
+ ['Saules lielgabals',6,'en',1,120,1.1,4,2.6,.006,1,32,16000,26,38,10,8,10,{en:'#ffd23a'}],
+ ['Tumsas lāzers',6,'en',2,34,.08,40,2.8,.012,1,28,20000,34,48,10,10,10,{en:'#c04aff'}],
+ ['Dvīņu raķetene',7,'rk',0,0,.9,2,2.6,.01,1,32,9000,15,30,4,8,10,{ex:1}],
+ ['Pērkona mīnmetējs',7,'rk',1,0,.5,8,3,.03,1,26,16000,26,42,6,10,10,{ex:1,gr:1}],
+ ['Ledus šļūtene',8,'el',0,6,.07,70,2.8,.12,2,26,8500,12,24,5,7,8,{fl:1,en:'#8adfff'}],
+ ['Indes smidzinātājs',8,'el',1,8,.07,80,2.8,.12,2,27,12000,18,33,6,9,10,{fl:1,en:'#7aff3a'}],
+ ['Zibens spiets',8,'el',2,26,.1,30,2.6,.08,3,28,17000,28,44,9,10,10,{en:'#7ad8ff'}],
+ ['Medību arbalets',9,'bow',0,60,1,1,1.2,.006,1,26,2400,3,8,3,3,1],
+ ['Bruņinieka loks',9,'bow',1,45,.6,1,.5,.01,1,24,5200,7,18,6,6,2],
+ ['Kara arbalets',9,'bow',2,110,1,3,1.8,.004,1,30,15000,24,36,10,10,8]];
+{const CL={pi:0,smg:1,ar:1,en:1,sg:2,sn:3,bow:3,mg:4,rk:4,el:4},SP={pi:1600,smg:1600,ar:1900,sg:1300,sn:2700,mg:1700,en:3000,rk:900,el:650,bow:1500},PR={pi:380,smg:300,ar:420,sg:140,sn:650,mg:330,en:450,rk:450,el:180,bow:550};
+ for(const d of NEWW){const[nm,gr,k,v,dmg,rate,mag,rel,spr,pel,len,pc,pn,lv,a,st,ex,xt]=d,i=WEP.length;
+  WEP.push({n:nm,c:CL[k],g:gr,k,v,dmg,rate,spr,mag,rel,spd:SP[k],pel,len,snd:k==='sn'?3000:k==='sg'?800:k==='en'?4000:1800,pref:PR[k],...(xt||{})});
+  WP[i]=[pc,lv];WREQ[i]=[pc,pn,lv,{acc:a,str:st,ex}]}}
 const SHOP=[...Object.keys(WP).map(i=>({id:'w'+i,n:WEP[i].n,cat:WEP[i].c,p:WP[i][0],r:WP[i][1],cur:WP[i][2],wi:+i})),
  {id:'arm',n:'Bruņuveste',d:'Plus 25 veselības.',p:2000,r:0,cat:5},{id:'gr3',n:'Granātu soma',d:'Trīs granātas divu vietā.',p:1200,r:0,cat:5},{id:'mn4',n:'Mīnu kaste',d:'Četras mīnas divu vietā.',p:1500,r:10,cat:5},
  ...SKINS.slice(1).map((s,i)=>({id:'s'+(i+1),n:'Ķivere: '+s.n,d:'Tava ķivere šajā krāsā.',p:s.p,cur:s.cur,r:0,sw:s.c,cat:6}))];
@@ -724,13 +774,14 @@ async function sbLB(){if(!SB)return;try{const r=await SB.from('rf_leaderboard').
 // admina iestatījumi no datubāzes: ieroču cenas, prasības, jaunumi
 // v4.25 ieroču prasības: [monētas, banknotes, līmenis, precizitāte, spēks, sprādzieni]
 // katram ierocim 3 prasmes pēc loģikas: [monētas, banknotes, līmenis, {prasme: punkti}] (punktu summa nepārsniedz līmeni)
-const WREQ={1:[600,0,3,{acc:1,str:1,ex:1}],3:[4000,4,20,{acc:4,str:8,ex:2}],4:[800,0,5,{acc:1,str:3,ex:1}],5:[2200,2,15,{acc:2,str:6,ex:2}],6:[1500,1,10,{acc:6,str:3,ex:1}],7:[3000,3,15,{acc:6,str:5,ex:2}],8:[2500,3,15,{acc:2,str:4,ex:7}],9:[3500,4,25,{acc:3,str:5,ex:8}],10:[2500,35,25,{acc:7,str:3,ex:5}],11:[1800,0,5,{acc:3,str:1,ex:1}],12:[6000,50,30,{acc:8,str:6,ex:6}],13:[5000,5,20,{acc:2,str:6,ex:6}]};
+Object.assign(WREQ,{1:[600,0,3,{acc:1,str:1,ex:1}],3:[4000,4,20,{acc:4,str:8,ex:2}],4:[800,0,5,{acc:1,str:3,ex:1}],5:[2200,2,15,{acc:2,str:6,ex:2}],6:[1500,1,10,{acc:6,str:3,ex:1}],7:[3000,3,15,{acc:6,str:5,ex:2}],8:[2500,3,15,{acc:2,str:4,ex:7}],9:[3500,4,25,{acc:3,str:5,ex:8}],10:[2500,35,25,{acc:7,str:3,ex:5}],11:[1800,0,5,{acc:3,str:1,ex:1}],12:[6000,50,30,{acc:8,str:6,ex:6}],13:[5000,5,20,{acc:2,str:6,ex:6}]});
 const SKN=k=>(SKL.find(z=>z[0]===k)||[k,k])[1];
 const WRK=[['acc','Precizitāte'],['str','Spēks'],['hp','Izturība'],['def','Aizsardzība'],['ex','Sprādzieni'],['luck','Veiksme']];
 const wSk=it=>it&&it.sk?WRK.map(([k])=>[k,it.sk[k]|0]).filter(([k,v])=>v>0||k==='acc'||k==='str'||k==='ex'):[];
 function wDefaults(){for(const it of SHOP){if(it.wi==null)continue;const d=WREQ[it.wi];if(!d)continue;it.p=d[0];it.pn=d[1];it.r=d[2];it.cur=undefined;it.sk={...d[3]}}}
 function wMiss(it){const m=[];if(!it)return m;const L=rankInfo(SV.xp).i;if(L<(it.r|0))m.push(it.r+'. līmenis');for(const[k,v]of wSk(it))if(sk(k)<v)m.push(SKN(k)+' '+v);if((SV.coins|0)<(it.p|0))m.push((it.p-(SV.coins|0))+' monētas');if((SV.notes|0)<(it.pn|0))m.push((it.pn-(SV.notes|0))+' banknotes');return m}
 function wReqDl(it){const L=rankInfo(SV.xp).i,c=ok=>ok?'#f2e6d0':'#ff7a5a';const L2=wSk(it);return L2.length?L2.map(([k,v])=>`<dt>${SKN(k)}</dt><dd style="color:${c(sk(k)>=v)}">${v}</dd>`).join(''):'<dt>Nav</dt><dd></dd>'}
+const wlv=i=>{const it=SHOP.find(z=>z.wi===i);return it?it.r|0:0};
 function wBuy(it){if(!it||owns(it.id)||wMiss(it).length)return false;SV.coins=(SV.coins|0)-(it.p|0);SV.notes=(SV.notes|0)-(it.pn|0);SV.own[it.id]=1;save();renderAll();return true}
 wDefaults();
 let CFGN=0;function applyCfg(c){if(!c||typeof c!=='object')return;const w=c.w&&typeof c.w==='object'?c.w:{};
@@ -1469,7 +1520,7 @@ function drawHud(){const HH=SV.opt.hh===1&&state==='play';if(HH)g.globalAlpha=0;
  if(mode===2)for(const f of FL){const sx=f.x-cam.x,sy=f.y-60-cam.y;if(sx>0&&sx<VW&&sy>0&&sy<VH)continue;const cx=Math.max(24,Math.min(VW-24,sx)),cy=Math.max(90,Math.min(VH-110,sy));
   g.fillStyle=T[f.t].c;g.beginPath();g.arc(cx,cy,10,0,7);g.fill();txt(f.home?'mājās':f.c?'nests':'nomests',cx,cy+26,13,T[f.t].c,'center')}
  if(!P1)return;const s=P1,w=WEP[s.wep],bx=6,by=VH-82;
- for(let i=0;i<WEP.length;i++){const o=owns('w'+i),x=bx+10+i*25;txt(String(i+1),x,by-10,15,i===s.wep?'#ffb347':o?'#e9a23b':'#5a544a','center');
+ const OWL=WEP.map((q,i)=>i).filter(i=>owns('w'+i)).slice(0,20);for(let j=0;j<OWL.length;j++){const i=OWL[j],o=1,x=bx+10+j*25;txt(String(j+1),x,by-10,15,i===s.wep?'#ffb347':o?'#e9a23b':'#5a544a','center');
   if(i===s.wep){g.fillStyle='#e9822b';g.beginPath();g.moveTo(x-8,by-40);g.lineTo(x+8,by-40);g.lineTo(x,by-30);g.fill()}}
  pan(bx,by,150,76);g.save();g.translate(bx+42,by+30);g.scale(2.3,2.3);g.filter='brightness(1.25)';gunS(w,SV.wsk[s.wep]);g.filter='none';g.restore();inset(bx+18,by+52,114,20);txt(`${w.n} · ${Math.round(w.dmg*w.pel*.9)}–${Math.round(w.dmg*w.pel*1.1)}`,bx+75,by+68,14,'#e9a23b','center');
  const bar=(x,y,p,c1,c2,label,ic)=>{pan(x,y,262,36);ic(x+16,y+18);const bg=gcache('b'+y+c1+c2,()=>{const q=g.createLinearGradient(0,y+7,0,y+29);q.addColorStop(0,c1);q.addColorStop(1,c2);return q});g.fillStyle='#050505';g.fillRect(x+30,y+7,130,22);g.fillStyle=bg;g.fillRect(x+31,y+8,128*Math.max(0,Math.min(1,p)),20);
@@ -1628,12 +1679,12 @@ function openPP(peer){const p=lobbyPeers.find(q=>q.peer===peer);if(!p)return;con
  const K=num(st.k,0)|0,D=num(st.d,0)|0,G=num(st.g,0)|0,Wn=num(st.w,0)|0,kd=(K/Math.max(1,D)).toFixed(2),dl=a=>a.map(([t,v])=>`<dt>${t}</dt><dd>${esc(typeof v==='string'?v:num(v,0)|0)}</dd>`).join('');
  $('ppst').innerHTML=dl([['Nogalināti',K],['Krita',D],['N/K attiecība',kd],['Kaujas',G],['Uzvaras',Wn],['Sagrābti karogi',st.caps]]);
  const ow=typeof pf.ow==='string'?pf.ow:'',wk=Array.isArray(pf.wk)?pf.wk:[];let sel=2;
- const weps=()=>{$('ppbody').innerHTML=`<div class="wgrid">${WEP.map((w,i)=>`<button data-pw="${i}" class="${i===sel?'on':''} ${ow[i]==='1'?'':'no'}" title="${w.n}"><canvas width="120" height="40"></canvas><span>${num(wk[i],0)|0}</span></button>`).join('')}</div>
-  <div class="ppwl">${WEP.map((w,i)=>{const it=SHOP.find(z=>z.wi===i),acc=Math.max(5,Math.round(100-w.spr*400)),mn=w.ex?'—':Math.round(w.dmg*w.pel*.9),mx=w.ex?'—':Math.round(w.dmg*w.pel*1.1),o=ow[i]==='1';
-   return`<div class="ppwi${i===sel?' sel':''}" data-pwi="${i}"><div><canvas width="600" height="170"></canvas><div class="wacc">${ICO.acc()}<b>${acc}</b><span class="wn">${w.n}</span><span class="pr">${ICO.coin()}${it?it.p|0:0}</span><span class="pr" style="color:#9be05a">${ICO.note()}${it?it.pn|0:0}</span></div></div>
+ const weps=()=>{$('ppbody').innerHTML=`<div class="wgrid">${WEP.map((w,i)=>ow[i]!=='1'&&i!==sel?'':`<button data-pw="${i}" class="${i===sel?'on':''} ${ow[i]==='1'?'':'no'}" title="${w.n}"><canvas width="120" height="40" data-g="${i}"></canvas><span>${num(wk[i],0)|0}</span></button>`).join('')}</div>
+  <div class="ppwl">${WEP.map((w,i)=>{if(ow[i]!=='1'&&i!==sel)return'';const it=SHOP.find(z=>z.wi===i),acc=Math.max(5,Math.round(100-w.spr*400)),mn=w.ex?'—':Math.round(w.dmg*w.pel*.9),mx=w.ex?'—':Math.round(w.dmg*w.pel*1.1),o=ow[i]==='1';
+   return`<div class="ppwi${i===sel?' sel':''}" data-pwi="${i}"><div><canvas width="600" height="170" data-g="${i}"></canvas><div class="wacc">${ICO.acc()}<b>${acc}</b><span class="wn">${w.n}</span><span class="pr">${ICO.coin()}${it?it.p|0:0}</span><span class="pr" style="color:#9be05a">${ICO.note()}${it?it.pn|0:0}</span></div></div>
    <div><h4>Raksturojums</h4><dl><dt>Min. bojājums:</dt><dd>${mn}</dd><dt>Maks. bojājums:</dt><dd>${mx}</dd><dt>Aptvere:</dt><dd>${w.mag}</dd><dt>Pārlādēšana:</dt><dd>${w.rel} s</dd><dt>Šāvienu intervāls:</dt><dd>${w.rate} s</dd></dl></div>
    <div><h4>Prasības</h4><dl>${wSk(it).map(([k,v])=>`<dt>${SKN(k)}</dt><dd>${v}</dd>`).join('')}<dt>Līmenis:</dt><dd>${it?it.r:0}</dd><dt>Statuss:</dt><dd style="color:${o?'#9be05a':'#e0a060'}">${o?'ir':'nav'}</dd></dl></div></div>`}).join('')}</div>`;
-  $('ppbody').querySelectorAll('.wgrid canvas').forEach((cc,i)=>gunIcon(cc,i,0));$('ppbody').querySelectorAll('.ppwi canvas').forEach((cc,i)=>gunIcon(cc,i,0));
+  $('ppbody').querySelectorAll('canvas[data-g]').forEach(cc=>gunIcon(cc,+cc.dataset.g,0));
   $('ppbody').querySelector('.wgrid').onclick=e=>{const b=e.target.closest('[data-pw]');if(!b)return;sel=+b.dataset.pw;$('ppbody').querySelectorAll('[data-pw]').forEach(z=>z.classList.toggle('on',+z.dataset.pw===sel));$('ppbody').querySelectorAll('[data-pwi]').forEach(z=>z.classList.toggle('sel',+z.dataset.pwi===sel));const el=$('ppbody').querySelector(`[data-pwi="${sel}"]`),L=$('ppbody').querySelector('.ppwl');if(el&&L)L.scrollTop=el.offsetTop-L.offsetTop}};
  const MD=[['🎖️','Pirmās asinis','1 nogalinājums',K>=1],['🔫','Strēlnieks','100 nogalinājumi',K>=100],['💀','Iznīcinātājs','1000 nogalinājumi',K>=1000],['🏆','Uzvarētājs','10 uzvaras',Wn>=10],['👑','Komandieris','100 uzvaras',Wn>=100],['🔥','Nenoturams','5 pēc kārtas',(num(st.best,0)|0)>=5],['⚡','Leģenda','8 pēc kārtas',(num(st.best,0)|0)>=8],['🚩','Karognesis','10 sagrābti karogi',(num(st.caps,0)|0)>=10],['🛡️','Aizstāvis','10. vilnis',(num(st.wave,0)|0)>=10],['⭐','Veterāns','30. līmenis',ri.i>=30]];
  const tab=t=>{$('pptabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.q===t));$('ppxs').classList.toggle('on',t==='s');$('ppin').classList.toggle('on',t==='i');
@@ -1859,6 +1910,40 @@ function gunHD(x,i,sk){const pl=(WSK[sk|0]||WSK[0]).pal;let M=['#1e2124','#33383
   x.strokeStyle='#151515';x.lineWidth=4;x.beginPath();x.moveTo(150,74);x.quadraticCurveTo(160,90,190,60);x.stroke();
   box(126,60,34,38,8,met(60,98,['#4a0a06','#8a1a10','#c83a24','#ff9a80']));x.fillStyle='rgba(255,255,255,.4)';x.fillRect(130,64,4,28);box(134,54,18,8,2,met(54,62));
   x.fillStyle='#f0d040';x.fillRect(130,80,26,6);x.fillStyle='#151515';for(let k=0;k<4;k++)x.fillRect(132+k*6,80,3,6);screws([78,44]);break}
+ default: { const w=WEP[i]||{},k=w.k||'ar',v=w.v|0,E=w.en||'#ff8a30',wd=(v%2===0)&&(k==='ar'||k==='sg'||k==='sn'||k==='bow'||k==='mg'),glow=(cx,cy,r)=>{x.save();x.globalCompositeOperation='lighter';const q=x.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,E+'cc');q.addColorStop(1,E+'00');x.fillStyle=q;x.fillRect(cx-r,cy-r,r*2,r*2);x.restore()};
+  const woodSt=(y0,y1)=>{const q=x.createLinearGradient(0,y0,0,y1);q.addColorStop(0,Wd[2]);q.addColorStop(.5,Wd[1]);q.addColorStop(1,Wd[0]);return q};
+  const stock=(t)=>{if(t==='wood'){path([14,40,92,36,92,60,30,72,12,70],woodSt(36,72));grain(16,40,70,28)}else if(t==='poly'){path([12,38,92,36,92,58,40,62,28,74,12,74],poly(36,74));box(14,40,10,30,3,met(40,70))}else if(t==='skel'){x.lineWidth=5;x.strokeStyle=M[1];x.beginPath();x.moveTo(92,42);x.lineTo(22,44);x.lineTo(20,68);x.lineTo(92,56);x.stroke();x.lineWidth=1.2;x.strokeStyle='#050505';x.stroke();box(14,40,10,32,3,met(40,72))}};
+  const mag=(t,a)=>{if(t==='curve')path([a,60,a+18,60,a+26,94,a+8,98],met(60,98));else if(t==='str')box(a,60,15,32,2,met(60,92));else if(t==='drum'){x.beginPath();x.arc(a+10,76,17,0,7);F(met(59,93));x.fillStyle='rgba(255,255,255,.15)';x.beginPath();x.arc(a+6,72,6,0,7);x.fill()}else if(t==='box')box(a,60,36,26,3,met(60,86,P.concat([P[2]])));};
+  if(k==='pi'){const L=v===3?1.25:v===2?1.2:1,W2=110*L;if(v===2)box(146,50,18,40,3,met(50,90));box(80,30,W2,22,4,met(30,52));for(let q=0;q<6;q++){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(88+q*5,34,2,14)}barrel(80+W2,34,v===3?26:10,11);sight(70+W2-6,30);box(84,50,W2-14,11,3,poly(50,61));path([88,56,126,56,118,96,80,96],v===1||v===3?woodSt(56,96):poly(56,96));if(v===1||v===3)grain(86,60,34,32);guard(124,58,34);if(v===3){x.beginPath();x.arc(138,44,14,0,7);F(met(30,58));for(let q=0;q<6;q++){x.fillStyle='#0a0a0a';x.beginPath();x.arc(138+Math.cos(q)*8,44+Math.sin(q)*8,2.2,0,7);x.fill()}}screws([100,64,108,80]);break}
+  if(k==='bow'){box(40,46,210,12,4,woodSt(46,58));grain(44,46,200,12);path([90,56,124,56,118,92,88,92],woodSt(56,92));guard(122,58,30);
+   x.lineWidth=7;x.strokeStyle=v===1?Wd[1]:M[1];x.beginPath();x.moveTo(235,52);x.quadraticCurveTo(262,24,250,4);x.moveTo(235,52);x.quadraticCurveTo(262,80,250,98);x.stroke();x.lineWidth=1.2;x.strokeStyle='#050505';x.stroke();
+   x.strokeStyle='#e8e0d0';x.lineWidth=1.2;x.beginPath();x.moveTo(250,4);x.lineTo(150,52);x.lineTo(250,98);x.stroke();box(150,49,120,5,2,met(49,54));path([270,46,286,51.5,270,57],met(46,57));
+   if(v===2){scope(110,26,60)}break}
+  if(k==='rk'){box(16,30,256,30,14,met(30,60,v?['#2a3220','#3e4a2e','#5a6a40','#8a9a6a']:M));box(264,26,22,38,6,met(26,64));x.fillStyle='#050505';x.beginPath();x.ellipse(286,45,4,15,0,0,7);x.fill();
+   if(v===0){box(16,58,256,24,10,met(58,82));x.fillStyle='#050505';x.beginPath();x.ellipse(286,70,3,10,0,0,7);x.fill()}
+   path([110,58,140,58,134,96,104,96],poly(58,96));guard(138,58,28);box(150,16,40,14,4,met(16,30));x.fillStyle='#ff4a3a';x.fillRect(186,20,3,6);screws([40,44,240,44]);break}
+  if(k==='el'){box(60,40,190,20,6,met(40,60));box(240,44,46,10,3,met(44,54));box(74,8,90,32,14,met(8,40,[E,E,E,E]));x.fillStyle='rgba(255,255,255,.35)';x.fillRect(84,12,70,5);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(84,32,70,4);
+   x.lineWidth=3;x.strokeStyle=M[1];x.beginPath();x.moveTo(160,30);x.quadraticCurveTo(200,30,220,44);x.stroke();path([110,58,142,58,134,96,102,96],poly(58,96));guard(140,58,28);path([40,42,62,40,62,64,30,70],poly(40,70));glow(286,49,22);
+   if(v===2){for(let q=0;q<4;q++){x.strokeStyle=E;x.lineWidth=2;x.beginPath();x.arc(180+q*16,50,9,0,7);x.stroke()}}break}
+  // pistoles-ložmetēji / šautenes / bises / snaiperes / enerģija: kopējs korpuss
+  const bl=k==='sn'?78:k==='sg'?62:k==='mg'?66:k==='smg'?26:k==='en'?44:50,rx=k==='smg'?100:92,rw=k==='smg'?84:k==='mg'?96:84;
+  if(k==='smg'){if(v===1||v===4)stock('skel');else if(v===2)stock('poly');else if(v===3)stock('wood')}
+  else if(k==='en'){path([20,38,rx,36,rx,62,36,70,20,68],met(36,70,P.concat([P[2]])))}
+  else stock(wd?'wood':v===3&&k!=='sn'?'skel':'poly');
+  const rcol=k==='en'||w.en?met(34,62,['#1a2224','#2a3a3e','#3a5258','#8ab0b8']):met(34,62);
+  box(rx,34,rw,26,4,rcol);for(let q=0;q<4;q++){x.fillStyle='rgba(0,0,0,.3)';x.fillRect(rx+10+q*8,40,4,12)}
+  const hx=rx+rw;if(k!=='smg'||v===2)box(hx,38,k==='sg'?50:44,18,3,wd?woodSt(38,56):poly(38,56));
+  const bx=hx+(k==='smg'&&v!==2?0:k==='sg'?50:44);barrel(bx,41,bl,8);if(bx+bl<294)box(bx+bl-4,39,8,12,2,met(39,51));
+  if(k==='sg'){box(hx+2,54,bl+40,8,3,met(54,62));if(v===0||v===4)box(hx+6,52,46,12,4,woodSt(52,64));if(v===4){barrel(bx,48,bl,7)}}
+  if(k==='mg'){box(bx+bl-30,50,4,40,1,met(50,90));box(bx+bl-24,50,4,40,1,met(50,90));box(hx+4,24,40,10,3,met(24,34));if(v===3){for(let q=0;q<4;q++)barrel(bx-10,37+q*4,bl+10,3)}}
+  if(k==='smg'&&v===4)box(bx+bl-6,38,50,14,5,met(38,52));
+  if(k==='en'){for(let q=0;q<4;q++)box(hx+4+q*10,30,6,30,2,met(30,60,[E,E,E,'#ffffff']));glow(bx+bl,45,22);x.fillStyle=E;x.globalAlpha=.6;x.fillRect(rx+8,50,rw-16,3);x.globalAlpha=1}
+  if(w.en&&k==='ar'){x.fillStyle=E;x.fillRect(rx+6,36,rw-12,3);glow(rx+rw/2,38,18)}
+  const mt=k==='sg'?null:k==='mg'?(v%2?'drum':'box'):k==='smg'?(v===3?'drum':'str'):k==='sn'?'str':k==='en'?'str':(v===0?'curve':'str');if(mt)mag(mt,rx+(k==='smg'?18:26));
+  path([rx+50,56,rx+72,56,rx+66,96,rx+44,96],wd&&k!=='smg'?woodSt(56,96):poly(56,96));guard(rx+68,58,28);
+  if(k==='sn'||w.sc||(k==='ar'&&v>=4))scope(rx+10,16,72);else if(k==='ar'&&v===1){box(rx+20,22,50,10,3,met(22,32))}else rail(rx+8,30,rw-16);
+  if(k==='sn'||k==='mg'&&v<2){x.lineWidth=3;x.strokeStyle=M[1];x.beginPath();x.moveTo(bx+20,48);x.lineTo(bx+4,90);x.moveTo(bx+20,48);x.lineTo(bx+36,90);x.stroke()}
+  screws([rx+12,40,rx+rw-12,40]);break}
  }
  x.restore()}
 // spēles ieroča sprite no HD zīmējuma, salāgots ar veco formu pēc robežām
@@ -2047,16 +2132,16 @@ function gunIcon(c,i,sk){const q=WEP[i],W=c.width,H=c.height,hd=W>=200||i>=10,x=
  const E=document.createElement('canvas');E.width=W;E.height=H;const e=E.getContext('2d');e.drawImage(O,0,0);e.globalCompositeOperation='source-in';e.fillStyle='rgba(255,255,255,.55)';e.fillRect(0,0,W,H);
  x.save();x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=W/40;x.shadowOffsetX=W/90;x.shadowOffsetY=W/60;x.drawImage(O,0,0);x.restore();
  x.drawImage(E,0,-Math.max(1,W/300));x.drawImage(L,0,0)}
-function renderWeps(){const w=$('wgrid');if(!w)return;w.innerHTML=WEP.map((q,i)=>`<button data-w="${i}" class="${i===wSel?'on':''} ${owns('w'+i)?'':'no'}" title="${q.n}"><canvas width="120" height="40"></canvas><span>${SV.wk[i]|0}</span></button>`).join('');
- w.querySelectorAll('canvas').forEach((c,i)=>gunIcon(c,i));
- const L=$('wdet');L.innerHTML=WEP.map((q,i)=>{const it=SHOP.find(z=>z.wi===i),acc=Math.max(5,Math.round(100-q.spr*400)),mn=q.ex?'—':Math.round(q.dmg*q.pel*.9),mx=q.ex?'—':Math.round(q.dmg*q.pel*1.1),ow=owns('w'+i);
+function renderWeps(){const w=$('wgrid');if(!w)return;const OW=WEP.map((q,i)=>i).filter(i=>owns('w'+i)||i===wSel);w.innerHTML=OW.map(i=>{const q=WEP[i];return`<button data-w="${i}" class="${i===wSel?'on':''} ${owns('w'+i)?'':'no'}" title="${q.n}"><canvas width="120" height="40" data-g="${i}"></canvas><span>${SV.wk[i]|0}</span></button>`}).join('');
+ w.querySelectorAll('canvas').forEach(c=>gunIcon(c,+c.dataset.g));
+ const L=$('wdet');L.innerHTML=OW.map(i=>{const q=WEP[i];const it=SHOP.find(z=>z.wi===i),acc=Math.max(5,Math.round(100-q.spr*400)),mn=q.ex?'—':Math.round(q.dmg*q.pel*.9),mx=q.ex?'—':Math.round(q.dmg*q.pel*1.1),ow=owns('w'+i);
   return`<div class="pwe${i===wSel?' sel':''}" data-pwe="${i}"><div class="pwt"><canvas width="600" height="200"></canvas><div class="pwc"><h4>Raksturojums</h4><dl><dt>Min. bojājums:</dt><dd>${mn}</dd><dt>Maks. bojājums:</dt><dd>${mx}</dd><dt>Aptvere:</dt><dd>${q.mag}</dd><dt>Pārlādēšana:</dt><dd>${q.rel}s</dd><dt>Šāvienu intervāls:</dt><dd>${q.rate}s</dd></dl></div>
    <div class="pwc"><h4>Prasības</h4><dl>${wReqDl(it)}</dl><div class="pwlv"><span>Līmenis:</span><b>${it?it.r:0}</b></div></div></div>
    <div class="pwb"><span class="pwa">${ICO.acc()}<b>${acc}</b></span><span class="pwn">${q.n}</span><span class="pbx">${ICO.coin()}<b>${it?it.p|0:0}</b></span><span class="pbx">${ICO.note()}<b>${it?it.pn|0:0}</b></span>${ow?`<button data-wgo="${i}">Skini</button>`:(()=>{const ms=wMiss(it);return`<button data-wbuy="${i}" ${ms.length?'disabled':''} title="${ms.length?'Trūkst: '+esc(ms.join(', ')):'Pirkt'}">Pirkt</button>`})()}</div></div>`}).join('');
- L.querySelectorAll('.pwe canvas').forEach((c,i)=>gunIcon(c,i));const se=L.querySelector('.pwe.sel');if(se)L.scrollTop=se.offsetTop-L.offsetTop}
+ L.querySelectorAll('.pwe').forEach(e=>gunIcon(e.querySelector('canvas'),+e.dataset.pwe));const se=L.querySelector('.pwe.sel');if(se)L.scrollTop=se.offsetTop-L.offsetTop}
 let shc=0,shw=0;const SCN=['Pistoles','Revolveri','Automāti','Ložmetēji','Bises','Dubultbises','Snaiperšautenes','Kaujas šautenes','Raķešmetēji','Granātmetēji','Plazmas ieroči','Lāzerieroči','Elektriskie ieroči','Liesmmetēji'];
 function shopNav(){const wc=shc<CATS.length;$('shc').innerHTML=[['Ieroči',wc?shc:0,wc],['Aprīkojums',CATS.length,shc===CATS.length],['Ķiveres',CATS.length+1,shc===CATS.length+1],['Kosmētika (skini)',SHC.length-1,shc===SHC.length-1]].map(([n,c,on])=>`<button data-c="${c}" class="${on?'on':''}">${n}</button>`).join('');
- $('shcat').innerHTML=SCN.map((c,i)=>`<button data-wi="${i}" class="${wc&&i===shw?'on':''}"><span>${c}</span><canvas width="120" height="40" data-g="${i}"></canvas></button>`).join('');$('shcat').querySelectorAll('canvas').forEach(c=>gunIcon(c,+c.dataset.g))}
+ const gF=gi=>{let b=-1;WEP.forEach((q,i)=>{if(q.g===gi&&(b<0||(wlv(i)<wlv(b))))b=i});return b};$('shcat').innerHTML=WGRP.map((c,gi)=>{const f0=gF(gi);return f0<0?'':`<button data-wi="${f0}" class="${wc&&WEP[shw]&&WEP[shw].g===gi?'on':''}"><span>${c}</span><canvas width="120" height="40" data-g="${f0}"></canvas></button>`}).join('');$('shcat').querySelectorAll('canvas').forEach(c=>gunIcon(c,+c.dataset.g))}
 function renderWsk(){shopNav();const sh=$('shop');sh.className='wsk';
  const own=(w,k)=>k===0||!!SV.own['k'+w+'_'+k];
  sh.innerHTML=`<div><div class="seg" id="wskw">${WEP.map((q,i)=>`<button data-ww="${i}" class="${i===wskW?'on':''}">${q.n}</button>`).join('')}</div>
@@ -2068,7 +2153,7 @@ $('shop').addEventListener('click',e=>{if(shc!==SHC.length-1)return;const ww=e.t
  else if(e.target.id==='wskbuy'){const k=WSK[wskS],id='k'+wskW+'_'+wskS;if(wskS&&!SV.own[id]){if(wal(k)<k.p)return;pay(k);SV.own[id]=1}SV.wsk[wskW]=wskS;save();renderTop();renderWsk()}});
 let wskW=2,wskS=0;
 function renderShop(){if(shc===SHC.length-1){renderWsk();return}$('shop').className='shop';shopNav();const ri=rankInfo(SV.xp).i;
- const all=[...[0,2].map(i=>({id:'w'+i,n:WEP[i].n,cat:WEP[i].c,p:0,r:0,wi:i})),...SHOP].filter(it=>shc<CATS.length?it.wi!=null:it.cat===shc).sort((a,b)=>shc<CATS.length?a.wi-b.wi:0);
+ const all=[...[0,2].map(i=>({id:'w'+i,n:WEP[i].n,cat:WEP[i].c,p:0,r:0,wi:i})),...SHOP].filter(it=>shc<CATS.length?it.wi!=null:it.cat===shc).sort((a,b)=>shc<CATS.length?((WEP[a.wi].g-WEP[b.wi].g)||(wlv(a.wi)-wlv(b.wi))||a.wi-b.wi):0);
  if(shc<CATS.length){$('shop').className='shop shw';$('shop').innerHTML=all.map(it=>{const w=WEP[it.wi],o=owns(it.id)&&it.wi!==TRY,lock=ri<it.r,ms=wMiss(it),mn=w.ex?'—':Math.round(w.dmg*w.pel*.9),mx=w.ex?'—':Math.round(w.dmg*w.pel*1.1);
    return`<div class="wcard${it.wi===shw?' cur':''}" data-card="${it.wi}"><div class="wcl">${o?'<b class="spc">TEV IR</b>':lock?`<b class="spc lk">${it.r}. LĪMENIS</b>`:''}<canvas class="sgun" width="600" height="200" data-g="${it.wi}"></canvas><div class="wcb"><span class="acc">${ICO.acc()}<b>${Math.max(5,Math.round(100-w.spr*400))}</b></span><span class="wn">${w.n}</span><span class="pbx">${ICO.coin()}<b>${it.p|0}</b></span><span class="pbx">${ICO.note()}<b>${it.pn|0}</b></span></div></div>
    <div class="wcm"><h4>Raksturojums</h4><dl><dt>Min. bojājums:</dt><dd>${mn}</dd><dt>Maks. bojājums:</dt><dd>${mx}</dd><dt>Aptvere:</dt><dd>${w.mag}</dd><dt>Pārlādēšana:</dt><dd>${w.rel} s</dd><dt>Šāvienu intervāls:</dt><dd>${w.rate} s</dd></dl></div>
@@ -2198,7 +2283,7 @@ function showDaily(r){const st=SV.daily.streak|0,idx=(st-1)%7;$('dlt').textConte
  $('daily').classList.remove('hide')}
 $('dlx').onclick=()=>$('daily').classList.add('hide');$('dlch').onclick=()=>{$('daily').classList.add('hide');openChal()};
 // jaunumi
-const NEWS=[['29.11.2026','Rūsas fronte 4.26',['Katram ierocim ir prasības Precizitāte, Spēks un Sprādzieni, kā arī Līmenis, pēc ieroča veida: snaiperei visvairāk Precizitāte, ložmetējam Spēks, raķetenei un granātmetējam Sprādzieni.']],['29.11.2026','Rūsas fronte 4.25',['Ieročiem tagad ir prasības: līmenis un prasmes (Precizitāte, Spēks, Sprādzieni), kā arī cena gan monētās, gan banknotēs.','Pirkt var tikai tad, kad visas prasības ir izpildītas. Kas trūkst, ir parādīts sarkanā krāsā.','Ieroci var nopirkt arī tieši no Profila ieroču saraksta.']],['29.11.2026','Rūsas fronte 4.24',['Profilā zem ieroču režģa ir ritināms visu ieroču saraksts: bilde, raksturojums, prasības ar līmeni, precizitāte, nosaukums, cena monētās un banknotēs un poga.','Prasmju joslas ir spilgti zaļas, kā paraugā.']],['29.11.2026','Rūsas fronte 4.23',['Profils tagad ir ietvarots logs virs vestibila ar tādiem pašiem izmēriem un izvietojumu kā paraugā. Aizver to ar ✕.']],['29.11.2026','Rūsas fronte 4.22',['Cilne Profils ir pārkārtota kā spēlētāja logs: vārds un ID, karavīrs ar bultām, EXP josla, tipu saraksts ar pogu, prasmes ar − un +, statistika un pogas Papildu statistika un Segvārds un klans.','Profilā vairs nav čata, tāpēc ieroču daļa ir pilnībā redzama.']],['29.11.2026','Rūsas fronte 4.21',['Jauns spēlētāja profila logs: ID, liels portrets ar EXP joslu, EXP, līmeņa, monētu un banknošu lodziņi, prasmes un statistika ar pogām Papildu statistika un Spēlētāja info.','Profila apakšā ir cilnes Ieroči, Medaļas, Kosmētika un Statistika, ieroču režģis un ritināms ieroču saraksts ar raksturojumu, prasībām un cenu.']],['29.11.2026','Rūsas fronte 4.20',['Jaunas līmeņu zvaigznes: no baltas ar katru līmeni pamazām pārkrāsojas zilā (līdz 10.), tad zaļā, dzeltenā, oranžā, sarkanā, violetā un varavīksnes krāsā. 70. līmenis ir sudraba vairogs ar zvaigzni.','Par katru nogalinājumu uzreiz saņem EXP un monētas, un tās parādās virs tava karavīra. Par vienāda līmeņa pretinieku ir +1, par augstāka līmeņa pretinieku vairāk.','LEVEL UP ekrāna vidū ar monētu un banknošu balvu. XP josla piepildās un jaunajā līmenī sākas no nulles.','Līmeņu cena: 1. līmenim vajag 5 EXP, 2. līmenim 25, 3. līmenim 50, un tālāk katram nākamajam vajag par 100 vairāk.']],['29.11.2026','Rūsas fronte 4.19',['Kad karavīru nošauj, ķermenis aizlido pa gaisu, un asins pilieni atstāj traipus uz zemes.','Optimizācija: spēle nezīmē to, kas nav redzams, un vairs neveido gradientus katrā kadrā. Vestibila fons tiek zīmēts retāk.','Ja FPS krīt, izšķirtspēja pakāpeniski samazinās, līdz spēle atkal iet gludi.']],['29.11.2026','Rūsas fronte 4.18',['Karavīriem ir apjomīga ēnošana un gaismas atspīdumi uz ķiveres, rokām un kājām.','Karšu tekstūras tiek zīmētas augstā izšķirtspējā, platformas un kastes met ēnas.','Atmosfēras migla, gaismas stari āra kartēs un krāsu korekcija.','Lielāki sprādzieni ar uguns bumbu, šķembām un sodrēju pēdām, kas lēnām izzūd. Pēc šāviena paliek dūmi.','Jauns izvēlņu izskats: spīdīgas pogas un cilnes, dziļāks fons un paneļi.']],['29.11.2026','Rūsas fronte 4.17',['Asāka grafika: kauja tiek zīmēta augstā izšķirtspējā, tāpēc karavīri, ieroči un teksts ir skaidrāki.','Jauni efekti: sprādzienu triecienvilnis, gaisma no šāvieniem un sprādzieniem, mīksti dūmi, kvēlojošas dzirksteles.','Uzlaboti vārdu un dzīvības josliņas, HUD paneļi un izvēlņu pogas.','Ja dators kļūst lēns, iestatījumos izvēlies Efektu kvalitāte: Zema.']],['28.11.2026','Rūsas fronte 4.7',['Tuvināšanas pogas +, ⌂ un − ekrāna labajā malā.','Ikdienas balvas: nāc katru dienu un saņem monētas un banknotes.','Jaunumu, noteikumu un info logs.']],
+const NEWS=[['29.11.2026','Rūsas fronte 4.27',['40 jauni ieroči veikalā 10 grupās: pistoles, mašīnpistoles, bises, triecienšautenes, snaiperšautenes, ložmetēji, enerģijas ieroči, raķešmetēji, stihiju ieroči un viduslaiku ieroči (arbaleti un loks).','Katram ir savs izskats, raksturojums, prasības (Precizitāte, Spēks, Sprādzieni, Līmenis) un cena monētās un banknotēs.','Ciparu taustiņi 1–0 un ieroču rinda kaujā tagad rāda tikai tavus ieročus.']],['29.11.2026','Rūsas fronte 4.26',['Katram ierocim ir prasības Precizitāte, Spēks un Sprādzieni, kā arī Līmenis, pēc ieroča veida: snaiperei visvairāk Precizitāte, ložmetējam Spēks, raķetenei un granātmetējam Sprādzieni.']],['29.11.2026','Rūsas fronte 4.25',['Ieročiem tagad ir prasības: līmenis un prasmes (Precizitāte, Spēks, Sprādzieni), kā arī cena gan monētās, gan banknotēs.','Pirkt var tikai tad, kad visas prasības ir izpildītas. Kas trūkst, ir parādīts sarkanā krāsā.','Ieroci var nopirkt arī tieši no Profila ieroču saraksta.']],['29.11.2026','Rūsas fronte 4.24',['Profilā zem ieroču režģa ir ritināms visu ieroču saraksts: bilde, raksturojums, prasības ar līmeni, precizitāte, nosaukums, cena monētās un banknotēs un poga.','Prasmju joslas ir spilgti zaļas, kā paraugā.']],['29.11.2026','Rūsas fronte 4.23',['Profils tagad ir ietvarots logs virs vestibila ar tādiem pašiem izmēriem un izvietojumu kā paraugā. Aizver to ar ✕.']],['29.11.2026','Rūsas fronte 4.22',['Cilne Profils ir pārkārtota kā spēlētāja logs: vārds un ID, karavīrs ar bultām, EXP josla, tipu saraksts ar pogu, prasmes ar − un +, statistika un pogas Papildu statistika un Segvārds un klans.','Profilā vairs nav čata, tāpēc ieroču daļa ir pilnībā redzama.']],['29.11.2026','Rūsas fronte 4.21',['Jauns spēlētāja profila logs: ID, liels portrets ar EXP joslu, EXP, līmeņa, monētu un banknošu lodziņi, prasmes un statistika ar pogām Papildu statistika un Spēlētāja info.','Profila apakšā ir cilnes Ieroči, Medaļas, Kosmētika un Statistika, ieroču režģis un ritināms ieroču saraksts ar raksturojumu, prasībām un cenu.']],['29.11.2026','Rūsas fronte 4.20',['Jaunas līmeņu zvaigznes: no baltas ar katru līmeni pamazām pārkrāsojas zilā (līdz 10.), tad zaļā, dzeltenā, oranžā, sarkanā, violetā un varavīksnes krāsā. 70. līmenis ir sudraba vairogs ar zvaigzni.','Par katru nogalinājumu uzreiz saņem EXP un monētas, un tās parādās virs tava karavīra. Par vienāda līmeņa pretinieku ir +1, par augstāka līmeņa pretinieku vairāk.','LEVEL UP ekrāna vidū ar monētu un banknošu balvu. XP josla piepildās un jaunajā līmenī sākas no nulles.','Līmeņu cena: 1. līmenim vajag 5 EXP, 2. līmenim 25, 3. līmenim 50, un tālāk katram nākamajam vajag par 100 vairāk.']],['29.11.2026','Rūsas fronte 4.19',['Kad karavīru nošauj, ķermenis aizlido pa gaisu, un asins pilieni atstāj traipus uz zemes.','Optimizācija: spēle nezīmē to, kas nav redzams, un vairs neveido gradientus katrā kadrā. Vestibila fons tiek zīmēts retāk.','Ja FPS krīt, izšķirtspēja pakāpeniski samazinās, līdz spēle atkal iet gludi.']],['29.11.2026','Rūsas fronte 4.18',['Karavīriem ir apjomīga ēnošana un gaismas atspīdumi uz ķiveres, rokām un kājām.','Karšu tekstūras tiek zīmētas augstā izšķirtspējā, platformas un kastes met ēnas.','Atmosfēras migla, gaismas stari āra kartēs un krāsu korekcija.','Lielāki sprādzieni ar uguns bumbu, šķembām un sodrēju pēdām, kas lēnām izzūd. Pēc šāviena paliek dūmi.','Jauns izvēlņu izskats: spīdīgas pogas un cilnes, dziļāks fons un paneļi.']],['29.11.2026','Rūsas fronte 4.17',['Asāka grafika: kauja tiek zīmēta augstā izšķirtspējā, tāpēc karavīri, ieroči un teksts ir skaidrāki.','Jauni efekti: sprādzienu triecienvilnis, gaisma no šāvieniem un sprādzieniem, mīksti dūmi, kvēlojošas dzirksteles.','Uzlaboti vārdu un dzīvības josliņas, HUD paneļi un izvēlņu pogas.','Ja dators kļūst lēns, iestatījumos izvēlies Efektu kvalitāte: Zema.']],['28.11.2026','Rūsas fronte 4.7',['Tuvināšanas pogas +, ⌂ un − ekrāna labajā malā.','Ikdienas balvas: nāc katru dienu un saņem monētas un banknotes.','Jaunumu, noteikumu un info logs.']],
  ['28.11.2026','Rūsas fronte 4.6',['Jauns profils: līmeņa josla, apakšcilnes un ieroču raksturojums.','Discord poga ar tiešsaistes skaitu.']],
  ['27.11.2026','Rūsas fronte 4.2',['Banka ar spēles valūtu, laimes rats un klanu cilne.','Jauns ieroča skins „Rūsas leģenda”.']],
  ['26.11.2026','Rūsas fronte 4.0',['Konti datubāzē: segvārds un parole darbojas jebkurā datorā.','Tiešsaistes istabas, čats un privātās ziņas.']]];
@@ -2311,7 +2396,7 @@ addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT')return;if(state!=='play')return;
  if(['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight',KY.board].includes(e.code))e.preventDefault();
  if(e.code===KY.pause||e.code==='Escape'){if(!e.repeat)togglePause();return}if(paused)return;K[e.code]=true;if(e.repeat)return;
- if(/^Digit\d$/.test(e.code)){const d=+e.code[5];setW(d===0?9:d-1)}if(e.code===KY.reload)reload(P1);if(e.code===KY.gren)throwG(P1);if(e.code===KY.mine)layMine(P1);
+ if(/^Digit\d$/.test(e.code)){const d=+e.code[5],ol=WEP.map((q,i)=>i).filter(i=>owns('w'+i)),j=d===0?9:d-1;if(ol[j]!=null)setW(ol[j])}if(e.code===KY.reload)reload(P1);if(e.code===KY.gren)throwG(P1);if(e.code===KY.mine)layMine(P1);
  if(e.code===KY.mute){SV.opt.snd=SV.opt.snd?0:1;save();renderSet()}if(e.code===KY.board)tab=true});
 addEventListener('keyup',e=>{K[e.code]=false;if(e.code===KY.board)tab=false});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;mouse.d=false;tab=false});

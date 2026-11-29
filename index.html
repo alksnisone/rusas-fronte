@@ -2720,6 +2720,7 @@ function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;if(t-last>0||dt>0)
 const MENUE=$('menu'),LOGE=$('login');
 addEventListener('resize',()=>fitDPR());
 for(const id of['pv','skc','ppcv','chc','clemb','lgart','whjack','wprev'])hdCanvas($(id));
+window.rfPresence=()=>({st:state,mode:MODES[mode]?MODES[mode].n:null,map:MAP?MAP.n:null,sc:score,net:!!net,wave,paused});
 try{fitDPR()}catch(e){}
 demo();renderAll();requestAnimationFrame(loop);
 {const rem=localStorage.getItem('rfrem'),A=accs();if(rem&&A[rem]){useAcc(A[rem].n);enterGame()}else{$('lgn').value=rem||'';drawLgArt();if(!Object.keys(A).length)lgTab(1)}}

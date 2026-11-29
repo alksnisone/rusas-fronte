@@ -1431,7 +1431,7 @@ function drawHud(){const HH=SV.opt.hh===1&&state==='play';if(HH)g.globalAlpha=0;
  else if(mode===3){txt(`Vilnis ${Math.max(1,wave)} / ${goal}`,VW/2-80,44,26,'#ece6d8','center');txt(`Iebrucēji ${S.filter(s=>s.team===1&&s.alive).length}`,VW/2+90,44,22,T[1].c,'center')}
  else{txt(String(score[0]),VW/2-90,50,38,T[0].c,'center');txt(String(score[1]),VW/2+90,50,38,T[1].c,'center');if(!net)txt(clock(time),VW/2,36,22,'#ece6d8','center');else txt('pret',VW/2,42,18,'#9fada8','center')}
  txt(state==='play'?`${MODES[mode].n} · līdz ${goal}`:`${MODES[mode].n} · ${MAP.n}`,VW/2,mode===3?60:58,14,'#9fada8','center');
- if(P1){const r=rankInfo(SV.xp);pan(6,6,474,34);icDraw('xp',10,10,24);inset(36,11,110,24);{const full=LVUP&&now-LVUP.t0<1.3&&now>=LVUP.t0;txt(full?'MAX!':xpIn(SV.xp),91,29,16,full?'#9be05a':'#e9a23b','center')}
+ if(P1){const r=rankInfo(SV.xp);pan(6,6,474,34);icDraw('xp',10,10,24);inset(36,11,110,24);{const full=LVUP&&now-LVUP.t0<1.3&&now>=LVUP.t0,rc=FT.filter(q=>now>=q.t0&&now-q.t0<1.6),gn=rc.reduce((z,q)=>z+q.n,0);if(full)txt('MAX!',91,29,16,'#9be05a','center');else if(gn&&r.nx){const A='+'+gn,Bs=' / '+(r.nx[0]-xpFor(r.i));g.font='700 13px Arial,Helvetica,sans-serif';const wa=g.measureText(A).width,wb=g.measureText(Bs).width,x0=91-(wa+wb)/2;txt(A,x0,29,16,'#62e83a','left');txt(Bs,x0+wa,29,16,'#e9a23b','left')}else txt(xpIn(SV.xp),91,29,16,'#e9a23b','center')}
   g.fillStyle='#2b2620';g.fillRect(8,40,138,5);g.fillStyle='#ece6d8';g.fillRect(8,40,138*(LVUP&&now-LVUP.t0<1.3&&now>=LVUP.t0?1:r.p),5);
   icDraw('star',153,10,26,lvc(r.i));
   inset(180,11,60,24);txt(String(r.i),210,29,16,'#ece6d8','center');

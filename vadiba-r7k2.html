@@ -89,7 +89,7 @@ td input,td select{padding:5px 6px}.n{width:110px}.l{width:80px}
 const SBURL='https://korlnpzxoajflfiyazuv.supabase.co',SBKEY='sb_publishable_kPQN_N-QTrBItVvuFP1WXw_52ho_C1R';
 // [nosaukums, indekss, monētas, banknotes, līmenis, precizitāte, spēks, sprādzieni] (tie paši noklusējumi kā spēlē)
 // [nosaukums, indekss, monētas, banknotes, līmenis, precizitāte, spēks, izturība, aizsardzība, sprādzieni, veiksme]
-const W=[['Revolveris',1,600,0,3,1,1,0,0,0,1],['Ložmetējs',3,4000,4,20,2,6,4,0,0,0],['Bise',4,800,0,5,0,2,2,1,0,0],['Dubultbise',5,2200,2,15,0,4,3,2,0,0],['Snaipere',6,1500,1,10,6,1,0,0,0,3],['Kaujas šautene',7,3000,3,15,4,3,0,2,0,0],['Raķetene',8,2500,3,15,0,3,2,0,5,0],['Granātmetējs',9,3500,4,25,2,3,0,0,6,0],['Plazmas pistole',10,2500,35,25,4,0,0,0,2,3],['Lāzerpistole',11,1800,0,5,3,1,0,0,0,1],['Zibens šautene',12,6000,50,30,6,0,0,0,4,4],['Liesmmetējs',13,5000,5,20,0,0,5,4,3,0]];
+const W=[['Revolveris',1,600,0,3,1,1,0,0,1,0],['Ložmetējs',3,4000,4,20,4,8,0,0,2,0],['Bise',4,800,0,5,1,3,0,0,1,0],['Dubultbise',5,2200,2,15,2,6,0,0,2,0],['Snaipere',6,1500,1,10,6,3,0,0,1,0],['Kaujas šautene',7,3000,3,15,6,5,0,0,2,0],['Raķetene',8,2500,3,15,2,4,0,0,7,0],['Granātmetējs',9,3500,4,25,3,5,0,0,8,0],['Plazmas pistole',10,2500,35,25,7,3,0,0,5,0],['Lāzerpistole',11,1800,0,5,3,1,0,0,1,0],['Zibens šautene',12,6000,50,30,8,6,0,0,6,0],['Liesmmetējs',13,5000,5,20,2,6,0,0,6,0]];
 const WF=[['p',1e7],['pn',1e7],['r',100],['k_acc',10],['k_str',10],['k_hp',10],['k_def',10],['k_ex',10],['k_luck',10]];
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let SB=null,TOK=sessionStorage.getItem('rfadm')||'',CFG={};
